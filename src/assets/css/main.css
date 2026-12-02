@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-family-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #000080;
+  --color-primary-hover: #5f86f0;
+  --color-primary-active: #486dd8;
+  --color-primary-light: #a3c4fd;
+  --color-navy: #0a1b3d;
+  --color-navy-light: #12295e;
+  --color-navy-dark: #060f24;
+  --color-accent: #f58220;
+  --color-accent-hover: #db6f0f;
+  --color-accent-light: #ffb063;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animasi reveal saat scroll (landing) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Warna primary versi terang agar tetap terlihat di mode gelap */
+.dark {
+  --color-primary: #4f6ef7;
+  --color-primary-hover: #6b86ff;
+  --color-primary-active: #3f5de0;
+  --color-primary-light: #a9bcff;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+progress {
+  accent-color: var(--color-primary);
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+body {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  color: #1e293b;
+  background-color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark body {
+  background-color: #111111;
+  color: #d4d4d4;
+}
+
+.dashboard-content {
+  font-size: 12px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #333;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Hide scrollbar (still scrollable) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sidebar scrollbar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 2px;
+}
+.sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+.dark .sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background: #333;
+}

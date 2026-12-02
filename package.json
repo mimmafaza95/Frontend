@@ -1,0 +1,43 @@
+{
+  "name": "isp_dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.17.0",
+    "@tiptap/extension-mention": "3.26.0",
+    "@tiptap/extension-placeholder": "3.26.0",
+    "@tiptap/extension-task-item": "3.26.0",
+    "@tiptap/extension-task-list": "3.26.0",
+    "@tiptap/starter-kit": "3.26.0",
+    "@tiptap/suggestion": "3.26.0",
+    "@tiptap/vue-3": "3.26.0",
+    "axios": "^1.7.5",
+    "bootstrap-icons": "^1.13.1",
+    "chart.js": "^4.5.1",
+    "dayjs": "^1.11.13",
+    "file-saver": "^2.0.5",
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^3.8.4",
+    "leaflet": "^1.9.4",
+    "leaflet-arrowheads": "^1.4.0",
+    "leaflet-curve": "^1.0.0",
+    "leaflet-geometryutil": "^0.10.3",
+    "pinia": "^2.2.8",
+    "socket.io-client": "^4.8.4",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.2",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "tailwindcss": "^4.1.2",
+    "vite": "^6.3.1"
+  }
+}

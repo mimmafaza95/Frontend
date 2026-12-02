@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+  <head>
+    <script>
+      (function() {
+        var dark = localStorage.getItem('darkMode');
+        if (dark === 'true') document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/img/logo/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BGRIDGE — layanan internet cepat, stabil, dan terpercaya untuk rumah, bisnis, dan komunitas. Connecting Us All." />
+    <meta name="theme-color" content="#0a1b3d" />
+    <meta property="og:title" content="BGRIDGE — Connecting Us All" />
+    <meta property="og:description" content="Internet cepat, stabil, dan terpercaya untuk rumah, bisnis, dan kebutuhan digital Anda." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>PT. Industri Quality Internasional - ISP Dashboard</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <style id="wiku-primary-override">
+      :root {
+        --p-primary-50: #f0f5ff !important;
+        --p-primary-100: #dce8ff !important;
+        --p-primary-200: #b8d2ff !important;
+        --p-primary-300: #8fb4ff !important;
+        --p-primary-400: #5a92fb !important;
+        --p-primary-500: #769cfb !important;
+        --p-primary-600: #5f86f0 !important;
+        --p-primary-700: #486dd8 !important;
+        --p-primary-800: #3657b8 !important;
+        --p-primary-900: #2a4590 !important;
+        --p-primary-950: #182b5a !important;
+        --p-primary-color: #769cfb !important;
+        --p-primary-contrast-color: #ffffff !important;
+        --p-primary-hover-color: #5f86f0 !important;
+        --p-primary-active-color: #486dd8 !important;
+      }
+      .dark {
+        --p-primary-color: #769cfb !important;
+        --p-primary-contrast-color: #0f172a !important;
+        --p-primary-hover-color: #8fb4ff !important;
+        --p-primary-active-color: #b8d2ff !important;
+      }
+    </style>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
