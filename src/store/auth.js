@@ -80,7 +80,8 @@ export const useAuthStore = defineStore("auth", () => {
     const res = await ApiService.post("login", credentials);
     if (res.data.success) {
       localStorage.setItem("accessToken", res.data.accessToken);
-      localStorage.setItem("userId", res.data.user?.id || res.data.users?.id);
+      const storedId = res.data.userId ?? res.data.user?.id ?? res.data.users?.id;
+      if (storedId != null) localStorage.setItem("userId", storedId);
       ApiService.setHeader();
       setUserData(res.data);
       if (role.value) {

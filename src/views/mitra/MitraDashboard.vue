@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, onUnmounted, nextTick } from "vue";
 import { Chart, registerables } from "chart.js";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useMitraStore } from "@/store/modules/mitra";
 
 Chart.register(...registerables);
@@ -131,20 +131,20 @@ const topMitra = computed(() =>
       <div class="flex items-center gap-2">
         <WSelect v-model="selectedTimeRange" :options="timeRangeOptions" @change="loadMonitoring" class="w-40" />
         <button @click="load" class="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-hover rounded-lg cursor-pointer border-0">
-          <WikuIcon name="refresh-cw" size="12" /> Refresh
+          <AppIcon name="refresh-cw" size="12" /> Refresh
         </button>
       </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] p-4">
-        <div class="p-2 rounded-lg bg-blue-50 dark:bg-blue-500/10 w-fit"><WikuIcon name="bar-chart-3" size="16" class="text-blue-500" /></div>
+        <div class="p-2 rounded-lg bg-blue-50 dark:bg-blue-500/10 w-fit"><AppIcon name="bar-chart-3" size="16" class="text-blue-500" /></div>
         <p class="text-[10px] text-gray-400 dark:text-[#8e8e8e] uppercase tracking-wide font-medium mt-3">Total Bandwidth</p>
         <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-0.5">{{ loadingMonitor ? '-' : convertBytes(summary.totalBandwidth || 0) }}</h3>
       </div>
       <div class="rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] p-4">
         <div class="flex items-center justify-between">
-          <div class="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-500/10"><WikuIcon name="server" size="16" class="text-indigo-500" /></div>
+          <div class="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-500/10"><AppIcon name="server" size="16" class="text-indigo-500" /></div>
           <span class="text-[10px] font-semibold text-green-600 bg-green-50 dark:bg-green-500/10 px-2 py-0.5 rounded-full">{{ summary.sessionActive?.total ? ((summary.sessionActive.active / summary.sessionActive.total) * 100).toFixed(0) : 0 }}%</span>
         </div>
           <p class="text-[10px] text-gray-400 dark:text-[#8e8e8e] uppercase tracking-wide font-medium mt-3">Mitra Terhubung</p>
@@ -152,14 +152,14 @@ const topMitra = computed(() =>
       </div>
       <div class="rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] p-4">
         <div class="flex items-center justify-between">
-          <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-500/10"><WikuIcon name="zap" size="16" class="text-amber-500" /></div>
+          <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-500/10"><AppIcon name="zap" size="16" class="text-amber-500" /></div>
           <span class="text-[10px] font-semibold text-gray-500 bg-gray-100 dark:bg-[#222] px-2 py-0.5 rounded-full">Rata-rata</span>
         </div>
         <p class="text-[10px] text-gray-400 dark:text-[#8e8e8e] uppercase tracking-wide font-medium mt-3">Bandwidth Rata-rata</p>
         <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-0.5">{{ summary.avgBandwidth?.value || '0.00' }} <span class="text-sm font-normal text-gray-500">{{ summary.avgBandwidth?.unit || 'Mbps' }}</span></h3>
       </div>
       <div class="rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] p-4">
-        <div class="p-2 rounded-lg bg-red-50 dark:bg-red-500/10 w-fit"><WikuIcon name="alert-triangle" size="16" class="text-red-500" /></div>
+        <div class="p-2 rounded-lg bg-red-50 dark:bg-red-500/10 w-fit"><AppIcon name="alert-triangle" size="16" class="text-red-500" /></div>
         <p class="text-[10px] text-gray-400 dark:text-[#8e8e8e] uppercase tracking-wide font-medium mt-3">Alert Kritis</p>
         <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-0.5">{{ summary.criticalAlerts || 0 }}</h3>
       </div>

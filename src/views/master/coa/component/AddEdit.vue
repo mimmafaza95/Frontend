@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useCoaStore } from "@/store/modules/coa";
 
@@ -117,7 +117,7 @@ async function submitForm() {
           <button @click="openAddEdit = false" class="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">Batal</button>
           <button @click="submitForm" :disabled="loadingSubmit" class="px-4 py-1.5 rounded-lg text-xs font-medium text-white bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer border-0">
             <template v-if="loadingSubmit">
-              <span class="flex items-center gap-1"><WikuIcon name="loader-2" size="11" class="animate-spin" /> Menyimpan...</span>
+              <span class="flex items-center gap-1"><AppIcon name="loader-2" size="11" class="animate-spin" /> Menyimpan...</span>
             </template>
             <template v-else>Simpan</template>
           </button>

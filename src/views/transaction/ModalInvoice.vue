@@ -5,7 +5,7 @@ import ApiService from "@/service/ApiService";
 import { useToastStore } from "@/stores/toast";
 import { useAuthStore } from "@/store/auth";
 import { formatCurrency, formatDate, generateInvoice } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 
 const route = useRoute();
@@ -157,13 +157,13 @@ onMounted(() => {
           <div class="text-sm font-bold text-gray-900 dark:text-white">{{ billingConfig?.invoiceTitle || 'Detail Invoice' }}</div>
           <div class="flex items-center gap-2">
             <span class="text-[11px] font-mono bg-gray-100 dark:bg-[#222] px-2 py-0.5 rounded text-gray-500 dark:text-zinc-400">#{{ detail.invoiceId }}</span>
-            <button @click="closeModal" class="text-gray-400 hover:text-red-500 cursor-pointer border-0 bg-transparent"><WikuIcon name="x" size="16" /></button>
+            <button @click="closeModal" class="text-gray-400 hover:text-red-500 cursor-pointer border-0 bg-transparent"><AppIcon name="x" size="16" /></button>
           </div>
         </div>
 
         <div class="flex-1 overflow-y-auto p-4">
           <div v-if="loading" class="flex items-center justify-center py-16">
-            <WikuIcon name="loader-2" size="24" class="text-primary animate-spin" />
+            <AppIcon name="loader-2" size="24" class="text-primary animate-spin" />
           </div>
 
           <template v-else>
@@ -227,7 +227,7 @@ onMounted(() => {
         <!-- Footer actions -->
         <div class="flex items-center justify-end gap-2 px-4 py-3 border-t border-gray-100 dark:border-[#2a2a2a] shrink-0">
           <WButton severity="secondary" @click="closeModal">Tutup</WButton>
-          <WButton :disabled="loading" @click="printInvoice"><WikuIcon name="printer" size="12" class="mr-1" /> Cetak</WButton>
+          <WButton :disabled="loading" @click="printInvoice"><AppIcon name="printer" size="12" class="mr-1" /> Cetak</WButton>
         </div>
       </div>
     </div>

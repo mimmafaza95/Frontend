@@ -1,5 +1,5 @@
 <script setup>
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 defineProps({
   loading: Boolean,
@@ -24,7 +24,7 @@ defineEmits(["refresh", "add-widget"]);
         :disabled="loading"
       >
         <span class="flex items-center gap-1.5">
-          <WikuIcon name="refresh-cw" size="14" :class="{ 'animate-spin': loading }" />
+          <AppIcon name="refresh-cw" size="14" :class="{ 'animate-spin': loading }" />
           <span>Muat Ulang</span>
         </span>
       </button>
@@ -34,7 +34,7 @@ defineEmits(["refresh", "add-widget"]);
         :disabled="loading"
       >
         <span class="flex items-center gap-1.5">
-          <WikuIcon name="plus" size="14" />
+          <AppIcon name="plus" size="14" />
           <span>Tambah Widget</span>
         </span>
       </button>

@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import ApiService from '@/service/ApiService'
 import { useToastStore } from '@/stores/toast'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps(['member'])
 const emit = defineEmits(['close', 'sent'])
@@ -29,10 +29,9 @@ const messageType = [
 
 const deviceToPlatform = {
   apico: 'apico',
-  official: 'meta',
-  wiku: 'wiku',
-  fonnte: 'wiku',
-  wiku_official: 'wiku_official',
+  waba_official: 'meta',
+  baileys: 'waba_official',
+  fonnte: 'waba_official',
 }
 
 const selectedDeviceType = computed(() => {
@@ -51,7 +50,7 @@ const filteredTemplates = computed(() => {
   if (expected) result = result.filter(t => t.platformType === expected || !t.platformType)
 
   const billingOptions = []
-  if (['apico', 'official', 'wiku_official'].includes(selectedDeviceType.value) && billingConfig.value.messageWhatsapp) {
+  if (['apico', 'waba_official'].includes(selectedDeviceType.value) && billingConfig.value.messageWhatsapp) {
     if (form.value.type === 'billing') {
       billingOptions.push({ id: 'billing_tagihan', name: 'Tagihan (Billing)', content: billingConfig.value.messageWhatsapp })
       if (billingConfig.value.messageWhatsappDueDate) billingOptions.push({ id: 'billing_duedate', name: 'Jatuh Tempo (Billing)', content: billingConfig.value.messageWhatsappDueDate })
@@ -155,7 +154,7 @@ async function submit() {
             <h3 class="text-sm font-bold text-gray-800 dark:text-zinc-200">Kirim Pesan</h3>
             <p class="text-[11px] text-gray-400 truncate">{{ member?.user?.name || member?.name }} — {{ member?.whatsappNo }}</p>
           </div>
-          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"><WikuIcon name="x" size="16" /></button>
+          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"><AppIcon name="x" size="16" /></button>
         </div>
 
         <div class="flex-1 overflow-y-auto p-5 space-y-4">
@@ -187,7 +186,7 @@ async function submit() {
         <div class="flex justify-end gap-2 px-5 py-3 border-t border-gray-200 dark:border-[#262626] shrink-0">
           <button @click="emit('close')" class="px-4 py-2 text-[11px] font-medium text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-lg hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">Batal</button>
           <button @click="submit" :disabled="loadingSubmit" class="flex items-center gap-1 px-4 py-2 text-[11px] font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 disabled:opacity-50 cursor-pointer">
-            <WikuIcon name="send" size="12" />
+            <AppIcon name="send" size="12" />
             {{ loadingSubmit ? 'Mengirim...' : 'Kirim' }}
           </button>
         </div>

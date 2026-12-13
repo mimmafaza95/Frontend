@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useCustomPagesStore } from "@/store/modules/customPages";
 import { useToastStore } from "@/stores/toast";
 
@@ -67,22 +67,22 @@ function createPage() {
     <div class="h-10 flex items-center justify-between px-4 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1.5 text-[10px] text-gray-500 dark:text-[#878787]">
-          <WikuIcon name="layout-grid" size="13" color="#a855f7" />
+          <AppIcon name="layout-grid" size="13" color="#a855f7" />
           <span class="font-semibold text-gray-700 dark:text-zinc-300">Workspace</span>
         </div>
       </div>
       <div class="flex overflow-hidden rounded bg-primary text-white cursor-pointer">
         <span @click="showCreate = true" class="px-2.5 py-1 text-[11px] font-medium border-r border-primary-dark flex items-center gap-1 hover:bg-primary-hover transition-colors">
-          <WikuIcon name="plus" size="11" /> Buat Halaman
+          <AppIcon name="plus" size="11" /> Buat Halaman
         </span>
-        <span @click="showCreate = true" class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><WikuIcon name="chevron-down" size="11" /></span>
+        <span @click="showCreate = true" class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><AppIcon name="chevron-down" size="11" /></span>
       </div>
     </div>
 
     <div class="flex-1 overflow-auto p-4">
       <div v-if="allPages.length === 0" class="flex items-center justify-center py-20 text-[11px] text-gray-400 dark:text-[#878787]">
         <div class="text-center">
-          <WikuIcon name="layout-grid" size="40" class="mx-auto mb-3 text-gray-300 dark:text-[#555]" />
+          <AppIcon name="layout-grid" size="40" class="mx-auto mb-3 text-gray-300 dark:text-[#555]" />
           <p class="text-sm font-medium text-gray-600 dark:text-zinc-400 mb-1">Belum ada halaman workspace</p>
           <p class="text-[11px] mb-4">Buat halaman kustom sesuai kebutuhan ISP Anda</p>
           <button @click="showCreate = true" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-primary text-white hover:bg-primary-hover transition-colors cursor-pointer border-0">
@@ -99,7 +99,7 @@ function createPage() {
         >
           <div class="flex items-center gap-2.5 mb-3">
             <div class="w-9 h-9 rounded-lg flex items-center justify-center text-white text-sm" :style="{ backgroundColor: page.color }">
-              <WikuIcon :name="page.icon || 'file-text'" size="15" />
+              <AppIcon :name="page.icon || 'file-text'" size="15" />
             </div>
             <div class="min-w-0">
               <p class="text-xs font-semibold text-gray-900 dark:text-white truncate">{{ page.name }}</p>
@@ -132,7 +132,7 @@ function createPage() {
               <label class="text-xs font-medium text-gray-700 dark:text-zinc-300">Ikon</label>
               <div class="flex gap-1 flex-wrap max-h-36 overflow-y-auto">
                 <button v-for="ico in iconOptions" :key="ico" @click="newIcon = ico" class="w-7 h-7 rounded flex items-center justify-center transition-colors cursor-pointer border" :class="newIcon === ico ? 'bg-primary text-white border-primary' : 'bg-gray-50 dark:bg-[#222] text-gray-500 dark:text-zinc-400 border-gray-200 dark:border-[#444] hover:border-primary'">
-                  <WikuIcon :name="ico" size="12" />
+                  <AppIcon :name="ico" size="12" />
                 </button>
               </div>
             </div>

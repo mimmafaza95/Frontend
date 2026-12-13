@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { Chart, registerables } from 'chart.js';
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 
 Chart.register(...registerables);
@@ -94,7 +94,7 @@ onMounted(() => {
     </div>
     <div class="mt-auto px-5 pb-2 pt-2 border-t border-gray-100 dark:border-[#2a2a2a] flex justify-end">
       <WButton severity="danger" variant="text" size="sm" @click="emit('remove')">
-        <WikuIcon name="trash-2" size="12" />
+        <AppIcon name="trash-2" size="12" />
         Hapus
       </WButton>
     </div>

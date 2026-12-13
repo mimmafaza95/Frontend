@@ -5,7 +5,7 @@ import { useTaskStore } from "@/store/modules/task";
 import { useAuthStore } from "@/store/auth";
 import { useToastStore } from "@/stores/toast";
 import { toInisialName } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WDatePicker from "@/components/ui/WDatePicker.vue";
 import WButton from "@/components/ui/WButton.vue";
 import TaskChecklist from "./TaskChecklist.vue";
@@ -223,7 +223,7 @@ async function removeSubtask(sub) {
       <!-- Status -->
       <div class="flex items-center min-h-[34px]">
         <div class="w-32 flex items-center gap-2 text-[11px] text-gray-400 flex-shrink-0">
-          <WikuIcon name="circle-dot" size="14" /> Status
+          <AppIcon name="circle-dot" size="14" /> Status
         </div>
         <button
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold text-white cursor-pointer hover:opacity-90 transition-opacity"
@@ -231,14 +231,14 @@ async function removeSubtask(sub) {
           @click="openMenu($event, 'status')"
         >
           <span class="truncate uppercase">{{ task.status_task?.name || "Tanpa Status" }}</span>
-          <WikuIcon name="chevron-down" size="11" class="opacity-80" />
+          <AppIcon name="chevron-down" size="11" class="opacity-80" />
         </button>
       </div>
 
       <!-- Assignees -->
       <div class="flex items-center min-h-[34px] relative">
         <div class="w-32 flex items-center gap-2 text-[11px] text-gray-400 flex-shrink-0">
-          <WikuIcon name="users" size="14" /> Penerima
+          <AppIcon name="users" size="14" /> Penerima
         </div>
         <div class="flex items-center cursor-pointer" @click="canUpdate && (showAssignees = !showAssignees)">
           <div v-if="assignees.length" class="flex items-center -space-x-1.5">
@@ -257,7 +257,7 @@ async function removeSubtask(sub) {
             v-if="canUpdate"
             class="w-6 h-6 rounded-full border border-dashed border-gray-300 dark:border-[#444] flex items-center justify-center text-gray-400 hover:border-primary hover:text-primary transition-colors flex-shrink-0 ml-1.5"
           >
-            <WikuIcon name="plus" size="12" />
+            <AppIcon name="plus" size="12" />
           </span>
         </div>
         <div v-if="showAssignees" class="fixed inset-0 z-10" @click="showAssignees = false" />
@@ -271,7 +271,7 @@ async function removeSubtask(sub) {
           >
             <span class="w-6 h-6 rounded-full bg-primary/10 text-primary text-[10px] font-semibold flex items-center justify-center flex-shrink-0">{{ toInisialName(u.name) }}</span>
             <span class="flex-1 text-xs text-gray-700 dark:text-zinc-200 truncate">{{ u.name }}</span>
-            <WikuIcon v-if="isAssigned(u.id)" name="check" size="13" class="text-primary flex-shrink-0" />
+            <AppIcon v-if="isAssigned(u.id)" name="check" size="13" class="text-primary flex-shrink-0" />
           </div>
         </div>
       </div>
@@ -279,13 +279,13 @@ async function removeSubtask(sub) {
       <!-- Dates -->
       <div class="flex items-start min-h-[34px]">
         <div class="w-32 flex items-center gap-2 text-[11px] text-gray-400 flex-shrink-0 pt-1">
-          <WikuIcon name="calendar" size="14" /> Tanggal
+          <AppIcon name="calendar" size="14" /> Tanggal
         </div>
         <div class="flex-1 flex flex-wrap items-center gap-1.5 min-w-0">
           <div class="w-24">
             <WDatePicker class="wdp-flat" :model-value="task.startDate" size="xs" clearable :disabled="!canUpdate" placeholder="Mulai" @update:model-value="changeStart" />
           </div>
-          <WikuIcon name="arrow-right" size="12" class="text-gray-300 flex-shrink-0" />
+          <AppIcon name="arrow-right" size="12" class="text-gray-300 flex-shrink-0" />
           <div class="w-24">
             <WDatePicker class="wdp-flat" :model-value="task.dueDate" size="xs" clearable :disabled="!canUpdate" placeholder="Tenggat" @update:model-value="changeDue" />
           </div>
@@ -295,14 +295,14 @@ async function removeSubtask(sub) {
       <!-- Priority -->
       <div class="flex items-center min-h-[34px]">
         <div class="w-32 flex items-center gap-2 text-[11px] text-gray-400 flex-shrink-0">
-          <WikuIcon name="flag" size="14" /> Prioritas
+          <AppIcon name="flag" size="14" /> Prioritas
         </div>
         <button
           class="inline-flex items-center gap-1.5 text-[11px] font-medium cursor-pointer hover:underline"
           :class="priorityClass(task.priority)"
           @click="openMenu($event, 'priority')"
         >
-          <WikuIcon name="flag" size="13" />
+          <AppIcon name="flag" size="13" />
           {{ task.priority || "Kosong" }}
         </button>
       </div>
@@ -311,10 +311,10 @@ async function removeSubtask(sub) {
     <!-- Action links -->
     <div v-if="canCreate || canUpdate" class="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-gray-500 dark:text-zinc-400">
       <button v-if="canCreate && !task.taskManagementId" @click="openSubtaskInput" class="inline-flex items-center gap-1.5 hover:text-primary cursor-pointer">
-        <WikuIcon name="plus" size="13" /> Tambah subtask
+        <AppIcon name="plus" size="13" /> Tambah subtask
       </button>
       <button @click="onCreateChecklist" class="inline-flex items-center gap-1.5 hover:text-primary cursor-pointer">
-        <WikuIcon name="list-checks" size="13" /> Buat checklist
+        <AppIcon name="list-checks" size="13" /> Buat checklist
       </button>
     </div>
 
@@ -358,9 +358,9 @@ async function removeSubtask(sub) {
               <template v-else>{{ toInisialName(a.user?.name) }}</template>
             </span>
           </div>
-          <WikuIcon name="chevron-right" size="12" class="text-gray-300 dark:text-zinc-600 group-hover:text-gray-400 flex-shrink-0" />
+          <AppIcon name="chevron-right" size="12" class="text-gray-300 dark:text-zinc-600 group-hover:text-gray-400 flex-shrink-0" />
           <button v-if="canUpdate" @click.stop="removeSubtask(sub)" class="p-1 rounded text-gray-400 opacity-0 group-hover:opacity-100 hover:text-red-500 hover:bg-red-500/10 cursor-pointer flex-shrink-0">
-            <WikuIcon name="trash-2" size="12" />
+            <AppIcon name="trash-2" size="12" />
           </button>
         </div>
       </div>
@@ -412,7 +412,7 @@ async function removeSubtask(sub) {
         >
           <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" :style="{ backgroundColor: s.color }" />
           <span class="text-xs text-gray-700 dark:text-zinc-200">{{ s.name }}</span>
-          <WikuIcon v-if="task.statusTaskId === s.id" name="check" size="13" class="text-primary ml-auto" />
+          <AppIcon v-if="task.statusTaskId === s.id" name="check" size="13" class="text-primary ml-auto" />
         </button>
       </div>
       <div v-else class="fixed z-[10006] w-44 bg-white dark:bg-[#181818] border border-gray-200 dark:border-[#2a2a2a] rounded-lg shadow-xl py-1" :style="{ top: menu.top + 'px', left: menu.left + 'px' }">
@@ -423,9 +423,9 @@ async function removeSubtask(sub) {
           @click="changePriority(p)"
           class="w-full flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer text-left"
         >
-          <WikuIcon name="flag" size="13" :class="priorityClass(p)" />
+          <AppIcon name="flag" size="13" :class="priorityClass(p)" />
           <span class="text-xs text-gray-700 dark:text-zinc-200">{{ p }}</span>
-          <WikuIcon v-if="task.priority === p" name="check" size="13" class="text-primary ml-auto" />
+          <AppIcon v-if="task.priority === p" name="check" size="13" class="text-primary ml-auto" />
         </button>
       </div>
     </template>

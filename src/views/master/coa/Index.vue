@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { useCoaStore } from "@/store/modules/coa";
@@ -104,21 +104,21 @@ const copyText = (text) => {
     <div class="h-10 flex items-center justify-between px-4 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1.5 text-[10px] text-gray-500 dark:text-[#878787]">
-          <WikuIcon name="book-open" size="13" color="#dc2626" />
+          <AppIcon name="book-open" size="13" color="#dc2626" />
           <span class="font-semibold text-gray-700 dark:text-zinc-300">Data Rekening (COA)</span>
         </div>
       </div>
       <div class="flex items-center gap-3 text-gray-500 dark:text-[#878787]">
         <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-0.5 text-[11px] min-w-[160px]">
-          <WikuIcon name="search" size="11" />
+          <AppIcon name="search" size="11" />
           <input v-model="coaData.search" @input="searchData" placeholder="Cari Rekening..." class="bg-transparent border-0 outline-none text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787] w-full text-[11px]" />
         </div>
         <div class="flex overflow-hidden rounded bg-primary text-white cursor-pointer">
           <span @click="openEdit('add', null)" class="px-2.5 py-1 text-[11px] font-medium border-r border-primary-dark flex items-center gap-1 hover:bg-primary-hover transition-colors">
-            <WikuIcon name="plus" size="11" />
+            <AppIcon name="plus" size="11" />
             Tambah Rekening
           </span>
-          <span @click="openEdit('add', null)" class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><WikuIcon name="chevron-down" size="11" /></span>
+          <span @click="openEdit('add', null)" class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><AppIcon name="chevron-down" size="11" /></span>
         </div>
       </div>
     </div>
@@ -165,7 +165,7 @@ const copyText = (text) => {
               <span class="inline-flex items-center gap-1.5">
                 {{ row.accountNo }}
                 <button @click="copyText(row.accountNo)" class="text-gray-400 hover:text-primary transition-colors cursor-pointer border-0 bg-transparent p-0">
-                  <WikuIcon name="copy" size="11" />
+                  <AppIcon name="copy" size="11" />
                 </button>
               </span>
             </td>
@@ -175,10 +175,10 @@ const copyText = (text) => {
             <td class="px-2 py-1.5 text-[11px] border-b border-gray-200 dark:border-[#262626]">
               <div v-if="row.userId" class="flex items-center gap-1">
                 <button @click="openEdit('edit', row)" title="Edit" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-                  <WikuIcon name="pencil" size="12" />
+                  <AppIcon name="pencil" size="12" />
                 </button>
                 <button @click="deleteData(row.id)" title="Hapus" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-                  <WikuIcon name="trash-2" size="12" />
+                  <AppIcon name="trash-2" size="12" />
                 </button>
               </div>
             </td>
@@ -189,7 +189,7 @@ const copyText = (text) => {
       <!-- Empty -->
       <div v-if="!coa.loading && coaData.data.length === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400 dark:text-[#878787]">
         <div class="text-center">
-          <WikuIcon name="book-open" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
+          <AppIcon name="book-open" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
           <p>Tidak ada data rekening</p>
         </div>
       </div>

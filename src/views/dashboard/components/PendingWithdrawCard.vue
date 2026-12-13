@@ -1,7 +1,7 @@
 <script setup>
 import { useRouter } from "vue-router";
 import { formatCurrency, formatDate } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 defineProps({
   summary: {
@@ -30,7 +30,7 @@ function statusMeta(status) {
     <div class="flex items-center justify-between gap-2 p-3 border-b border-amber-100 dark:border-amber-500/10">
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center flex-shrink-0">
-          <WikuIcon name="banknote" size="16" class="text-amber-600" />
+          <AppIcon name="banknote" size="16" class="text-amber-600" />
         </div>
         <div class="min-w-0">
           <h3 class="text-xs font-bold text-gray-900 dark:text-white">Request Penarikan Dana</h3>
@@ -47,7 +47,7 @@ function statusMeta(status) {
         @click="router.push({ name: 'setting_withdrawal' })"
       >
         Detail
-        <WikuIcon name="arrow-right" size="12" />
+        <AppIcon name="arrow-right" size="12" />
       </button>
     </div>
 
@@ -87,7 +87,7 @@ function statusMeta(status) {
         </div>
       </div>
       <div v-if="!(summary.latest || []).length" class="px-3 py-6 text-center">
-        <WikuIcon name="inbox" size="20" class="mx-auto mb-1 text-gray-300 dark:text-gray-600" />
+        <AppIcon name="inbox" size="20" class="mx-auto mb-1 text-gray-300 dark:text-gray-600" />
         <p class="text-[10px] text-gray-400 dark:text-[#8e8e8e]">Belum ada permintaan penarikan dari mitra</p>
       </div>
     </div>

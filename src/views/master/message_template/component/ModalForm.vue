@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch, nextTick } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useMessageTemplateStore } from "@/store/modules/messageTemplate";
 import { useToastStore } from "@/stores/toast";
 import { useEditor, EditorContent } from "@tiptap/vue-3";
@@ -205,7 +205,7 @@ async function submit() {
                 class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium border transition-all cursor-pointer"
                 :class="form.channel === ch.value ? 'bg-primary text-white border-primary' : 'bg-white dark:bg-[#222] text-gray-700 dark:text-zinc-300 border-gray-200 dark:border-[#444] hover:border-primary'"
               >
-                <WikuIcon :name="ch.icon" size="13" />
+                <AppIcon :name="ch.icon" size="13" />
                 {{ ch.label }}
               </button>
             </div>
@@ -221,17 +221,17 @@ async function submit() {
           <div class="bg-blue-50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/50 rounded-lg p-3 space-y-2">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-1.5">
-                <WikuIcon name="zap" size="13" class="text-primary" />
+                <AppIcon name="zap" size="13" class="text-primary" />
                 <span class="text-xs font-medium text-gray-700 dark:text-zinc-300">Variabel</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <input v-model="aiPrompt" placeholder="Instruksi untuk AI..." class="w-44 px-2 py-1 text-[10px] border border-gray-300 dark:border-[#444] rounded bg-white dark:bg-[#222] text-gray-900 dark:text-zinc-200 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-primary" />
                 <button type="button" @click="generateAi" :disabled="aiLoading" class="flex items-center gap-1 px-2 py-1 rounded text-[10px] font-medium text-white bg-purple-500 hover:bg-purple-600 disabled:opacity-50 transition-colors cursor-pointer border-0">
                   <template v-if="aiLoading">
-                    <WikuIcon name="loader-2" size="10" class="animate-spin" />
+                    <AppIcon name="loader-2" size="10" class="animate-spin" />
                   </template>
                   <template v-else>
-                    <WikuIcon name="sparkles" size="10" />
+                    <AppIcon name="sparkles" size="10" />
                   </template>
                   Generate AI
                 </button>
@@ -271,10 +271,10 @@ async function submit() {
             <!-- Toolbar -->
             <div v-if="editor" class="flex items-center gap-0.5 p-1.5 border border-gray-200 dark:border-[#444] rounded-t-lg bg-gray-50 dark:bg-[#1a1a1a] flex-wrap">
               <button type="button" @click="editor.chain().focus().toggleBold().run()" class="p-1 rounded text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#333] transition-colors cursor-pointer border-0 bg-transparent" :class="{ 'bg-gray-200 dark:bg-[#333] text-primary': editor.isActive('bold') }">
-                <WikuIcon name="bold" size="13" />
+                <AppIcon name="bold" size="13" />
               </button>
               <button type="button" @click="editor.chain().focus().toggleItalic().run()" class="p-1 rounded text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#333] transition-colors cursor-pointer border-0 bg-transparent" :class="{ 'bg-gray-200 dark:bg-[#333] text-primary': editor.isActive('italic') }">
-                <WikuIcon name="italic" size="13" />
+                <AppIcon name="italic" size="13" />
               </button>
               <span class="w-px h-4 bg-gray-300 dark:bg-[#444] mx-0.5" />
               <button type="button" @click="editor.chain().focus().toggleHeading({ level: 1 }).run()" class="p-1 rounded text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#333] transition-colors cursor-pointer border-0 bg-transparent text-[11px] font-bold" :class="{ 'bg-gray-200 dark:bg-[#333] text-primary': editor.isActive('heading', { level: 1 }) }">H1</button>
@@ -282,14 +282,14 @@ async function submit() {
               <button type="button" @click="editor.chain().focus().toggleHeading({ level: 3 }).run()" class="p-1 rounded text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#333] transition-colors cursor-pointer border-0 bg-transparent text-[11px] font-bold" :class="{ 'bg-gray-200 dark:bg-[#333] text-primary': editor.isActive('heading', { level: 3 }) }">H3</button>
               <span class="w-px h-4 bg-gray-300 dark:bg-[#444] mx-0.5" />
               <button type="button" @click="editor.chain().focus().toggleBulletList().run()" class="p-1 rounded text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#333] transition-colors cursor-pointer border-0 bg-transparent" :class="{ 'bg-gray-200 dark:bg-[#333] text-primary': editor.isActive('bulletList') }">
-                <WikuIcon name="list" size="13" />
+                <AppIcon name="list" size="13" />
               </button>
               <button type="button" @click="editor.chain().focus().toggleOrderedList().run()" class="p-1 rounded text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#333] transition-colors cursor-pointer border-0 bg-transparent" :class="{ 'bg-gray-200 dark:bg-[#333] text-primary': editor.isActive('orderedList') }">
-                <WikuIcon name="list-ordered" size="13" />
+                <AppIcon name="list-ordered" size="13" />
               </button>
               <span class="w-px h-4 bg-gray-300 dark:bg-[#444] mx-0.5" />
               <button type="button" @click="editor.chain().focus().setHorizontalRule().run()" class="p-1 rounded text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#333] transition-colors cursor-pointer border-0 bg-transparent">
-                <WikuIcon name="minus" size="13" />
+                <AppIcon name="minus" size="13" />
               </button>
             </div>
             <!-- Editor -->
@@ -322,7 +322,7 @@ async function submit() {
             <button type="button" @click="emit('update:visible', false)" class="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">Batal</button>
             <button type="submit" :disabled="loading" class="px-4 py-1.5 rounded-lg text-xs font-medium text-white bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer border-0">
               <template v-if="loading">
-                <span class="flex items-center gap-1"><WikuIcon name="loader-2" size="11" class="animate-spin" /> Menyimpan...</span>
+                <span class="flex items-center gap-1"><AppIcon name="loader-2" size="11" class="animate-spin" /> Menyimpan...</span>
               </template>
               <template v-else>{{ isEdit ? 'Simpan Perubahan' : 'Simpan Template' }}</template>
             </button>

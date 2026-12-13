@@ -6,7 +6,7 @@ import { useBrandingStore } from '@/store/branding'
 import { useDarkMode } from '@/composables/useDarkMode'
 import { useToastStore } from '@/stores/toast'
 import { useConfirmStore } from '@/stores/confirm'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import ApiService from '@/service/ApiService'
 import railsConfig from '@/assets/data/sidebarIsp.json'
 import { allMapModules, getModuleData, mapListRows, fetchMapModules, fetchMapModuleItems, addCustomModule, updateCustomModule, removeCustomModule } from '@/store/mapModuleStore'
@@ -495,33 +495,33 @@ function stopResize() {
           class="w-9 h-9 flex items-center justify-center rounded text-gray-400 hover:text-gray-600 dark:text-[#8e8e8e] dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent"
           :class="displayId === rail.id ? '!text-primary !bg-primary/10 dark:!bg-primary/20' : ''"
         >
-          <WikuIcon :name="rail.icon" size="16" />
+          <AppIcon :name="rail.icon" size="16" />
         </button>
       </div>
 
       <div class="flex flex-col items-center gap-1 pb-2 pt-1.5 border-t border-gray-200 dark:border-[#2a2a2a] w-full px-1">
         <div class="relative">
           <button @click="showInviteMenu = !showInviteMenu" title="Undang Staff" class="w-9 h-9 flex items-center justify-center rounded text-gray-400 hover:text-gray-600 dark:text-[#8e8e8e] dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-            <WikuIcon name="user-plus" size="14" />
+            <AppIcon name="user-plus" size="14" />
           </button>
           <div v-if="showInviteMenu" @click="showInviteMenu = false" class="fixed inset-0 z-40" />
           <div v-if="showInviteMenu" class="absolute left-full top-1/2 -translate-y-1/2 ml-2 w-36 bg-white dark:bg-[#181818] rounded-lg shadow-lg border border-gray-200 dark:border-[#2a2a2a] py-1 z-40">
             <button @click="fetchRoles(); showInviteDialog = true; showInviteMenu = false" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-[#a3a3a3] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-              <WikuIcon name="send" size="12" /><span>Undang</span>
+              <AppIcon name="send" size="12" /><span>Undang</span>
             </button>
             <button @click="navigate({ route: '/setting/user-management/staff' }); showInviteMenu = false" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-[#a3a3a3] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-              <WikuIcon name="users" size="12" /><span>Daftar Staff</span>
+              <AppIcon name="users" size="12" /><span>Daftar Staff</span>
             </button>
           </div>
         </div>
         <button @click="navigate({ route: '/setting' })" title="Pengaturan" class="w-9 h-9 flex items-center justify-center rounded text-gray-400 hover:text-gray-600 dark:text-[#8e8e8e] dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-          <WikuIcon name="settings" size="14" />
+          <AppIcon name="settings" size="14" />
         </button>
         <button @click="toggleDark" :title="isDark ? 'Terang' : 'Gelap'" class="w-9 h-9 flex items-center justify-center rounded text-gray-400 hover:text-gray-600 dark:text-[#8e8e8e] dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-          <WikuIcon :name="isDark ? 'sun' : 'moon'" size="14" />
+          <AppIcon :name="isDark ? 'sun' : 'moon'" size="14" />
         </button>
         <button @click="auth.logout()" title="Keluar" class="w-9 h-9 flex items-center justify-center rounded text-gray-400 hover:text-red-500 dark:text-[#8e8e8e] dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-          <WikuIcon name="log-out" size="14" />
+          <AppIcon name="log-out" size="14" />
         </button>
       </div>
     </div>
@@ -537,7 +537,7 @@ function stopResize() {
           <p class="text-sm font-semibold text-gray-900 dark:text-[#d4d4d4] truncate">{{ currentRail?.label || 'Menu' }}</p>
         </div>
         <button @click="$emit('toggle')" class="p-1.5 rounded text-gray-400 hover:text-gray-600 dark:text-[#8e8e8e] dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-          <WikuIcon name="chevrons-left" size="14" />
+          <AppIcon name="chevrons-left" size="14" />
         </button>
       </div>
 
@@ -546,17 +546,17 @@ function stopResize() {
           <!-- Level 2: list data dalam module (layar kecil) -->
           <div v-if="mapListModule && isSmallScreen" class="space-y-1">
             <button @click="mapListModule = null" class="w-full flex items-center gap-1.5 px-1 py-1 rounded text-[11px] font-semibold text-gray-700 dark:text-zinc-300 hover:text-primary hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-none bg-transparent text-left">
-              <WikuIcon name="arrow-left" size="12" /> Kembali ke list module
+              <AppIcon name="arrow-left" size="12" /> Kembali ke list module
             </button>
             <div class="flex items-center gap-2 px-1">
-              <WikuIcon :name="mapListModule.icon" size="13" :color="mapListModule.color" />
+              <AppIcon :name="mapListModule.icon" size="13" :color="mapListModule.color" />
               <span class="text-[10px] font-bold uppercase tracking-wider" :style="{ color: mapListModule.color }">{{ mapListModule.name }} ({{ moduleListItems.length }})</span>
             </div>
             <div class="space-y-1" style="max-height:400px;overflow-y:auto;">
               <div v-if="moduleListItems.length === 0" class="px-2 py-2 text-[10px] text-gray-500 dark:text-[#878787] italic">Belum ada data</div>
               <div v-for="item in moduleListItems" :key="item.id" @click="selectFromPanel(item)"
                 class="flex items-center gap-2 px-2 py-1.5 rounded text-xs hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer">
-                <WikuIcon :name="mapListModule.icon" size="13" :color="mapListModule.color" />
+                <AppIcon :name="mapListModule.icon" size="13" :color="mapListModule.color" />
                 <span class="truncate flex-1 text-gray-700 dark:text-zinc-300 font-medium">{{ item.name }}</span>
                 <span class="text-[10px] text-gray-400 dark:text-zinc-500 flex-shrink-0">{{ item.portAvailable || item.totalPort || '' }}</span>
               </div>
@@ -568,18 +568,18 @@ function stopResize() {
             <div class="flex items-center justify-between mb-1">
               <span class="text-[10px] font-bold text-gray-400 dark:text-zinc-500 uppercase tracking-wider">Map Modules</span>
               <button @click="openCustomModuleDialog" class="p-0.5 rounded text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors cursor-pointer border-none bg-transparent">
-                <WikuIcon name="plus" size="12" />
+                <AppIcon name="plus" size="12" />
               </button>
             </div>
             <div v-if="openMenuModule" class="fixed inset-0 z-[9998]" @click="closeModuleMenu"></div>
             <div class="space-y-1" style="max-height:400px;overflow-y:auto;">
               <div v-for="mod in allMapModules" :key="mod.name" @click="openModuleList(mod)" class="flex items-center gap-2 px-2 py-1.5 rounded text-xs hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer group">
-                <WikuIcon :name="mod.icon" size="13" :color="mod.color" />
+                <AppIcon :name="mod.icon" size="13" :color="mod.color" />
                 <span class="truncate flex-1 text-gray-700 dark:text-zinc-300 font-medium">{{ mod.name }}</span>
                 <span class="text-[10px] text-gray-400 dark:text-zinc-500 flex-shrink-0">{{ getMapModuleCount(mod.type) }}</span>
                 <div>
                   <button @click.stop="toggleModuleMenu(mod.name, $event)" class="p-0.5 rounded text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors cursor-pointer border-none bg-transparent">
-                    <WikuIcon name="more-horizontal" size="13" />
+                    <AppIcon name="more-horizontal" size="13" />
                   </button>
                 </div>
               </div>
@@ -593,7 +593,7 @@ function stopResize() {
             class="panel-item sidebar-item flex items-center text-gray-700 dark:text-[#a3a3a3] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent"
             :class="isRouteMatch(page) ? 'sidebar-item-active text-primary' : ''"
           >
-            <WikuIcon :name="page.icon" size="14" class="flex-shrink-0" :class="isRouteMatch(page) ? 'text-primary' : 'text-gray-400 dark:text-[#8e8e8e]'" />
+            <AppIcon :name="page.icon" size="14" class="flex-shrink-0" :class="isRouteMatch(page) ? 'text-primary' : 'text-gray-400 dark:text-[#8e8e8e]'" />
             <span class="truncate flex-1 text-left font-medium">{{ page.name }}</span>
           </button>
 
@@ -608,7 +608,7 @@ function stopResize() {
                 class="p-0.5 rounded text-gray-400 dark:text-zinc-500 hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer border-0 bg-transparent"
                 title="Tambah grup"
               >
-                <WikuIcon name="plus" size="13" />
+                <AppIcon name="plus" size="13" />
               </button>
             </div>
             <div v-if="taskStore.groups.length" class="max-h-56 overflow-y-auto pr-0.5 space-y-0.5">
@@ -620,7 +620,7 @@ function stopResize() {
                   ? 'bg-primary/10 text-primary font-medium'
                   : 'text-gray-600 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-white/5'"
               >
-                <WikuIcon :name="g.icon || 'layers'" size="13" class="flex-shrink-0" :class="taskStore.selectedGroupId === g.id ? 'text-primary' : 'text-gray-400 dark:text-zinc-500'" />
+                <AppIcon :name="g.icon || 'layers'" size="13" class="flex-shrink-0" :class="taskStore.selectedGroupId === g.id ? 'text-primary' : 'text-gray-400 dark:text-zinc-500'" />
                 <span class="truncate flex-1">{{ g.title }}</span>
                 <span class="text-[10px] text-gray-400 dark:text-zinc-500 flex-shrink-0">{{ g.taskCount ?? 0 }}</span>
                 <button
@@ -628,7 +628,7 @@ function stopResize() {
                   @click.stop="toggleTaskGroupMenu(g.id, $event)"
                   class="p-0.5 rounded text-gray-400 dark:text-zinc-500 hover:text-gray-600 dark:hover:text-zinc-300 transition-colors cursor-pointer border-0 bg-transparent flex-shrink-0"
                 >
-                  <WikuIcon name="more-vertical" size="13" />
+                  <AppIcon name="more-vertical" size="13" />
                 </button>
               </div>
             </div>
@@ -648,12 +648,12 @@ function stopResize() {
               class="panel-item sidebar-item flex items-center text-gray-700 dark:text-[#a3a3a3] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent"
               :class="isRouteMatch(mod) ? 'sidebar-item-active text-primary' : ''"
             >
-              <WikuIcon :name="mod.icon" size="14" class="flex-shrink-0" :color="isRouteMatch(mod) ? '#769cfb' : mod.color" />
+              <AppIcon :name="mod.icon" size="14" class="flex-shrink-0" :color="isRouteMatch(mod) ? '#769cfb' : mod.color" />
               <span class="truncate flex-1 text-left font-medium">{{ mod.name }}</span>
             </button>
           </div>
           <div v-if="availableModules.length === 0" class="py-6 text-center">
-            <WikuIcon name="inbox" size="24" class="text-gray-300 dark:text-[#555] mb-2 block mx-auto" />
+            <AppIcon name="inbox" size="24" class="text-gray-300 dark:text-[#555] mb-2 block mx-auto" />
             <p class="text-xs text-gray-400 dark:text-[#8e8e8e]">Belum ada module</p>
           </div>
         </div>
@@ -666,10 +666,10 @@ function stopResize() {
         <div v-if="openMenuModule" class="fixed bg-white dark:bg-[#222] rounded-lg shadow-lg border border-gray-200 dark:border-[#333] py-1 z-[9999] min-w-[120px]" :style="{ top: menuPosition.top + 'px', left: menuPosition.left + 'px' }">
           <template v-for="mod in allMapModules" :key="mod.name">
             <button v-if="openMenuModule === mod.name && mod.isCustom" @click="handleRemoveCustomModule(mod.name)" class="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors cursor-pointer border-none bg-transparent">
-              <WikuIcon name="trash-2" size="11" /> Hapus
+              <AppIcon name="trash-2" size="11" /> Hapus
             </button>
             <button v-if="openMenuModule === mod.name && mod.isCustom" @click="editCustomModule(mod); openMenuModule = null" class="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#333] transition-colors cursor-pointer border-none bg-transparent">
-              <WikuIcon name="pencil" size="11" /> Edit
+              <AppIcon name="pencil" size="11" /> Edit
             </button>
             <div v-if="openMenuModule === mod.name && !mod.isCustom" class="px-3 py-1.5 text-[10px] text-gray-400 italic">Module bawaan</div>
           </template>
@@ -678,12 +678,12 @@ function stopResize() {
       <div class="px-2 pb-3 flex-shrink-0">
         <div class="relative">
           <button @click="showCreateMenu = !showCreateMenu" class="w-full flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-primary hover:bg-primary/90 transition-colors cursor-pointer border-0">
-            <WikuIcon name="plus" size="12" /><span>Baru</span>
+            <AppIcon name="plus" size="12" /><span>Baru</span>
           </button>
           <div v-if="showCreateMenu" @click="showCreateMenu = false" class="fixed inset-0 z-10" />
           <div v-if="showCreateMenu" class="absolute left-0 right-0 bottom-full mb-1 bg-white dark:bg-[#181818] rounded-lg shadow-lg border border-gray-200 dark:border-[#2a2a2a] py-1 z-20">
             <button v-for="action in quickActions" :key="action.name" @click="navigate(action); showCreateMenu = false" class="popup-item flex items-center text-gray-700 dark:text-[#a3a3a3] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-              <WikuIcon :name="action.icon" size="16" /><span class="text-xs">{{ action.name }}</span>
+              <AppIcon :name="action.icon" size="16" /><span class="text-xs">{{ action.name }}</span>
             </button>
           </div>
         </div>
@@ -702,7 +702,7 @@ function stopResize() {
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-[#2a2a2a]">
           <h2 class="text-sm font-semibold text-gray-900 dark:text-[#d4d4d4]">{{ editingModule ? 'Edit Module' : 'Buat Module Baru' }}</h2>
           <button @click="showCustomModuleDialog = false" class="p-1 rounded text-gray-400 hover:text-gray-600 dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-            <WikuIcon name="x" size="14" />
+            <AppIcon name="x" size="14" />
           </button>
         </div>
         <div class="p-4 space-y-3">
@@ -714,7 +714,7 @@ function stopResize() {
             <label class="text-xs font-medium text-gray-700 dark:text-[#a3a3a3]">Ikon</label>
             <div class="flex gap-1 flex-wrap max-h-36 overflow-y-auto">
               <button v-for="ico in iconOptions" :key="ico" @click="customModuleIcon = ico" class="w-7 h-7 rounded flex items-center justify-center transition-colors cursor-pointer border" :class="customModuleIcon === ico ? 'bg-primary text-white border-primary' : 'bg-gray-50 dark:bg-[#222] text-gray-500 dark:text-zinc-400 border-gray-200 dark:border-[#444] hover:border-primary'">
-                <WikuIcon :name="ico" size="13" />
+                <AppIcon :name="ico" size="13" />
               </button>
             </div>
           </div>
@@ -737,7 +737,7 @@ function stopResize() {
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-[#2a2a2a]">
           <h2 class="text-sm font-semibold text-gray-900 dark:text-[#d4d4d4]">Undang Staff</h2>
           <button @click="showInviteDialog = false" class="p-1 rounded text-gray-400 hover:text-gray-600 dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-            <WikuIcon name="x" size="14" />
+            <AppIcon name="x" size="14" />
           </button>
         </div>
         <div class="p-4">
@@ -751,13 +751,13 @@ function stopResize() {
               <div class="flex gap-2">
                 <WSelect v-model="selectedRole" :options="roles" :option-label="(r) => r.name" :option-value="(r) => r" placeholder="Pilih Role" :disabled="loadingRoles" class="flex-1" />
                 <button @click="openRolePage" title="Kelola Role" class="flex-shrink-0 p-1.5 rounded text-gray-400 hover:text-gray-600 dark:text-[#8e8e8e] dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-                  <WikuIcon name="shield" size="14" />
+                  <AppIcon name="shield" size="14" />
                 </button>
               </div>
             </div>
             <div class="flex gap-2 pt-2">
               <button @click="sendInvitation" :disabled="sendingInvite" class="flex-1 flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer border-0">
-                <WikuIcon v-if="sendingInvite" name="loader-2" size="12" class="animate-spin" />
+                <AppIcon v-if="sendingInvite" name="loader-2" size="12" class="animate-spin" />
                 <span>Kirim Undangan</span>
               </button>
               <button @click="showInviteDialog = false" class="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-700 dark:text-[#a3a3a3] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">Batal</button>
@@ -781,14 +781,14 @@ function stopResize() {
           @click="editTaskGroup(taskGroupMenu.group)"
           class="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer border-0 bg-transparent text-left"
         >
-          <WikuIcon name="pencil" size="12" /> Edit
+          <AppIcon name="pencil" size="12" /> Edit
         </button>
         <button
           v-if="auth.hasPermission('vendor_task_manajement_delete')"
           @click="removeTaskGroup(taskGroupMenu.group)"
           class="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-red-500 hover:bg-red-500/10 cursor-pointer border-0 bg-transparent text-left"
         >
-          <WikuIcon name="trash-2" size="12" /> Hapus
+          <AppIcon name="trash-2" size="12" /> Hapus
         </button>
       </div>
     </template>

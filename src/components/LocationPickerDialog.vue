@@ -4,7 +4,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import WDialog from '@/components/ui/WDialog.vue'
 import WButton from '@/components/ui/WButton.vue'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
@@ -158,7 +158,7 @@ function confirm() {
           placeholder="Cari lokasi (contoh: Stunen, Bogor atau Jl. Sudirman Jakarta)"
           class="flex-1 min-w-0 rounded-lg border border-gray-300 dark:border-[#333] bg-gray-50 dark:bg-[#0c0c0c] px-3 py-2 text-xs text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-[#555] outline-none focus:border-primary transition-colors" />
         <WButton severity="secondary" class="flex-shrink-0" :loading="searching" @click="doSearch">
-          <WikuIcon name="search" size="11" /> Cari
+          <AppIcon name="search" size="11" /> Cari
         </WButton>
       </div>
       <p v-if="searchError" class="text-[11px] text-amber-500 dark:text-amber-400">{{ searchError }}</p>
@@ -183,7 +183,7 @@ function confirm() {
         </div>
       </div>
       <div v-if="picked" class="bg-primary/10 text-primary rounded-lg p-2 text-xs flex items-center gap-1.5">
-        <WikuIcon name="map-pin" size="12" />
+        <AppIcon name="map-pin" size="12" />
         <span>Lat: {{ Number(picked.lat).toFixed(6) }}, Lng: {{ Number(picked.lng).toFixed(6) }}</span>
       </div>
     </div>

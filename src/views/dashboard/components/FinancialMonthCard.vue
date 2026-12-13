@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { useDashboardStore } from "@/store/modules/dashboard";
 import { formatCurrency } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 
 const emit = defineEmits(["remove"]);
@@ -71,19 +71,19 @@ const tagClass = (severity) => {
           </h3>
           <div class="flex items-center gap-1">
             <span :class="['inline-flex items-center gap-1 text-[10px] py-0.5 px-2 rounded-full font-semibold', tagClass(config.subtextSeverity)]">
-              <WikuIcon :name="config.subtextIcon" size="10" />
+              <AppIcon :name="config.subtextIcon" size="10" />
               {{ config.subtext }}
             </span>
           </div>
         </div>
         <div :class="['w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0', config.iconBg]">
-          <WikuIcon :name="config.icon" size="20" />
+          <AppIcon :name="config.icon" size="20" />
         </div>
       </div>
     </div>
     <div class="px-5 pb-2 pt-2 border-t border-gray-100 dark:border-[#2a2a2a] flex justify-end">
       <WButton severity="danger" variant="text" size="sm" @click="emit('remove')">
-        <WikuIcon name="trash-2" size="12" />
+        <AppIcon name="trash-2" size="12" />
         Hapus
       </WButton>
     </div>

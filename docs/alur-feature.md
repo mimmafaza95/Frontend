@@ -33,10 +33,10 @@ ISP Login → Sidebar → Core Network → MikroTik
 
 ### Access Mode
 - **Public** — koneksi langsung ke IP public MikroTik
-- **Privat (VPN)** — koneksi via tunnel VPN Wiku
+- **Privat (VPN)** — koneksi via tunnel VPN isp
 
 ### Backend Controller
-`backend_wiku/src/controller/isp/mikrotikController.js`
+`Backend/src/controller/isp/mikrotikController.js`
 
 ---
 
@@ -76,7 +76,7 @@ Sidebar → Workspace → Paket & Diskon
 - Profile disimpan di tabel `mapping_profiles`, bukan di `vendor_package`
 
 ### Backend
-`backend_wiku/src/controller/isp/packageController.js`
+`Backend/src/controller/isp/packageController.js`
 
 ### Model
 `VendorPackage` (tabel `vendor_package`) — paket internet yang dijual ke pelanggan
@@ -190,7 +190,7 @@ USO = (Harga - Diskon) * usoPercentage / 100
 
 ### Backend
 
-**Controller:** `backend_wiku/src/controller/isp/memberController.js`
+**Controller:** `Backend/src/controller/isp/memberController.js`
 
 **Endpoint:**
 | Method | Endpoint | Fungsi |
@@ -248,7 +248,7 @@ Sidebar → Dashboard → Mitra
 | Pelanggan | `ApiService.get("isp/mitra/customer/:id")` | `GET /isp/mitra/customer/:id` |
 
 ### Backend
-`backend_wiku/src/controller/isp/mitraController.js`
+`Backend/src/controller/isp/mitraController.js`
 
 ### Model Relasi
 ```
@@ -362,7 +362,7 @@ Sequelize error names (`SequelizeValidationError`, `SequelizeUniqueConstraintErr
 
 ## 8. File Changed / Created
 
-### Backend (`backend_wiku/`)
+### Backend (`Backend/`)
 
 | File | Status |
 |------|--------|

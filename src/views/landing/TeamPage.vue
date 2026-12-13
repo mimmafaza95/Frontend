@@ -3,7 +3,7 @@ import { ref, onMounted } from "vue";
 import axios from "axios";
 import Navbar from "./Navbar.vue";
 import FooterSection from "./FooterSection.vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { toInisialName } from "@/service/Helper";
 import { BRAND } from "./brand";
 
@@ -44,7 +44,7 @@ onMounted(async () => {
         </div>
 
         <div v-else-if="!members.length" class="mt-14 text-center text-gray-400 py-16">
-          <WikuIcon name="users" size="40" class="mx-auto mb-3" />
+          <AppIcon name="users" size="40" class="mx-auto mb-3" />
           <p class="text-sm">Belum ada data tim yang dipublikasikan.</p>
         </div>
 
@@ -69,7 +69,7 @@ onMounted(async () => {
                 rel="noopener"
                 class="inline-flex items-center gap-1 text-[11px] font-semibold text-white bg-green-500 hover:bg-green-600 px-2.5 py-1 rounded-lg transition-colors"
               >
-                <WikuIcon name="message-circle" size="11" /> WhatsApp
+                <AppIcon name="message-circle" size="11" /> WhatsApp
               </a>
               <a
                 v-if="m.socialLink"
@@ -78,7 +78,7 @@ onMounted(async () => {
                 rel="noopener"
                 class="inline-flex items-center gap-1 text-[11px] font-semibold text-accent hover:underline"
               >
-                <WikuIcon name="link" size="11" /> Profil
+                <AppIcon name="link" size="11" /> Profil
               </a>
             </div>
           </div>

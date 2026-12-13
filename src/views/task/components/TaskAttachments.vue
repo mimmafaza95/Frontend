@@ -4,7 +4,7 @@ import { useTaskStore } from "@/store/modules/task";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { formatDate } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import socket from "@/service/Socket";
 
 const props = defineProps({
@@ -127,7 +127,7 @@ function formatSize(bytes) {
   <div class="pt-4 border-t border-gray-100 dark:border-[#2a2a2a]">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
-        <WikuIcon name="paperclip" size="15" class="text-primary" />
+        <AppIcon name="paperclip" size="15" class="text-primary" />
         <span class="text-xs font-semibold text-gray-700 dark:text-zinc-200">Lampiran</span>
         <span v-if="items.length" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-primary/10 text-primary">{{ items.length }}</span>
       </div>
@@ -136,7 +136,7 @@ function formatSize(bytes) {
         :disabled="uploading"
         class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 dark:border-[#2a2a2a] text-[10px] text-gray-600 dark:text-zinc-300 hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-colors cursor-pointer bg-white dark:bg-[#181818] disabled:opacity-50"
       >
-        <WikuIcon :name="uploading ? 'loader-2' : 'upload'" size="12" :class="uploading ? 'animate-spin' : ''" />
+        <AppIcon :name="uploading ? 'loader-2' : 'upload'" size="12" :class="uploading ? 'animate-spin' : ''" />
         Unggah
       </button>
       <input ref="fileInput" type="file" multiple class="hidden" @change="onFileChange" />
@@ -157,7 +157,7 @@ function formatSize(bytes) {
         >
           <img v-if="isImage(a)" :src="a.previewUrl || a.fileUrl" class="w-full h-full object-cover" />
           <div v-else class="w-full h-full flex items-center justify-center">
-            <WikuIcon name="file-text" size="24" class="text-gray-400" />
+            <AppIcon name="file-text" size="24" class="text-gray-400" />
           </div>
         </button>
         <p class="text-[10px] text-gray-600 dark:text-zinc-300 line-clamp-2 break-all leading-snug">{{ a.fileName }}</p>
@@ -167,7 +167,7 @@ function formatSize(bytes) {
           class="absolute top-1 right-1 w-5 h-5 rounded-full bg-gray-700/80 dark:bg-zinc-600 text-white flex items-center justify-center cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
           title="Hapus"
         >
-          <WikuIcon name="x" size="11" />
+          <AppIcon name="x" size="11" />
         </button>
       </div>
     </div>
@@ -176,7 +176,7 @@ function formatSize(bytes) {
       v-else
       class="py-6 text-center border border-dashed border-gray-200 dark:border-[#2a2a2a] rounded-lg"
     >
-      <WikuIcon name="upload-cloud" size="20" class="mx-auto text-gray-300 mb-1" />
+      <AppIcon name="upload-cloud" size="20" class="mx-auto text-gray-300 mb-1" />
       <p class="text-[11px] text-gray-400">Belum ada lampiran</p>
     </div>
 
@@ -188,7 +188,7 @@ function formatSize(bytes) {
             @click="preview = null"
             class="absolute -top-9 right-0 p-1 rounded text-white/80 hover:text-white hover:bg-white/10 cursor-pointer"
           >
-            <WikuIcon name="x" size="20" />
+            <AppIcon name="x" size="20" />
           </button>
           <template v-if="preview.type === 'image'">
             <img :src="preview.url" class="max-w-[92vw] max-h-[84vh] rounded-lg object-contain shadow-2xl" />
@@ -202,7 +202,7 @@ function formatSize(bytes) {
             </div>
           </template>
           <div v-else class="bg-white dark:bg-[#181818] rounded-xl p-6 flex flex-col items-center gap-3 min-w-[260px] max-w-[92vw]">
-            <WikuIcon name="file-text" size="40" class="text-gray-400" />
+            <AppIcon name="file-text" size="40" class="text-gray-400" />
             <p class="text-sm text-gray-700 dark:text-zinc-200 text-center break-all">{{ preview.name }}</p>
             <p class="text-[11px] text-gray-400">Preview tidak tersedia untuk jenis file ini</p>
             <div class="flex gap-2">

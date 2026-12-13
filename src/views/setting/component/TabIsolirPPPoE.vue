@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useAuthStore } from "@/store/auth";
 import { useToastStore } from "@/stores/toast";
 import { copyText } from "@/service/Helper";
@@ -93,7 +93,7 @@ const steps = [
     <!-- IP Config -->
     <div class="bg-white dark:bg-[#151515] rounded-lg border border-gray-100 dark:border-slate-800 p-4">
       <div class="flex items-center gap-2 mb-4">
-        <WikuIcon name="settings" size="16" class="text-primary" />
+        <AppIcon name="settings" size="16" class="text-primary" />
         <span class="font-semibold text-gray-800 dark:text-gray-200">Konfigurasi IP</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -114,14 +114,14 @@ const steps = [
         </div>
       </div>
       <div class="mt-3 flex gap-2 p-3 bg-primary/5 border border-primary/20 rounded-lg text-xs">
-        <WikuIcon name="lightbulb" size="15" class="text-primary flex-shrink-0 mt-0.5" />
+        <AppIcon name="lightbulb" size="15" class="text-primary flex-shrink-0 mt-0.5" />
         <span class="text-gray-700 dark:text-gray-300">Pastikan subnet IP tidak konflik dengan jaringan lain.</span>
       </div>
     </div>
 
     <!-- Working info -->
     <div class="flex gap-3 p-4 bg-primary/5 border border-primary/20 rounded-lg">
-      <WikuIcon name="info" size="18" class="text-primary flex-shrink-0 mt-0.5" />
+      <AppIcon name="info" size="18" class="text-primary flex-shrink-0 mt-0.5" />
       <div>
         <strong class="text-gray-800 dark:text-gray-200">Cara Kerja PPPoE Isolir (Web Proxy)</strong>
         <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Saat pelanggan di-isolir, profile PPPoE diubah ke <code class="bg-white dark:bg-[#222] px-1.5 py-0.5 rounded text-primary text-[11px]">SUSPEND</code>. Pelanggan mendapat IP dari pool khusus, Web Proxy intercept HTTP request dan redirect ke halaman isolir.</p>
@@ -129,7 +129,7 @@ const steps = [
     </div>
 
     <div v-if="isV7" class="flex gap-3 p-4 bg-amber-50 dark:bg-amber-500/10 border border-amber-300 rounded-lg">
-      <WikuIcon name="alert-triangle" size="18" class="text-amber-500 flex-shrink-0 mt-0.5" />
+      <AppIcon name="alert-triangle" size="18" class="text-amber-500 flex-shrink-0 mt-0.5" />
       <div>
         <strong class="text-amber-800 dark:text-amber-300">Catatan Penting untuk RouterOS v7</strong>
         <ul class="text-xs text-amber-700 dark:text-amber-400 mt-2 space-y-1 list-disc pl-4">
@@ -152,10 +152,10 @@ const steps = [
             <p class="text-gray-600 dark:text-gray-400 text-xs">Buat IP pool khusus untuk klien PPPoE yang terisolir.</p>
             <div class="bg-slate-800 rounded-lg p-3 relative overflow-x-auto">
               <code class="text-slate-200 text-[11px] font-mono">{{ commands.step1 }}</code>
-              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step1)"><WikuIcon name="copy" size="12" /></button>
+              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step1)"><AppIcon name="copy" size="12" /></button>
             </div>
             <div class="flex gap-2 p-3 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 rounded-lg text-xs">
-              <WikuIcon name="alert-triangle" size="15" class="text-amber-500 flex-shrink-0" />
+              <AppIcon name="alert-triangle" size="15" class="text-amber-500 flex-shrink-0" />
               <span class="text-amber-800 dark:text-amber-300">Sesuaikan rentang IP sesuai konfigurasi jaringan Anda</span>
             </div>
           </template>
@@ -163,17 +163,17 @@ const steps = [
             <p class="text-gray-600 dark:text-gray-400 text-xs">Buat profile PPP untuk klien yang terisolir dengan IP dari pool khusus.</p>
             <div class="bg-slate-800 rounded-lg p-3 relative overflow-x-auto">
               <code class="text-slate-200 text-[11px] font-mono break-all">{{ commands.step2 }}</code>
-              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step2)"><WikuIcon name="copy" size="12" /></button>
+              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step2)"><AppIcon name="copy" size="12" /></button>
             </div>
           </template>
           <template v-else>
             <p class="text-gray-600 dark:text-gray-400 text-xs">Aktifkan Web Proxy di MikroTik untuk intercept HTTP request.</p>
             <div class="bg-slate-800 rounded-lg p-3 relative overflow-x-auto">
               <code class="text-slate-200 text-[11px] font-mono break-all">{{ commands.step3 }}</code>
-              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step3)"><WikuIcon name="copy" size="12" /></button>
+              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step3)"><AppIcon name="copy" size="12" /></button>
             </div>
             <div class="flex gap-2 p-3 bg-blue-50 dark:bg-blue-500/10 border border-blue-200 rounded-lg text-xs">
-              <WikuIcon name="info" size="15" class="text-blue-500 flex-shrink-0" />
+              <AppIcon name="info" size="15" class="text-blue-500 flex-shrink-0" />
               <span class="text-blue-800 dark:text-blue-300">Web Proxy akan listen di port <strong>1818</strong></span>
             </div>
           </template>
@@ -193,14 +193,14 @@ const steps = [
           </div>
           <div class="flex gap-2 flex-wrap">
             <button type="button" class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-xs font-medium hover:bg-primary-hover cursor-pointer border-0" @click="downloadErrorHtml">
-              <WikuIcon name="download" size="14" /> Download error.html
+              <AppIcon name="download" size="14" /> Download error.html
             </button>
             <button type="button" class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#222] text-gray-600 dark:text-gray-300 rounded-lg text-xs font-medium border border-gray-200 dark:border-[#333] hover:border-primary hover:text-primary cursor-pointer" @click="copy(errorHtmlContent)">
-              <WikuIcon name="copy" size="14" /> Salin Kode
+              <AppIcon name="copy" size="14" /> Salin Kode
             </button>
           </div>
           <div class="flex gap-2 p-3 bg-blue-50 dark:bg-blue-500/10 border border-blue-200 rounded-lg text-xs">
-            <WikuIcon name="upload" size="15" class="text-blue-500 flex-shrink-0" />
+            <AppIcon name="upload" size="15" class="text-blue-500 flex-shrink-0" />
             <span class="text-blue-800 dark:text-blue-300">Upload via Winbox (Files → webproxy){{ isV7 ? ' — di ROS v7 dengan storage flash, upload ke folder flash/' : '' }}</span>
           </div>
         </div>
@@ -216,39 +216,39 @@ const steps = [
           <template v-if="!isV7">
             <p class="text-gray-600 dark:text-gray-400 text-xs">2 rule: <strong>allow</strong> agar proxy bisa serve error.html, lalu <strong>deny</strong> untuk memblokir request lain.</p>
             <div class="space-y-1">
-              <span class="text-[11px] text-green-600 font-medium"><WikuIcon name="check-circle" size="12" class="inline" /> Rule 1: Allow Proxy (error.html)</span>
+              <span class="text-[11px] text-green-600 font-medium"><AppIcon name="check-circle" size="12" class="inline" /> Rule 1: Allow Proxy (error.html)</span>
               <div class="bg-slate-800 rounded-lg p-3 relative overflow-x-auto">
                 <pre class="text-slate-200 text-[11px] font-mono whitespace-pre-wrap m-0">{{ commands.step4a }}</pre>
-                <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step4a)"><WikuIcon name="copy" size="12" /></button>
+                <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step4a)"><AppIcon name="copy" size="12" /></button>
               </div>
             </div>
             <div class="space-y-1">
-              <span class="text-[11px] text-red-500 font-medium"><WikuIcon name="ban" size="12" class="inline" /> Rule 2: Deny All (tampilkan error.html)</span>
+              <span class="text-[11px] text-red-500 font-medium"><AppIcon name="ban" size="12" class="inline" /> Rule 2: Deny All (tampilkan error.html)</span>
               <div class="bg-slate-800 rounded-lg p-3 relative overflow-x-auto">
                 <pre class="text-slate-200 text-[11px] font-mono whitespace-pre-wrap m-0">{{ commands.step4b }}</pre>
-                <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step4b)"><WikuIcon name="copy" size="12" /></button>
+                <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step4b)"><AppIcon name="copy" size="12" /></button>
               </div>
             </div>
           </template>
           <template v-else>
             <p class="text-gray-600 dark:text-gray-400 text-xs">2 rule: <strong>allow</strong> agar proxy bisa serve error.html, lalu <strong>redirect</strong> untuk mengarahkan request ke proxy.</p>
             <div class="space-y-1">
-              <span class="text-[11px] text-green-600 font-medium"><WikuIcon name="check-circle" size="12" class="inline" /> Rule 1: Allow Proxy (error.html)</span>
+              <span class="text-[11px] text-green-600 font-medium"><AppIcon name="check-circle" size="12" class="inline" /> Rule 1: Allow Proxy (error.html)</span>
               <div class="bg-slate-800 rounded-lg p-3 relative overflow-x-auto">
                 <pre class="text-slate-200 text-[11px] font-mono whitespace-pre-wrap m-0">{{ commands.step4v7a }}</pre>
-                <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step4v7a)"><WikuIcon name="copy" size="12" /></button>
+                <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step4v7a)"><AppIcon name="copy" size="12" /></button>
               </div>
             </div>
             <div class="space-y-1">
-              <span class="text-[11px] text-blue-500 font-medium"><WikuIcon name="navigation" size="12" class="inline" /> Rule 2: Redirect ke Proxy</span>
+              <span class="text-[11px] text-blue-500 font-medium"><AppIcon name="navigation" size="12" class="inline" /> Rule 2: Redirect ke Proxy</span>
               <div class="bg-slate-800 rounded-lg p-3 relative overflow-x-auto">
                 <pre class="text-slate-200 text-[11px] font-mono whitespace-pre-wrap m-0">{{ commands.step4v7b }}</pre>
-                <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step4v7b)"><WikuIcon name="copy" size="12" /></button>
+                <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step4v7b)"><AppIcon name="copy" size="12" /></button>
               </div>
             </div>
           </template>
           <div class="flex gap-2 p-3 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 rounded-lg text-xs">
-            <WikuIcon name="alert-triangle" size="15" class="text-amber-500 flex-shrink-0 mt-0.5" />
+            <AppIcon name="alert-triangle" size="15" class="text-amber-500 flex-shrink-0 mt-0.5" />
             <span class="text-amber-800 dark:text-amber-300"><strong>Urutan Penting!</strong> Rule allow harus di atas rule deny/redirect.</span>
           </div>
         </div>
@@ -266,25 +266,25 @@ const steps = [
             <span class="text-[11px] text-gray-500 font-medium">NAT: Redirect HTTP ke Proxy</span>
             <div class="bg-slate-800 rounded-lg p-3 relative overflow-x-auto">
               <pre class="text-slate-200 text-[11px] font-mono whitespace-pre-wrap m-0">{{ commands.step5 }}</pre>
-              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step5)"><WikuIcon name="copy" size="12" /></button>
+              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step5)"><AppIcon name="copy" size="12" /></button>
             </div>
           </div>
           <div class="space-y-1">
-            <span class="text-[11px] text-green-600 font-medium"><WikuIcon name="check-circle" size="12" class="inline" /> Filter: Allow DNS (Port 53)</span>
+            <span class="text-[11px] text-green-600 font-medium"><AppIcon name="check-circle" size="12" class="inline" /> Filter: Allow DNS (Port 53)</span>
             <div class="bg-slate-800 rounded-lg p-3 relative overflow-x-auto">
               <pre class="text-slate-200 text-[11px] font-mono whitespace-pre-wrap m-0">{{ commands.step6a }}</pre>
-              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step6a)"><WikuIcon name="copy" size="12" /></button>
+              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step6a)"><AppIcon name="copy" size="12" /></button>
             </div>
           </div>
           <div class="space-y-1">
-            <span class="text-[11px] text-red-500 font-medium"><WikuIcon name="ban" size="12" class="inline" /> Filter: Block All Other Traffic</span>
+            <span class="text-[11px] text-red-500 font-medium"><AppIcon name="ban" size="12" class="inline" /> Filter: Block All Other Traffic</span>
             <div class="bg-slate-800 rounded-lg p-3 relative overflow-x-auto">
               <pre class="text-slate-200 text-[11px] font-mono whitespace-pre-wrap m-0">{{ commands.step6c }}</pre>
-              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step6c)"><WikuIcon name="copy" size="12" /></button>
+              <button type="button" class="absolute top-2 right-2 bg-white/10 text-slate-400 px-2 py-1 rounded text-[11px] hover:bg-white/20 hover:text-white cursor-pointer border-0" @click="copy(commands.step6c)"><AppIcon name="copy" size="12" /></button>
             </div>
           </div>
           <div class="flex gap-2 p-3 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 rounded-lg text-xs">
-            <WikuIcon name="alert-triangle" size="15" class="text-amber-500 flex-shrink-0 mt-0.5" />
+            <AppIcon name="alert-triangle" size="15" class="text-amber-500 flex-shrink-0 mt-0.5" />
             <span class="text-amber-800 dark:text-amber-300"><strong>Urutan Penting!</strong> Allow DNS → Block All Other.</span>
           </div>
         </div>
@@ -293,7 +293,7 @@ const steps = [
 
     <!-- Summary -->
     <div class="flex gap-3 p-4 bg-green-50 dark:bg-green-500/10 border border-green-200 rounded-lg">
-      <WikuIcon name="check-circle" size="20" class="text-green-500 flex-shrink-0" />
+      <AppIcon name="check-circle" size="20" class="text-green-500 flex-shrink-0" />
       <div>
         <strong class="text-green-800 dark:text-green-300">Selesai!</strong>
         <p class="text-xs text-green-700 dark:text-green-400 mt-1">Setelah setup, untuk isolir pelanggan cukup ubah profile PPPoE ke <code class="bg-green-100 dark:bg-green-500/20 px-1.5 py-0.5 rounded text-[11px]">SUSPEND</code>.</p>

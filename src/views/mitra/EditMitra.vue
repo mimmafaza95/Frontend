@@ -6,7 +6,7 @@ import { useConfirmStore } from '@/stores/confirm'
 import { useMikrotikStore } from '@/store/modules/mikrotik'
 import { usePackageStore } from '@/store/modules/package'
 import { useRegionStore } from '@/store/modules/region'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import TabBilling from '../customer/components/TabBilling.vue'
 import TabTax from '../customer/components/TabTax.vue'
 import DocumentForm from '../customer/components/DocumentForm.vue'
@@ -119,7 +119,7 @@ function formatDateToISO(val) {
 function loadMitraData(c) {
   if (!c) return
   isLoadingData.value = true
-  const s = c.setting || {}
+  const s = c.member || {}
 
   form.value.name = c.name || ''
   form.value.customerCode = c.customerCode || ''
@@ -135,7 +135,7 @@ function loadMitraData(c) {
   form.value.vendorPackageId = s.vendorPackageId ? Number(s.vendorPackageId) : ''
   form.value.price = s.price ?? ''
   form.value.username = s.username || ''
-  form.value.accountPassword = s.accountPassword || ''
+  form.value.accountPassword = s.accountPassword || s.password || ''
   form.value.profile = s.profile || ''
   form.value.vendorRegionId = s.vendorRegionId ? Number(s.vendorRegionId) : ''
   form.value.autoSuspend = s.autoSuspend ?? false
@@ -475,7 +475,7 @@ async function submit() {
 
         <div class="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-[#262626] shrink-0">
           <h3 class="text-sm font-bold text-gray-800 dark:text-zinc-200">Edit Mitra</h3>
-          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"><WikuIcon name="x" size="16" /></button>
+          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"><AppIcon name="x" size="16" /></button>
         </div>
 
         <div class="flex items-center gap-0.5 px-3 sm:px-5 pt-3 pb-0 border-b border-gray-200 dark:border-[#262626] overflow-x-auto no-scrollbar shrink-0">
@@ -496,7 +496,7 @@ async function submit() {
                   <span v-else class="text-2xl font-bold text-primary">{{ (form.name || '?').charAt(0).toUpperCase() }}</span>
                 </div>
                 <label class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary rounded-full flex items-center justify-center cursor-pointer shadow-sm">
-                  <WikuIcon name="pencil" size="11" class="text-white" />
+                  <AppIcon name="pencil" size="11" class="text-white" />
                   <input type="file" accept=".jpg,.jpeg,.png" class="hidden" @change="onLogoFile" />
                 </label>
               </div>
@@ -535,7 +535,7 @@ async function submit() {
                 <div class="relative">
                   <input :type="showPass ? 'text' : 'password'" v-model="form.password" placeholder="Kosongkan jika tidak diubah" class="w-full rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 pr-8 text-xs outline-none focus:border-primary text-gray-700 dark:text-slate-300" />
                   <button type="button" @click="showPass = !showPass" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer border-0 bg-transparent">
-                    <WikuIcon :name="showPass ? 'eye' : 'eye-off'" size="13" />
+                    <AppIcon :name="showPass ? 'eye' : 'eye-off'" size="13" />
                   </button>
                 </div>
               </div>
@@ -611,7 +611,7 @@ async function submit() {
                 <label class="text-[10px] font-bold text-gray-500 uppercase">{{ form.memberType === 'static' ? 'Alamat IP' : form.memberType === 'ppoe' ? 'Secret PPP' : 'Username Hotspot' }}</label>
                 <div class="relative">
                   <input ref="acctInput" v-model="acctSearch" @focus="acctOpen = true" @input="acctOpen = true" :placeholder="'Cari ' + (form.memberType === 'static' ? 'IP' : 'akun') + '...'" class="w-full rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 pr-8 text-xs outline-none focus:border-primary" :disabled="loadingAccounts" />
-                  <WikuIcon name="chevron-down" size="12" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                  <AppIcon name="chevron-down" size="12" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
                   <div v-if="acctOpen && filteredAccountList.length" class="absolute z-10 top-full mt-1 left-0 right-0 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg max-h-48 overflow-y-auto">
                     <button v-for="a in filteredAccountList" :key="a['.id'] || a.id" @click="selectAccount(a)" class="w-full text-left px-3 py-1.5 text-xs hover:bg-gray-50 dark:hover:bg-slate-700 border-0 bg-transparent cursor-pointer truncate" :class="form.account?.['.id'] === a['.id'] ? 'bg-primary/10 text-primary' : 'text-gray-700 dark:text-slate-300'">{{ a.name || a.user || a.address || '-' }}</button>
                   </div>
@@ -628,7 +628,7 @@ async function submit() {
                   <div class="relative">
                     <input :type="showAccountPass ? 'text' : 'password'" v-model="form.accountPassword" placeholder="******" class="w-full rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 pr-8 text-xs outline-none focus:border-primary text-gray-700 dark:text-slate-300" />
                     <button type="button" @click="showAccountPass = !showAccountPass" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer border-0 bg-transparent">
-                      <WikuIcon :name="showAccountPass ? 'eye' : 'eye-off'" size="13" />
+                      <AppIcon :name="showAccountPass ? 'eye' : 'eye-off'" size="13" />
                     </button>
                   </div>
                 </div>

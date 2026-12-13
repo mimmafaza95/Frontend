@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import ApiService from '@/service/ApiService'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps({
   item: { type: Object, required: true },
@@ -12,37 +12,12 @@ const emit = defineEmits(['close'])
 const loading = ref(true)
 const summary = ref(null)
 const healthData = ref(null)
-const aiAnalysis = ref(null)
 const systemLogs = ref([])
-const displayedAiText = ref("")
-const isTyping = ref(false)
 const error = ref(null)
 const showDetailList = ref(false)
 const detailTitle = ref('')
 const detailList = ref([])
 const detailType = ref('')
-
-const formattedAi = computed(() => {
-  if (!displayedAiText.value) return ''
-  return displayedAiText.value
-    .replace(/\*\*(.*?)\*\*/g, '<b class="text-primary dark:text-primary-light">$1</b>')
-    .replace(/\n/g, '<br>')
-})
-
-function typeEffect(text) {
-  displayedAiText.value = ""
-  isTyping.value = true
-  let i = 0
-  const timer = setInterval(() => {
-    if (i < text.length) {
-      displayedAiText.value += text.substring(i, i + 3)
-      i += 3
-    } else {
-      clearInterval(timer)
-      isTyping.value = false
-    }
-  }, 5)
-}
 
 async function fetchData() {
   loading.value = true
@@ -86,8 +61,6 @@ async function fetchData() {
     if (healthRes.data.success) {
       healthData.value = healthRes.data.data
       systemLogs.value = healthRes.data.logs || []
-      aiAnalysis.value = healthRes.data.aiAnalysis || null
-      if (aiAnalysis.value) typeEffect(aiAnalysis.value)
     }
   } catch {
     error.value = "Gagal terhubung ke MikroTik"
@@ -140,10 +113,10 @@ function openDetailList(type, title, list) {
         <div class="p-4 sm:p-6">
           <!-- Header -->
           <div class="flex items-center gap-2 mb-4">
-            <WikuIcon name="bar-chart-3" size="15" class="text-primary" />
+            <AppIcon name="bar-chart-3" size="15" class="text-primary" />
             <span class="text-sm font-bold text-gray-900 dark:text-white">Summary: {{ item.name }}</span>
             <button @click="emit('close')" class="ml-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer border-0 bg-transparent">
-              <WikuIcon name="x" size="16" />
+              <AppIcon name="x" size="16" />
             </button>
           </div>
 
@@ -154,10 +127,10 @@ function openDetailList(type, title, list) {
 
           <!-- Error -->
           <div v-else-if="error" class="text-center py-8">
-            <WikuIcon name="wifi-off" size="24" class="text-gray-300 dark:text-slate-600 mx-auto mb-2" />
+            <AppIcon name="wifi-off" size="24" class="text-gray-300 dark:text-slate-600 mx-auto mb-2" />
             <p class="text-sm text-gray-400 dark:text-slate-500 mb-3">{{ error }}</p>
             <button @click="refresh" class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-primary border border-primary/30 rounded-lg hover:bg-primary/5 cursor-pointer bg-transparent">
-              <WikuIcon name="refresh-cw" size="12" /> Coba Lagi
+              <AppIcon name="refresh-cw" size="12" /> Coba Lagi
             </button>
           </div>
 
@@ -170,14 +143,14 @@ function openDetailList(type, title, list) {
                 <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Live</span>
               </div>
               <button @click="refresh" class="flex items-center gap-1 text-[11px] font-medium text-primary hover:opacity-80 cursor-pointer border-0 bg-transparent">
-                <WikuIcon name="refresh-cw" size="11" /> Refresh
+                <AppIcon name="refresh-cw" size="11" /> Refresh
               </button>
             </div>
 
             <!-- Two Column Layout -->
-            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+            <div class="grid grid-cols-1 gap-4">
               <!-- Left: Technical -->
-              <div class="lg:col-span-3 space-y-4">
+              <div class="space-y-4">
                 <!-- System Info -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <div class="bg-gray-50 dark:bg-slate-800/50 rounded-lg p-2.5 border border-gray-100 dark:border-slate-800">
@@ -241,7 +214,7 @@ function openDetailList(type, title, list) {
                     <p class="text-[9px] font-bold text-gray-400 uppercase mb-2">Issues ({{ healthData.issues.length }})</p>
                     <div class="flex flex-wrap gap-1.5">
                       <span v-for="(iss, i) in healthData.issues" :key="i" class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium rounded-md" :class="iss.severity === 'critical' ? 'bg-red-50 dark:bg-red-900/20 text-red-600' : 'bg-amber-50 dark:bg-amber-900/20 text-amber-600'">
-                        <WikuIcon name="alert-triangle" size="10" /> {{ iss.title }}
+                        <AppIcon name="alert-triangle" size="10" /> {{ iss.title }}
                       </span>
                     </div>
                   </div>
@@ -251,7 +224,7 @@ function openDetailList(type, title, list) {
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div class="bg-white dark:bg-slate-800/30 border border-gray-100 dark:border-slate-800 rounded-xl p-3.5">
                     <div class="flex items-center gap-2 mb-2">
-                      <WikuIcon name="users" size="12" class="text-primary" />
+                      <AppIcon name="users" size="12" class="text-primary" />
                       <span class="text-[10px] font-bold text-gray-500 uppercase">PPP</span>
                     </div>
                     <div class="flex items-center justify-between">
@@ -262,7 +235,7 @@ function openDetailList(type, title, list) {
                   </div>
                   <div class="bg-white dark:bg-slate-800/30 border border-gray-100 dark:border-slate-800 rounded-xl p-3.5">
                     <div class="flex items-center gap-2 mb-2">
-                      <WikuIcon name="wifi" size="12" class="text-primary" />
+                      <AppIcon name="wifi" size="12" class="text-primary" />
                       <span class="text-[10px] font-bold text-gray-500 uppercase">Hotspot</span>
                     </div>
                     <div class="flex items-center justify-between">
@@ -272,7 +245,7 @@ function openDetailList(type, title, list) {
                   </div>
                   <div class="bg-white dark:bg-slate-800/30 border border-gray-100 dark:border-slate-800 rounded-xl p-3.5">
                     <div class="flex items-center gap-2 mb-2">
-                      <WikuIcon name="activity" size="12" class="text-primary" />
+                      <AppIcon name="activity" size="12" class="text-primary" />
                       <span class="text-[10px] font-bold text-gray-500 uppercase">Network</span>
                     </div>
                     <div class="grid grid-cols-2 gap-1 text-[10px]">
@@ -288,7 +261,7 @@ function openDetailList(type, title, list) {
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div v-if="healthData?.hardware?.some(h => h.value !== 'Not Supported')" class="bg-white dark:bg-slate-800/30 border border-gray-100 dark:border-slate-800 rounded-xl p-3.5">
                     <div class="flex items-center gap-2 mb-2">
-                      <WikuIcon name="thermometer" size="12" class="text-amber-500" />
+                      <AppIcon name="thermometer" size="12" class="text-amber-500" />
                       <span class="text-[10px] font-bold text-gray-500 uppercase">Sensors</span>
                     </div>
                     <div class="space-y-1.5">
@@ -300,7 +273,7 @@ function openDetailList(type, title, list) {
                   </div>
                   <div :class="healthData?.hardware?.some(h => h.value !== 'Not Supported') ? 'md:col-span-2' : 'md:col-span-3'" class="bg-white dark:bg-slate-800/30 border border-gray-100 dark:border-slate-800 rounded-xl p-3.5">
                     <div class="flex items-center gap-2 mb-2">
-                      <WikuIcon name="file-text" size="12" class="text-indigo-500" />
+                      <AppIcon name="file-text" size="12" class="text-indigo-500" />
                       <span class="text-[10px] font-bold text-gray-500 uppercase">System Logs</span>
                       <span class="ml-auto text-[9px] text-gray-400">Last {{ systemLogs.length }}</span>
                     </div>
@@ -315,35 +288,10 @@ function openDetailList(type, title, list) {
                 </div>
               </div>
 
-              <!-- Right: AI Analysis -->
-              <div class="lg:col-span-2">
-                <div class="bg-gradient-to-br from-indigo-50 to-white dark:from-indigo-950/30 dark:to-slate-900 border border-indigo-100 dark:border-indigo-900/30 rounded-xl p-4 sticky top-0">
-                  <div class="flex items-center gap-2 mb-3">
-                    <div class="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center">
-                      <WikuIcon name="sparkles" size="14" class="text-white" />
-                    </div>
-                    <div>
-                      <h4 class="text-sm font-bold text-indigo-900 dark:text-indigo-200">Analisa AI</h4>
-                      <p class="text-[9px] font-bold text-indigo-400 uppercase tracking-wider">Diagnosa Otomatis</p>
-                    </div>
-                  </div>
-                  <div class="bg-white/60 dark:bg-slate-800/40 backdrop-blur rounded-lg p-3 border border-indigo-50 dark:border-indigo-900/20 max-h-[400px] overflow-y-auto">
-                    <div class="text-sm text-gray-700 dark:text-slate-300 leading-relaxed">
-                      <span v-html="formattedAi" />
-                      <span v-if="isTyping" class="inline-block w-1.5 h-4 bg-indigo-500 ml-0.5 animate-pulse" />
-                    </div>
-                    <div v-if="!aiAnalysis && !loading" class="text-center py-8 text-xs text-gray-400">
-                      <WikuIcon name="bot" size="20" class="mx-auto mb-2 text-gray-300" />
-                      AI analysis tidak tersedia
-                    </div>
-                  </div>
-                  <p class="text-[9px] text-indigo-400 mt-3 flex items-center gap-1"><WikuIcon name="info" size="10" /> Analisa berdasarkan resource, log, dan sensor terbaru.</p>
-                </div>
-              </div>
             </div>
           </div>
 
-          <!-- Close -->
+                    <!-- Close -->
           <div class="flex justify-end pt-4 mt-4 border-t border-gray-100 dark:border-slate-800">
             <button @click="emit('close')" class="px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer border-0 bg-transparent">Tutup</button>
           </div>

@@ -1,6 +1,6 @@
 <script setup>
 import { useToastStore } from "@/stores/toast"
-import WikuIcon from "@/components/WikuIcon.vue"
+import AppIcon from "@/components/AppIcon.vue"
 
 const toast = useToastStore()
 
@@ -29,7 +29,7 @@ const colors = {
         colors[t.severity] || 'border-gray-200 bg-white text-gray-800'
       ]"
     >
-      <WikuIcon :name="icons[t.severity]" size="16" class="mt-0.5 shrink-0" />
+      <AppIcon :name="icons[t.severity]" size="16" class="mt-0.5 shrink-0" />
       <div class="flex-1 min-w-0">
         <p class="font-semibold text-current">{{ t.summary }}</p>
         <p v-if="t.detail" class="opacity-80 mt-0.5">{{ t.detail }}</p>

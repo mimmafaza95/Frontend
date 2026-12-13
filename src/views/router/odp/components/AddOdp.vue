@@ -3,7 +3,7 @@ import { ref, computed, watch, onMounted } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import { useMikrotikStore } from '@/store/modules/mikrotik'
 import ApiService from '@/service/ApiService'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import LocationPickerDialog from '@/components/LocationPickerDialog.vue'
 
 const props = defineProps({
@@ -162,12 +162,12 @@ const parentOptions = computed(() => {
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2">
               <div class="w-7 h-7 rounded-lg flex items-center justify-center" :style="{ backgroundColor: moduleDisplay.color + '20' }">
-                <WikuIcon :name="moduleDisplay.icon" size="14" :color="moduleDisplay.color" />
+                <AppIcon :name="moduleDisplay.icon" size="14" :color="moduleDisplay.color" />
               </div>
               <h2 class="text-sm font-bold text-gray-900 dark:text-white">{{ isEdit ? 'Ubah' : 'Tambah' }} {{ moduleDisplay.name }}</h2>
             </div>
             <button @click="close" class="text-gray-500 dark:text-[#878787] hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer border-none bg-transparent p-0.5">
-              <WikuIcon name="x" size="16" />
+              <AppIcon name="x" size="16" />
             </button>
           </div>
 
@@ -179,10 +179,10 @@ const parentOptions = computed(() => {
                 <img v-if="localForm.imageOdp" :src="localForm.imageOdp" class="w-full h-28 object-contain rounded bg-gray-50 dark:bg-[#0c0c0c]" />
                 <button v-if="localForm.imageOdp" type="button" @click.stop="removeImage"
                   class="absolute top-1 right-1 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center cursor-pointer border-none text-[10px] z-10">
-                  <WikuIcon name="x" size="10" />
+                  <AppIcon name="x" size="10" />
                 </button>
                 <div v-if="!localForm.imageOdp">
-                  <WikuIcon name="image" size="18" class="text-gray-400 dark:text-[#555] mx-auto" />
+                  <AppIcon name="image" size="18" class="text-gray-400 dark:text-[#555] mx-auto" />
                   <p class="text-[10px] text-gray-400 mt-1">Upload Foto (maks 5MB)</p>
                 </div>
               </div>
@@ -240,7 +240,7 @@ const parentOptions = computed(() => {
               </span>
               <button type="button" @click="showPicker = true"
                 class="flex-shrink-0 px-2.5 py-1.5 text-[11px] font-medium text-primary bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors cursor-pointer border border-primary/20 flex items-center gap-1">
-                <WikuIcon name="map-pin" size="11" /> Pilih di Peta
+                <AppIcon name="map-pin" size="11" /> Pilih di Peta
               </button>
             </div>
 
@@ -252,7 +252,7 @@ const parentOptions = computed(() => {
             <div class="flex justify-end gap-2 pt-3 border-t border-gray-200 dark:border-[#262626]">
               <button type="button" @click="close" class="px-3 py-1.5 text-xs font-medium text-gray-500 dark:text-[#878787] hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg transition-colors cursor-pointer border-none bg-transparent">Batal</button>
               <button type="submit" :disabled="loadingSubmit" class="px-4 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-hover disabled:opacity-50 rounded-lg transition-colors cursor-pointer border-none flex items-center gap-1.5">
-                <WikuIcon v-if="loadingSubmit" name="loader" size="12" class="animate-spin" />
+                <AppIcon v-if="loadingSubmit" name="loader" size="12" class="animate-spin" />
                 <span>{{ isEdit ? 'Simpan Perubahan' : 'Simpan Baru' }}</span>
               </button>
             </div>

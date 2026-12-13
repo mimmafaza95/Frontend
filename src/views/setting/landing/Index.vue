@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import TeamManagement from "./components/TeamManagement.vue";
 import ContentSettings from "./components/ContentSettings.vue";
 import GalleryManagement from "./components/GalleryManagement.vue";
@@ -42,7 +42,7 @@ const active = ref("content");
                   : 'text-gray-600 dark:text-[#878787] hover:bg-gray-100 dark:hover:bg-[#222] bg-transparent'
             "
           >
-            <WikuIcon :name="s.icon" size="13" />
+            <AppIcon :name="s.icon" size="13" />
             <span>{{ s.label }}</span>
             <span
               v-if="s.disabled"

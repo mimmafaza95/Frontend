@@ -4,7 +4,7 @@ import ApiService from "@/service/ApiService";
 import { useToastStore } from "@/stores/toast";
 import { useAuthStore } from "@/store/auth";
 import { formatCurrency } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WDialog from "@/components/ui/WDialog.vue";
 import WSelect from "@/components/ui/WSelect.vue";
 import WButton from "@/components/ui/WButton.vue";
@@ -61,7 +61,7 @@ const coaOptions = computed(() =>
 const selectedDevice = computed(() => listWhatsapp.value.find((d) => d.id === whatsappDeviceId.value));
 const isCustomMessageDevice = computed(() => {
   const dt = selectedDevice.value?.deviceType;
-  return dt === "wiku" || dt === "fonnte";
+  return dt === "baileys" || dt === "fonnte";
 });
 
 function buildDefaultMessage() {
@@ -153,7 +153,7 @@ async function submit() {
   <WDialog :visible="visible" :header="isMultiple ? `Terima ${paymentIds.length} Pembayaran` : 'Terima Pembayaran'" width="max-w-md" @update:visible="visible = $event">
     <div class="space-y-3">
       <div v-if="isMultiple" class="bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 rounded-lg p-2.5 flex items-center gap-2 text-[11px] text-blue-700 dark:text-blue-300">
-        <WikuIcon name="info" size="13" />
+        <AppIcon name="info" size="13" />
         <span>Anda akan menerima <b>{{ paymentIds.length }}</b> pembayaran sekaligus.</span>
       </div>
 
@@ -203,7 +203,7 @@ async function submit() {
           <textarea v-model="message" rows="6" class="w-full px-3 py-2 text-xs bg-white dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-lg text-gray-700 dark:text-zinc-300 outline-none focus:border-primary resize-none"></textarea>
         </div>
         <div v-else class="text-[11px] text-gray-500 dark:text-[#878787] bg-gray-50 dark:bg-white/5 p-2 rounded-lg flex items-center gap-2">
-          <WikuIcon name="info" size="12" /> Pesan akan menggunakan template dari pengaturan Billing.
+          <AppIcon name="info" size="12" /> Pesan akan menggunakan template dari pengaturan Billing.
         </div>
       </template>
     </div>
@@ -212,7 +212,7 @@ async function submit() {
       <div class="flex items-center justify-end gap-2">
         <WButton severity="secondary" @click="visible = false">Batal</WButton>
         <WButton :loading="loadingSubmit" @click="submit">
-          <WikuIcon name="hand-coins" size="12" class="mr-1" /> {{ isMultiple ? 'Terima Semua' : 'Simpan' }}
+          <AppIcon name="hand-coins" size="12" class="mr-1" /> {{ isMultiple ? 'Terima Semua' : 'Simpan' }}
         </WButton>
       </div>
     </template>

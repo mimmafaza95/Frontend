@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, watch } from "vue";
 import ApiService from "@/service/ApiService";
 import { toInisialName } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const props = defineProps({
   selectedTimeRange: { type: String, default: "last_day" },
@@ -49,7 +49,7 @@ watch(() => props.selectedTimeRange, fetchTop);
         <p class="text-[11px] text-gray-500 dark:text-[#8e8e8e]">Pengguna dengan penggunaan data tertinggi dalam {{ timeRangeLabel }}</p>
       </div>
       <div class="p-2 rounded-lg bg-gray-100 dark:bg-[#222]">
-        <WikuIcon name="chart-line" size="16" class="text-gray-500" />
+        <AppIcon name="chart-line" size="16" class="text-gray-500" />
       </div>
     </div>
 

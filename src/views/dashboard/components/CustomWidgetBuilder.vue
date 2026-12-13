@@ -6,7 +6,7 @@ import WDialog from "@/components/ui/WDialog.vue";
 import WInput from "@/components/ui/WInput.vue";
 import WSelect from "@/components/ui/WSelect.vue";
 import WButton from "@/components/ui/WButton.vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
@@ -419,7 +419,7 @@ function handleClose() {
                   : 'bg-gray-200 dark:bg-[#333] text-gray-400'
             ]"
           >
-            <WikuIcon v-if="currentStep > index" name="check" size="12" />
+            <AppIcon v-if="currentStep > index" name="check" size="12" />
             <span v-else>{{ index + 1 }}</span>
           </div>
           <div class="hidden sm:block text-left truncate leading-tight">
@@ -476,7 +476,7 @@ function handleClose() {
                 class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
                 :style="{ backgroundColor: `${type.color}18`, color: type.color }"
               >
-                <WikuIcon :name="type.icon" size="18" />
+                <AppIcon :name="type.icon" size="18" />
               </div>
               <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full" :class="type.badgeColor">
                 {{ type.badge }}
@@ -501,7 +501,7 @@ function handleClose() {
     <!-- Step 2: Sumber Data & Filter Waktu -->
     <div v-show="currentStep === 1" class="space-y-4">
       <div v-if="loading" class="flex flex-col items-center justify-center py-12 text-gray-400">
-        <WikuIcon name="refresh-cw" size="24" class="animate-spin text-primary mb-2" />
+        <AppIcon name="refresh-cw" size="24" class="animate-spin text-primary mb-2" />
         <span class="text-xs font-semibold">Memuat model data...</span>
       </div>
 
@@ -563,7 +563,7 @@ function handleClose() {
           <!-- Additional Filters -->
           <div v-if="filterOptions.length > 0" class="p-3.5 rounded-xl border border-gray-200/80 dark:border-[#2a2a2a] bg-white dark:bg-[#181818] space-y-3">
             <div class="flex items-center gap-1.5 text-xs font-bold text-gray-800 dark:text-gray-200">
-              <WikuIcon name="filter" size="13" class="text-primary" />
+              <AppIcon name="filter" size="13" class="text-primary" />
               <span>Filter Spesifik (Opsional)</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -607,7 +607,7 @@ function handleClose() {
               @click="form.aggregationType = ag.value"
             >
               <div class="flex items-center gap-2 mb-1.5">
-                <WikuIcon :name="ag.icon" size="14" :class="form.aggregationType === ag.value ? 'text-primary' : 'text-gray-400'" />
+                <AppIcon :name="ag.icon" size="14" :class="form.aggregationType === ag.value ? 'text-primary' : 'text-gray-400'" />
                 <span class="text-xs font-bold" :class="form.aggregationType === ag.value ? 'text-primary' : 'text-gray-900 dark:text-white'">
                   {{ ag.label }}
                 </span>
@@ -651,7 +651,7 @@ function handleClose() {
                 class="w-8 h-8 rounded-lg flex items-center justify-center"
                 :class="form.chartType === chart.value ? 'bg-primary/10 text-primary' : 'bg-gray-100 dark:bg-[#252525] text-gray-400'"
               >
-                <WikuIcon :name="chart.icon" size="16" />
+                <AppIcon :name="chart.icon" size="16" />
               </div>
               <div class="text-xs font-bold leading-tight">{{ chart.label }}</div>
             </div>
@@ -729,7 +729,7 @@ function handleClose() {
               ]"
               @click="toggleListColumn(col.value)"
             >
-              <WikuIcon v-if="form.listColumns.includes(col.value)" name="check" size="11" />
+              <AppIcon v-if="form.listColumns.includes(col.value)" name="check" size="11" />
               <span>{{ col.label }}</span>
             </button>
           </div>
@@ -806,7 +806,7 @@ function handleClose() {
                 :title="color.name"
                 @click="form.displayConfig.color = color.hex"
               >
-                <WikuIcon v-if="form.displayConfig.color === color.hex" name="check" size="13" color="white" />
+                <AppIcon v-if="form.displayConfig.color === color.hex" name="check" size="13" color="white" />
               </div>
             </div>
           </div>
@@ -829,7 +829,7 @@ function handleClose() {
                   ]"
                   @click="form.displayConfig.icon = icon"
                 >
-                  <WikuIcon :name="icon" size="14" />
+                  <AppIcon :name="icon" size="14" />
                 </div>
               </div>
             </div>
@@ -857,7 +857,7 @@ function handleClose() {
                       class="inline-flex items-center gap-1 text-[9px] py-0.5 px-2 rounded-full font-semibold mt-1.5"
                       :style="{ backgroundColor: `${form.displayConfig.color}15`, color: form.displayConfig.color }"
                     >
-                      <WikuIcon name="hash" size="10" />
+                      <AppIcon name="hash" size="10" />
                       Counter &bull; {{ form.aggregationType.toUpperCase() }}
                     </span>
                   </div>
@@ -866,7 +866,7 @@ function handleClose() {
                       class="inline-flex items-center gap-1 text-[9px] py-0.5 px-2 rounded-full font-semibold capitalize"
                       :style="{ backgroundColor: `${form.displayConfig.color}15`, color: form.displayConfig.color }"
                     >
-                      <WikuIcon name="bar-chart-3" size="10" />
+                      <AppIcon name="bar-chart-3" size="10" />
                       Grafik {{ form.chartType }}
                     </span>
                     <p class="text-[10px] text-gray-500 dark:text-[#8e8e8e] truncate">
@@ -878,7 +878,7 @@ function handleClose() {
                       class="inline-flex items-center gap-1 text-[9px] py-0.5 px-2 rounded-full font-semibold"
                       :style="{ backgroundColor: `${form.displayConfig.color}15`, color: form.displayConfig.color }"
                     >
-                      <WikuIcon name="list" size="10" />
+                      <AppIcon name="list" size="10" />
                       Tabel (Limit {{ form.listLimit }})
                     </span>
                     <p class="text-[10px] text-gray-500 dark:text-[#8e8e8e] truncate">
@@ -891,7 +891,7 @@ function handleClose() {
                   class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                   :style="{ backgroundColor: `${form.displayConfig.color}18`, color: form.displayConfig.color }"
                 >
-                  <WikuIcon :name="form.displayConfig.icon" size="20" />
+                  <AppIcon :name="form.displayConfig.icon" size="20" />
                 </div>
               </div>
 
@@ -933,7 +933,7 @@ function handleClose() {
             size="sm"
             @click="prevStep"
           >
-            <WikuIcon name="arrow-left" size="12" />
+            <AppIcon name="arrow-left" size="12" />
             Kembali
           </WButton>
           <WButton
@@ -951,7 +951,7 @@ function handleClose() {
             @click="nextStep"
           >
             <span>Lanjut</span>
-            <WikuIcon name="arrow-right" size="12" />
+            <AppIcon name="arrow-right" size="12" />
           </WButton>
           <WButton
             v-else
@@ -959,7 +959,7 @@ function handleClose() {
             :loading="saving"
             @click="handleSave"
           >
-            <WikuIcon name="check" size="12" />
+            <AppIcon name="check" size="12" />
             <span>{{ isEditing ? "Simpan Perubahan" : "Buat Widget Sekarang" }}</span>
           </WButton>
         </div>

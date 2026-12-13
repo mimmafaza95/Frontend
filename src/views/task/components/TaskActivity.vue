@@ -6,7 +6,7 @@ import { useAuthStore } from "@/store/auth";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { toInisialName, formatDate } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import CommentEditor from "./CommentEditor.vue";
 import socket from "@/service/Socket";
 
@@ -417,7 +417,7 @@ function pickEmoji(emoji) {
           class="w-7 h-7 inline-flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer border-0 bg-transparent"
           title="Cari"
         >
-          <WikuIcon name="search" size="14" />
+          <AppIcon name="search" size="14" />
         </button>
         <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gray-100 dark:bg-white/5 text-[10px] font-semibold text-gray-500 dark:text-zinc-400">
           {{ activityTab === 'internal' ? filtered.length : customerMessages.length }}
@@ -426,7 +426,7 @@ function pickEmoji(emoji) {
     </div>
     <div v-if="showSearch" class="px-4 py-2.5 border-b border-gray-100 dark:border-[#2a2a2a] flex-shrink-0 bg-white dark:bg-[#141414]">
       <div class="relative">
-        <WikuIcon name="search" size="13" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
+        <AppIcon name="search" size="13" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
         <input
           v-model="search"
           autofocus
@@ -439,11 +439,11 @@ function pickEmoji(emoji) {
     <div ref="scrollBox" class="flex-1 overflow-y-auto px-4 py-4" @click="onCommentClick">
       <template v-if="activityTab === 'internal'">
       <div v-if="loading" class="py-6 flex items-center justify-center gap-2 text-[11px] text-gray-400">
-        <WikuIcon name="loader" size="13" class="animate-spin" /> Memuat komentar...
+        <AppIcon name="loader" size="13" class="animate-spin" /> Memuat komentar...
       </div>
       <div v-else-if="!filtered.length" class="py-12 text-center">
         <div class="w-12 h-12 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center mx-auto mb-2">
-          <WikuIcon :name="search ? 'search' : 'message-square'" size="20" class="text-gray-300 dark:text-zinc-600" />
+          <AppIcon :name="search ? 'search' : 'message-square'" size="20" class="text-gray-300 dark:text-zinc-600" />
         </div>
         <p class="text-[11px] text-gray-400 dark:text-zinc-500">{{ search ? "Komentar tidak ditemukan" : "Belum ada komentar. Mulai diskusi di bawah." }}</p>
       </div>
@@ -458,7 +458,7 @@ function pickEmoji(emoji) {
               @click="toggleGroup(grp.key)"
               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#181818] text-[10px] font-semibold text-gray-500 dark:text-zinc-400 hover:text-gray-700 dark:hover:text-zinc-200 transition-colors cursor-pointer shadow-sm"
             >
-              <WikuIcon :name="collapsedGroups[grp.key] ? 'chevron-right' : 'chevron-down'" size="11" />
+              <AppIcon :name="collapsedGroups[grp.key] ? 'chevron-right' : 'chevron-down'" size="11" />
               {{ grp.label }}
               <span class="text-gray-300 dark:text-zinc-600">· {{ grp.items.length }}</span>
             </button>
@@ -471,7 +471,7 @@ function pickEmoji(emoji) {
             <div v-if="r.replayType === 'log'" class="flex gap-2.5">
               <div class="w-8 flex-shrink-0 flex justify-center">
                 <span class="mt-0.5 w-6 h-6 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-[#2a2a2a] flex items-center justify-center">
-                  <WikuIcon name="activity" size="11" class="text-gray-400 dark:text-zinc-500" />
+                  <AppIcon name="activity" size="11" class="text-gray-400 dark:text-zinc-500" />
                 </span>
               </div>
               <div class="flex-1 min-w-0 flex items-start justify-between gap-3 border-l border-dashed border-gray-200 dark:border-[#2a2a2a] pl-3 -ml-[17px] pt-0.5">
@@ -535,7 +535,7 @@ function pickEmoji(emoji) {
                           v-else
                           class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-[#2a2a2a] bg-gray-50 dark:bg-[#111] text-[10px] text-gray-600 dark:text-zinc-300 hover:border-primary transition-colors"
                         >
-                          <WikuIcon name="file-text" size="12" /> {{ att.fileName }}
+                          <AppIcon name="file-text" size="12" /> {{ att.fileName }}
                         </span>
                       </button>
                     </div>
@@ -560,15 +560,15 @@ function pickEmoji(emoji) {
                       title="Tambah reaksi"
                       class="inline-flex items-center justify-center w-6 h-6 rounded-full text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer transition-colors"
                     >
-                      <WikuIcon name="smile" size="13" />
+                      <AppIcon name="smile" size="13" />
                     </button>
                     <span class="w-px h-3 bg-gray-200 dark:bg-[#2a2a2a] mx-1" />
                     <template v-if="canModify(r)">
                       <button @click="startEdit(r)" title="Ubah komentar" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-medium text-gray-400 hover:text-primary hover:bg-primary/5 cursor-pointer transition-colors">
-                        <WikuIcon name="pencil" size="11" /> Ubah
+                        <AppIcon name="pencil" size="11" /> Ubah
                       </button>
                       <button @click="removeReply(r)" title="Hapus komentar" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-medium text-gray-400 hover:text-red-500 hover:bg-red-500/5 cursor-pointer transition-colors">
-                        <WikuIcon name="trash-2" size="11" /> Hapus
+                        <AppIcon name="trash-2" size="11" /> Hapus
                       </button>
                     </template>
                   </div>
@@ -584,7 +584,7 @@ function pickEmoji(emoji) {
       <template v-else>
         <div v-if="!customerMessages.length" class="py-12 text-center">
           <div class="w-12 h-12 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center mx-auto mb-2">
-            <WikuIcon name="message-circle" size="20" class="text-gray-300 dark:text-zinc-600" />
+            <AppIcon name="message-circle" size="20" class="text-gray-300 dark:text-zinc-600" />
           </div>
           <p class="text-[11px] text-gray-400 dark:text-zinc-500">Belum ada chat pelanggan</p>
         </div>
@@ -622,7 +622,7 @@ function pickEmoji(emoji) {
               v-else
               class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border border-gray-200 dark:border-[#2a2a2a] bg-gray-50 dark:bg-[#111] max-w-[180px]"
             >
-              <WikuIcon name="file-text" size="14" class="text-gray-400 flex-shrink-0" />
+              <AppIcon name="file-text" size="14" class="text-gray-400 flex-shrink-0" />
               <span class="text-[10px] text-gray-600 dark:text-zinc-300 truncate">{{ pf.name }}</span>
             </div>
             <button
@@ -631,7 +631,7 @@ function pickEmoji(emoji) {
               class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gray-700 dark:bg-zinc-600 text-white flex items-center justify-center cursor-pointer shadow hover:bg-red-500 transition-colors"
               title="Hapus"
             >
-              <WikuIcon name="x" size="11" />
+              <AppIcon name="x" size="11" />
             </button>
           </div>
         </div>
@@ -647,38 +647,38 @@ function pickEmoji(emoji) {
             title="Lampiran & blok"
             class="w-7 h-7 inline-flex items-center justify-center rounded-lg text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent transition-colors"
           >
-            <WikuIcon name="plus" size="15" />
+            <AppIcon name="plus" size="15" />
           </button>
           <button
             @click="openFormEmoji"
             title="Emoji"
             class="w-7 h-7 inline-flex items-center justify-center rounded-lg text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent transition-colors"
           >
-            <WikuIcon name="smile" size="15" />
+            <AppIcon name="smile" size="15" />
           </button>
           <span class="hidden sm:inline-flex items-center gap-1 ml-1 text-[10px] text-gray-300 dark:text-zinc-600 select-none">
-            <WikuIcon name="at-sign" size="12" /> mention · <b class="font-semibold">/</b> blok
+            <AppIcon name="at-sign" size="12" /> mention · <b class="font-semibold">/</b> blok
           </span>
           <button
             @click="showMore = !showMore"
             class="w-7 h-7 inline-flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer border-0 bg-transparent transition-colors ml-auto"
             title="Lainnya"
           >
-            <WikuIcon name="ellipsis" size="15" />
+            <AppIcon name="ellipsis" size="15" />
           </button>
           <button
             @click="onClickComment"
             :disabled="sending"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-white text-[11px] font-semibold hover:bg-primary-hover disabled:opacity-40 cursor-pointer transition-colors shadow-sm"
           >
-            <WikuIcon v-if="sending" name="loader" size="12" class="animate-spin" />
-            <WikuIcon v-else name="send" size="12" />
+            <AppIcon v-if="sending" name="loader" size="12" class="animate-spin" />
+            <AppIcon v-else name="send" size="12" />
             Kirim
           </button>
         </div>
         <div v-if="showMore" class="mx-2 mb-2 rounded-lg border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#181818] shadow-lg py-1">
           <button @click="clearComment" class="w-full flex items-center gap-2 px-3 py-1.5 text-left text-[11px] text-gray-600 dark:text-zinc-300 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer">
-            <WikuIcon name="eraser" size="13" /> Bersihkan komentar
+            <AppIcon name="eraser" size="13" /> Bersihkan komentar
           </button>
         </div>
         <input ref="imageInput" type="file" accept="image/*" class="hidden" @change="onPlusUpload" />
@@ -695,10 +695,10 @@ function pickEmoji(emoji) {
         >
           <p class="px-3 py-1.5 text-[10px] font-semibold text-gray-400 uppercase">Lampiran</p>
           <button type="button" @click="pickImage" class="w-full flex items-center gap-2 px-3 py-1.5 text-left text-xs text-gray-700 dark:text-zinc-200 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer">
-            <WikuIcon name="image" size="14" class="text-gray-500 dark:text-zinc-400" /> Unggah gambar
+            <AppIcon name="image" size="14" class="text-gray-500 dark:text-zinc-400" /> Unggah gambar
           </button>
           <button type="button" @click="pickFile" class="w-full flex items-center gap-2 px-3 py-1.5 text-left text-xs text-gray-700 dark:text-zinc-200 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer">
-            <WikuIcon name="paperclip" size="14" class="text-gray-500 dark:text-zinc-400" /> Unggah file
+            <AppIcon name="paperclip" size="14" class="text-gray-500 dark:text-zinc-400" /> Unggah file
           </button>
           <p class="px-3 py-1.5 mt-1 border-t border-gray-100 dark:border-[#2a2a2a] text-[10px] font-semibold text-gray-400 uppercase">Sisipkan</p>
           <button
@@ -708,7 +708,7 @@ function pickEmoji(emoji) {
             @click="insertBlock(b)"
             class="w-full flex items-center gap-2 px-3 py-1.5 text-left text-xs text-gray-700 dark:text-zinc-200 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer"
           >
-            <WikuIcon :name="b.icon" size="14" class="text-gray-500 dark:text-zinc-400" /> {{ b.title }}
+            <AppIcon :name="b.icon" size="14" class="text-gray-500 dark:text-zinc-400" /> {{ b.title }}
           </button>
         </div>
       </template>
@@ -722,14 +722,14 @@ function pickEmoji(emoji) {
             @click="preview = null"
             class="absolute -top-9 right-0 p-1 rounded text-white/80 hover:text-white hover:bg-white/10 cursor-pointer"
           >
-            <WikuIcon name="x" size="20" />
+            <AppIcon name="x" size="20" />
           </button>
           <template v-if="preview.isImage">
             <img :src="preview.url" class="max-w-[92vw] max-h-[84vh] rounded-lg object-contain shadow-2xl" />
             <p class="mt-2 text-xs text-white/80 truncate max-w-[80vw]">{{ preview.name }}</p>
           </template>
           <div v-else class="bg-white dark:bg-[#181818] rounded-xl p-6 flex flex-col items-center gap-3 min-w-[260px] max-w-[92vw]">
-            <WikuIcon name="file-text" size="40" class="text-gray-400" />
+            <AppIcon name="file-text" size="40" class="text-gray-400" />
             <p class="text-sm text-gray-700 dark:text-zinc-200 text-center break-all">{{ preview.name }}</p>
             <div class="flex gap-2">
               <a :href="preview.url" target="_blank" class="px-3 py-1.5 rounded-md bg-primary text-white text-xs hover:bg-primary-hover">Buka</a>

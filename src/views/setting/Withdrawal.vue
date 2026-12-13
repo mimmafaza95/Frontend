@@ -4,7 +4,7 @@ import { useAuthStore } from "@/store/auth";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 import WInput from "@/components/ui/WInput.vue";
 import WDialog from "@/components/ui/WDialog.vue";
@@ -165,7 +165,7 @@ onMounted(async () => {
     <!-- Toolbar -->
     <div class="h-11 flex items-center justify-between px-4 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-[#878787]">
-        <WikuIcon name="banknote" size="14" class="text-primary" />
+        <AppIcon name="banknote" size="14" class="text-primary" />
         <span class="font-semibold text-gray-700 dark:text-zinc-300">Penarikan Dana</span>
       </div>
       <span v-if="!isIsp" class="text-[11px] text-gray-500 dark:text-[#878787]">
@@ -177,7 +177,7 @@ onMounted(async () => {
       <!-- Mitra: saldo per server mikrotik -->
       <template v-if="!isIsp">
         <div v-if="!hasBank" class="rounded-xl border border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10 p-4 flex items-start gap-3">
-          <WikuIcon name="alert-triangle" size="18" class="text-red-500 flex-shrink-0 mt-0.5" />
+          <AppIcon name="alert-triangle" size="18" class="text-red-500 flex-shrink-0 mt-0.5" />
           <div class="flex-1">
             <p class="text-xs font-semibold text-red-700 dark:text-red-400">Rekening Belum Terdaftar</p>
             <p class="text-[11px] text-red-600 dark:text-red-400/80 mt-0.5">Tambahkan rekening bank di Pengaturan → Pembayaran untuk melakukan penarikan.</p>
@@ -194,7 +194,7 @@ onMounted(async () => {
             <div class="p-3 space-y-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="w-7 h-7 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <WikuIcon name="router" size="13" class="text-primary" />
+                  <AppIcon name="router" size="13" class="text-primary" />
                 </div>
                 <div class="min-w-0 flex-1">
                   <p class="text-[11px] font-semibold text-gray-900 dark:text-white truncate">{{ m.name }}</p>
@@ -221,14 +221,14 @@ onMounted(async () => {
                 :disabled="!hasBank || Number(m.balance) < MIN_WITHDRAW"
                 @click="openDialog(m)"
               >
-                <WikuIcon name="arrow-up-right" size="12" />
+                <AppIcon name="arrow-up-right" size="12" />
                 Tarik Dana
               </button>
             </div>
           </div>
         </div>
         <div v-else class="rounded-xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-[#151515] py-16 text-center">
-          <WikuIcon name="router" size="26" class="text-gray-300 mb-2 block mx-auto" />
+          <AppIcon name="router" size="26" class="text-gray-300 mb-2 block mx-auto" />
           <p class="text-xs text-gray-400">Belum ada server MikroTik terdaftar.</p>
         </div>
       </template>
@@ -286,7 +286,7 @@ onMounted(async () => {
 
         <div v-if="!loading && items.length === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400 dark:text-[#878787]">
           <div class="text-center">
-            <WikuIcon name="banknote" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
+            <AppIcon name="banknote" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
             <p>Belum ada pengajuan penarikan</p>
           </div>
         </div>
@@ -300,7 +300,7 @@ onMounted(async () => {
           <p class="text-[11px] text-gray-500 mb-2">Dana akan dikirim ke:</p>
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-lg bg-white dark:bg-[#151515] border border-gray-200 dark:border-[#333] flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="landmark" size="16" class="text-primary" />
+              <AppIcon name="landmark" size="16" class="text-primary" />
             </div>
             <div>
               <p class="text-xs font-semibold text-gray-900 dark:text-white">{{ bank.accountNumber }} — {{ bank.bankName }}</p>

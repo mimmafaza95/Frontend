@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps({
   modelValue: { default: null },
@@ -198,9 +198,9 @@ onUnmounted(() => {
         @mousedown.prevent="clear"
         class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"
       >
-        <WikuIcon name="x" size="13" />
+        <AppIcon name="x" size="13" />
       </button>
-      <WikuIcon v-else name="chevron-down" size="14" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+      <AppIcon v-else name="chevron-down" size="14" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
     </div>
 
     <Teleport to="body">

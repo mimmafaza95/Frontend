@@ -3,7 +3,7 @@ import { ref, computed, onMounted } from "vue";
 import { useAuthStore } from "@/store/auth";
 import { useToastStore } from "@/stores/toast";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 import WInput from "@/components/ui/WInput.vue";
 import WDialog from "@/components/ui/WDialog.vue";
@@ -199,7 +199,7 @@ onMounted(loadSettings);
     </div>
 
     <div v-if="loading" class="flex justify-center py-16">
-      <WikuIcon name="loader-2" size="24" class="text-primary animate-spin" />
+      <AppIcon name="loader-2" size="24" class="text-primary animate-spin" />
     </div>
 
     <template v-else>
@@ -207,7 +207,7 @@ onMounted(loadSettings);
       <div class="bg-white dark:bg-[#151515] rounded-xl border border-gray-100 dark:border-slate-800">
         <div class="flex items-center gap-3 p-4 border-b border-gray-100 dark:border-slate-800">
           <div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <WikuIcon name="credit-card" size="18" class="text-primary" />
+            <AppIcon name="credit-card" size="18" class="text-primary" />
           </div>
           <div class="flex-1 min-w-0">
             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Payment Gateway — Tripay</h3>
@@ -252,7 +252,7 @@ onMounted(loadSettings);
       <div class="bg-white dark:bg-[#151515] rounded-xl border border-gray-100 dark:border-slate-800">
         <div class="flex items-center gap-3 p-4 border-b border-gray-100 dark:border-slate-800">
           <div class="w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center flex-shrink-0">
-            <WikuIcon name="receipt" size="18" class="text-amber-600" />
+            <AppIcon name="receipt" size="18" class="text-amber-600" />
           </div>
           <div class="min-w-0">
             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Biaya Admin</h3>
@@ -289,7 +289,7 @@ onMounted(loadSettings);
       <div v-if="!isIsp" class="bg-white dark:bg-[#151515] rounded-xl border border-gray-100 dark:border-slate-800">
         <div class="flex items-center gap-3 p-4 border-b border-gray-100 dark:border-slate-800">
           <div class="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-            <WikuIcon name="landmark" size="18" class="text-emerald-600" />
+            <AppIcon name="landmark" size="18" class="text-emerald-600" />
           </div>
           <div class="min-w-0">
             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Rekening Penarikan</h3>
@@ -320,7 +320,7 @@ onMounted(loadSettings);
         <div class="flex items-center justify-between gap-3 p-4 border-b border-gray-100 dark:border-slate-800">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="list-checks" size="18" class="text-indigo-600" />
+              <AppIcon name="list-checks" size="18" class="text-indigo-600" />
             </div>
             <div class="min-w-0">
               <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Metode Pembayaran Aktif</h3>
@@ -332,10 +332,10 @@ onMounted(loadSettings);
 
         <div class="p-4">
           <div v-if="loadingChannels" class="flex justify-center py-8">
-            <WikuIcon name="loader-2" size="20" class="text-primary animate-spin" />
+            <AppIcon name="loader-2" size="20" class="text-primary animate-spin" />
           </div>
           <div v-else-if="!Object.keys(channelGroups).length" class="py-8 text-center">
-            <WikuIcon name="inbox" size="24" class="text-gray-300 mb-2 block mx-auto" />
+            <AppIcon name="inbox" size="24" class="text-gray-300 mb-2 block mx-auto" />
             <p class="text-xs text-gray-400">{{ channelError || (tripayReady ? "Gagal memuat metode dari Tripay." : "Kredensial Tripay belum diatur.") }}</p>
             <button v-if="tripayReady" class="text-[11px] font-medium text-primary hover:underline mt-2 bg-transparent border-none cursor-pointer" @click="loadChannels">Muat ulang</button>
           </div>
@@ -351,7 +351,7 @@ onMounted(loadSettings);
             </div>
           </div>
           <div v-else class="py-8 text-center">
-            <WikuIcon name="inbox" size="24" class="text-gray-300 mb-2 block mx-auto" />
+            <AppIcon name="inbox" size="24" class="text-gray-300 mb-2 block mx-auto" />
             <p class="text-xs text-gray-400">Belum ada metode pembayaran dipilih.</p>
             <button class="text-[11px] font-medium text-primary hover:underline mt-2 bg-transparent border-none cursor-pointer" @click="showMethodsDialog = true">Kelola Metode</button>
           </div>
@@ -385,7 +385,7 @@ onMounted(loadSettings);
                     <p class="text-[11px] font-semibold text-gray-800 dark:text-gray-200 truncate">{{ m.name }}</p>
                     <p class="text-[10px] text-gray-400 truncate">{{ m.code }}</p>
                   </div>
-                  <WikuIcon :name="selectedMethods.includes(m.code) ? 'check-circle' : 'circle'" size="15" :class="selectedMethods.includes(m.code) ? 'text-indigo-500' : 'text-gray-300'" class="flex-shrink-0" />
+                  <AppIcon :name="selectedMethods.includes(m.code) ? 'check-circle' : 'circle'" size="15" :class="selectedMethods.includes(m.code) ? 'text-indigo-500' : 'text-gray-300'" class="flex-shrink-0" />
                 </button>
               </div>
             </div>

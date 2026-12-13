@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from "vue";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import AddEdit from "./component/AddEdit.vue";
@@ -205,17 +205,17 @@ function renderRegions() {
     <div class="h-10 flex items-center justify-between px-4 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1 bg-gray-100 dark:bg-[#151515] border border-gray-200 dark:border-[#262626] rounded-lg p-0.5">
-          <button @click="viewMode = 'table'" class="flex items-center justify-center w-7 h-7 rounded transition-all cursor-pointer border-0" :class="viewMode === 'table' ? 'bg-white dark:bg-[#222] text-gray-900 dark:text-white shadow-xs' : 'text-gray-400 dark:text-[#878787] hover:text-gray-700'"><WikuIcon name="list" size="13" /></button>
-          <button @click="viewMode = 'grid'" class="flex items-center justify-center w-7 h-7 rounded transition-all cursor-pointer border-0" :class="viewMode === 'grid' ? 'bg-white dark:bg-[#222] text-gray-900 dark:text-white shadow-xs' : 'text-gray-400 dark:text-[#878787] hover:text-gray-700'"><WikuIcon name="grid" size="13" /></button>
-          <button @click="viewMode = 'map'" class="flex items-center justify-center w-7 h-7 rounded transition-all cursor-pointer border-0" :class="viewMode === 'map' ? 'bg-white dark:bg-[#222] text-gray-900 dark:text-white shadow-xs' : 'text-gray-400 dark:text-[#878787] hover:text-gray-700'"><WikuIcon name="map" size="13" /></button>
+          <button @click="viewMode = 'table'" class="flex items-center justify-center w-7 h-7 rounded transition-all cursor-pointer border-0" :class="viewMode === 'table' ? 'bg-white dark:bg-[#222] text-gray-900 dark:text-white shadow-xs' : 'text-gray-400 dark:text-[#878787] hover:text-gray-700'"><AppIcon name="list" size="13" /></button>
+          <button @click="viewMode = 'grid'" class="flex items-center justify-center w-7 h-7 rounded transition-all cursor-pointer border-0" :class="viewMode === 'grid' ? 'bg-white dark:bg-[#222] text-gray-900 dark:text-white shadow-xs' : 'text-gray-400 dark:text-[#878787] hover:text-gray-700'"><AppIcon name="grid" size="13" /></button>
+          <button @click="viewMode = 'map'" class="flex items-center justify-center w-7 h-7 rounded transition-all cursor-pointer border-0" :class="viewMode === 'map' ? 'bg-white dark:bg-[#222] text-gray-900 dark:text-white shadow-xs' : 'text-gray-400 dark:text-[#878787] hover:text-gray-700'"><AppIcon name="map" size="13" /></button>
         </div>
         <div v-if="viewMode !== 'map'" class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-0.5 text-[11px] min-w-[200px]">
-          <WikuIcon name="search" size="11" />
+          <AppIcon name="search" size="11" />
           <input v-model="search" placeholder="Cari wilayah..." class="bg-transparent border-0 outline-none text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787] w-full text-[11px]" />
         </div>
       </div>
       <button @click="openAdd" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors cursor-pointer border-0">
-        <WikuIcon name="plus" size="11" /> Tambah
+        <AppIcon name="plus" size="11" /> Tambah
       </button>
     </div>
 
@@ -245,8 +245,8 @@ function renderRegions() {
               <td class="px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 border-r border-b border-gray-200 dark:border-[#262626]">{{ row.totalMember ?? 0 }}</td>
               <td class="px-3 py-1.5 border-b border-gray-200 dark:border-[#262626] text-right">
                 <div class="flex items-center justify-end gap-1">
-                  <button @click="openEdit(row)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent"><WikuIcon name="pencil" size="13" /></button>
-                  <button @click="confirmDelete(row)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer border-0 bg-transparent"><WikuIcon name="trash-2" size="13" /></button>
+                  <button @click="openEdit(row)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent"><AppIcon name="pencil" size="13" /></button>
+                  <button @click="confirmDelete(row)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer border-0 bg-transparent"><AppIcon name="trash-2" size="13" /></button>
                 </div>
               </td>
             </tr>
@@ -266,15 +266,15 @@ function renderRegions() {
           <div v-for="row in regionList.data" :key="row.id" class="bg-white dark:bg-[#151515] border border-gray-200 dark:border-[#262626] rounded-xl p-4 flex items-start justify-between hover:shadow-sm transition-shadow">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 mb-0.5">
-                <WikuIcon name="map-pin" size="12" class="text-primary shrink-0" />
+                <AppIcon name="map-pin" size="12" class="text-primary shrink-0" />
                 <h6 class="text-xs font-semibold text-gray-900 dark:text-white truncate">{{ row.name }}</h6>
               </div>
               <p class="text-[10px] text-gray-500 dark:text-[#878787] truncate">{{ row.regionParent || row.regionType || '-' }}</p>
               <p class="text-[11px] text-gray-700 dark:text-zinc-300 mt-1">{{ row.totalMember ?? 0 }} Pelanggan</p>
             </div>
             <div class="flex gap-0.5 ml-2 shrink-0">
-              <button @click="openEdit(row)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent"><WikuIcon name="pencil" size="12" /></button>
-              <button @click="confirmDelete(row)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer border-0 bg-transparent"><WikuIcon name="trash-2" size="12" /></button>
+              <button @click="openEdit(row)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent"><AppIcon name="pencil" size="12" /></button>
+              <button @click="confirmDelete(row)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer border-0 bg-transparent"><AppIcon name="trash-2" size="12" /></button>
             </div>
           </div>
         </div>
@@ -289,7 +289,7 @@ function renderRegions() {
       </div>
 
       <div v-if="!loading && regionList.data.length === 0 && viewMode !== 'map'" class="flex items-center justify-center py-16 text-[11px] text-gray-400 dark:text-[#878787]">
-        <div class="text-center"><WikuIcon name="map-pin" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" /><p>Belum ada wilayah</p></div>
+        <div class="text-center"><AppIcon name="map-pin" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" /><p>Belum ada wilayah</p></div>
       </div>
 
       <div v-if="viewMode !== 'map' && !loading && regionList.totalRows > 0" class="flex items-center justify-between px-4 py-2 border-t border-gray-200 dark:border-[#262626] text-[11px] text-gray-500 dark:text-[#878787]">

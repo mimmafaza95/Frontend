@@ -4,7 +4,7 @@ import ApiService from "@/service/ApiService";
 import { useToastStore } from "@/stores/toast";
 import { useAuthStore } from "@/store/auth";
 import { formatCurrency } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WDialog from "@/components/ui/WDialog.vue";
 import WSelect from "@/components/ui/WSelect.vue";
 import WButton from "@/components/ui/WButton.vue";
@@ -417,7 +417,7 @@ onMounted(() => { getCustomers(); getDiscounts(); });
       <!-- Unpaid invoices (merge) -->
       <div v-if="!formData.createAll && !formData.cancelAll && unpaidInvoices.length > 0" class="border border-gray-200 dark:border-[#2a2a2a] rounded-lg p-2.5 bg-gray-50 dark:bg-white/5">
         <div class="flex items-center gap-1.5 mb-2 text-[11px] font-semibold text-gray-600 dark:text-zinc-400">
-          <WikuIcon name="history" size="12" /> Gabungkan Tagihan Bulan Sebelumnya
+          <AppIcon name="history" size="12" /> Gabungkan Tagihan Bulan Sebelumnya
         </div>
         <div class="max-h-36 overflow-y-auto space-y-1">
           <label v-for="inv in unpaidInvoices" :key="inv.id" class="flex items-center gap-2 py-1 border-b border-dashed border-gray-200 dark:border-[#2a2a2a] last:border-0 cursor-pointer">
@@ -466,7 +466,7 @@ onMounted(() => { getCustomers(); getDiscounts(); });
       <!-- Diskon -->
       <div v-if="!formData.createAll && formData.memberId">
         <label class="flex items-center gap-1.5 text-[11px] font-medium text-gray-600 dark:text-zinc-400 mb-1">
-          <WikuIcon name="tag" size="11" class="text-green-500" /> Diskon
+          <AppIcon name="tag" size="11" class="text-green-500" /> Diskon
           <span v-if="formData.memberId && selectedCustomer?.discountMasterId" class="px-1 py-0.5 text-[9px] font-medium text-blue-600 bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-800 rounded">Dari Pelanggan</span>
         </label>
         <WSelect
@@ -522,7 +522,7 @@ onMounted(() => { getCustomers(); getDiscounts(); });
       <div class="flex items-center justify-end gap-2">
         <WButton severity="secondary" @click="visible = false">Batal</WButton>
         <WButton :loading="loadingSubmit" @click="submit">
-          <WikuIcon name="save" size="12" class="mr-1" /> Simpan
+          <AppIcon name="save" size="12" class="mr-1" /> Simpan
         </WButton>
       </div>
     </template>

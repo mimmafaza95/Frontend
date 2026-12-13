@@ -19,9 +19,9 @@ const emit = defineEmits(['add-at-location', 'select-node', 'refresh', 'update-l
 
 const dataMap = ref(null)
 const isEditMode = ref(false)
-const sateliteMap = ref(localStorage.getItem('wiku_odp_satelite') === 'true')
-const showLabel = ref(localStorage.getItem('wiku_odp_show_label') !== 'false')
-const showLegend = ref(localStorage.getItem('wiku_odp_show_legend') !== 'false')
+const sateliteMap = ref(localStorage.getItem('isp_odp_satelite') === 'true')
+const showLabel = ref(localStorage.getItem('isp_odp_show_label') !== 'false')
+const showLegend = ref(localStorage.getItem('isp_odp_show_legend') !== 'false')
 const lastCameraPos = ref(null)
 const markerData = ref({})
 const lineData = ref({})
@@ -68,19 +68,19 @@ const tileMaxNative = computed(() => {
 
 function toggleSatellite() {
   sateliteMap.value = !sateliteMap.value
-  localStorage.setItem('wiku_odp_satelite', sateliteMap.value)
+  localStorage.setItem('isp_odp_satelite', sateliteMap.value)
   rebuildMap()
 }
 
 function toggleLabel() {
   showLabel.value = !showLabel.value
-  localStorage.setItem('wiku_odp_show_label', showLabel.value)
+  localStorage.setItem('isp_odp_show_label', showLabel.value)
   rebuildMap()
 }
 
 function toggleLegend() {
   showLegend.value = !showLegend.value
-  localStorage.setItem('wiku_odp_show_legend', showLegend.value)
+  localStorage.setItem('isp_odp_show_legend', showLegend.value)
 }
 
 function mapZoomIn() { dataMap.value?.zoomIn() }

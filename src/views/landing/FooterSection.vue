@@ -1,6 +1,6 @@
 <script setup>
 import { RouterLink, useRoute, useRouter } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { BRAND, scrollToId } from "./brand";
 
 const route = useRoute();
@@ -59,7 +59,7 @@ function go(id) {
             :aria-label="s.label"
             class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-colors"
           >
-            <WikuIcon :name="s.icon" size="16" color="white" />
+            <AppIcon :name="s.icon" size="16" color="white" />
           </a>
         </div>
       </div>

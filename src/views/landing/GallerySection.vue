@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import axios from "axios";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useLandingStore } from "@/store/landing";
 
 const landing = useLandingStore();
@@ -74,7 +74,7 @@ onMounted(async () => {
           aria-label="Tutup"
           @click="closeLightbox"
         >
-          <WikuIcon name="x" size="20" />
+          <AppIcon name="x" size="20" />
         </button>
         <figure class="max-w-3xl w-full">
           <img :src="lightbox.imagePath" :alt="lightbox.caption || ''" class="w-full max-h-[75vh] object-contain rounded-xl" />

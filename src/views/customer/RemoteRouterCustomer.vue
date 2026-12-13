@@ -3,7 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 import ApiService from '@/service/ApiService'
 import { useToastStore } from '@/stores/toast'
 import { useMikrotikStore } from '@/store/modules/mikrotik'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps(['member'])
 const emit = defineEmits(['close'])
@@ -145,7 +145,7 @@ function openInNewTab() {
             <h3 class="text-sm font-bold text-gray-800 dark:text-zinc-200">Remote Router Pelanggan</h3>
             <p class="text-[11px] text-gray-400 truncate">{{ member?.user?.name || member?.name }} — {{ member?.username }}</p>
           </div>
-          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"><WikuIcon name="x" size="16" /></button>
+          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"><AppIcon name="x" size="16" /></button>
         </div>
 
         <div class="flex-1 overflow-y-auto p-5 space-y-4">
@@ -169,14 +169,14 @@ function openInNewTab() {
               </div>
               <button @click="submitToPort" :disabled="loadingSubmit" class="px-3 py-2 text-[11px] font-medium text-gray-700 dark:text-zinc-300 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-lg hover:bg-gray-200 dark:hover:bg-[#2a2a2a] disabled:opacity-50 cursor-pointer">Simpan Port</button>
               <button @click="submitHost" :disabled="loadingSubmit || !hostModel" class="flex items-center justify-center gap-1 px-3 py-2 text-[11px] font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50 cursor-pointer">
-                <WikuIcon name="save" size="12" /> Simpan & Mulai
+                <AppIcon name="save" size="12" /> Simpan & Mulai
               </button>
             </div>
           </div>
 
           <div class="flex items-center justify-between border-t border-gray-100 dark:border-slate-800 pt-3">
             <div class="flex items-center gap-2">
-              <WikuIcon name="home" size="14" class="text-gray-400" />
+              <AppIcon name="home" size="14" class="text-gray-400" />
               <span class="text-[11px] font-semibold text-gray-600 dark:text-zinc-300">Local Network (satu jaringan)</span>
             </div>
             <input type="checkbox" v-model="useLocalNetwork" class="w-4 h-4 cursor-pointer" />
@@ -185,20 +185,20 @@ function openInNewTab() {
           <!-- Status -->
           <div class="border border-gray-200 dark:border-slate-700 rounded-xl p-4">
             <div v-if="loading" class="flex items-center justify-center gap-2 py-6 text-xs text-gray-500">
-              <WikuIcon name="loader" size="16" class="animate-spin text-primary" /> Menghubungkan ke router...
+              <AppIcon name="loader" size="16" class="animate-spin text-primary" /> Menghubungkan ke router...
             </div>
             <div v-else-if="errorMsg" class="text-center py-4">
-              <WikuIcon name="triangle-alert" size="24" class="mx-auto text-red-500 mb-2" />
+              <AppIcon name="triangle-alert" size="24" class="mx-auto text-red-500 mb-2" />
               <p class="text-xs font-bold text-red-600">Gagal Terhubung</p>
               <p class="text-[11px] text-red-500 mt-1">{{ errorMsg }}</p>
               <button @click="updateNatMember" class="mt-3 px-3 py-1.5 text-[11px] text-white bg-red-600 rounded-lg cursor-pointer">Coba Lagi</button>
             </div>
             <div v-else-if="showIframe" class="text-center py-4">
-              <WikuIcon name="circle-check" size="28" class="mx-auto text-green-500 mb-2" />
+              <AppIcon name="circle-check" size="28" class="mx-auto text-green-500 mb-2" />
               <p class="text-xs font-bold text-gray-800 dark:text-zinc-200">Koneksi Berhasil</p>
               <p class="text-[11px] text-gray-500 mt-1 font-mono">{{ directUrl }}</p>
               <button @click="openInNewTab" class="mt-3 flex items-center gap-1 mx-auto px-3 py-1.5 text-[11px] text-white bg-primary rounded-lg cursor-pointer">
-                <WikuIcon name="external-link" size="12" /> Buka Router Link
+                <AppIcon name="external-link" size="12" /> Buka Router Link
               </button>
             </div>
             <p v-else class="text-[11px] text-gray-500 text-center py-4">

@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useMikrotikStore } from '@/store/modules/mikrotik'
 import { useToastStore } from '@/stores/toast'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import MikrotikSummary from './MikrotikSummary.vue'
 
 const props = defineProps({
@@ -50,7 +50,7 @@ async function testConnection() {
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-          <WikuIcon name="router" size="15" class="text-primary" />
+          <AppIcon name="router" size="15" class="text-primary" />
         </div>
         <div class="min-w-0">
           <h3 class="text-[13px] font-bold text-gray-900 dark:text-white truncate leading-tight">{{ item.name }}</h3>
@@ -61,7 +61,7 @@ async function testConnection() {
     </div>
 
     <div v-if="item.vendorName" class="flex items-center gap-1.5 text-[10px] text-gray-500 dark:text-slate-400">
-      <WikuIcon name="building-2" size="11" />
+      <AppIcon name="building-2" size="11" />
       <span class="truncate">{{ item.vendorName }}</span>
     </div>
 
@@ -78,19 +78,19 @@ async function testConnection() {
 
     <div class="flex items-center gap-1 pt-2 border-t border-gray-50 dark:border-slate-800">
       <button @click="emit('edit', item)" class="flex-1 compact-btn inline-flex items-center justify-center gap-1 rounded-lg text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors">
-        <WikuIcon name="pencil" size="12" />
+        <AppIcon name="pencil" size="12" />
         <span>Edit</span>
       </button>
       <button @click="testConnection" :disabled="testing" class="flex-1 compact-btn inline-flex items-center justify-center gap-1 rounded-lg text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors">
-        <WikuIcon name="plug" size="12" />
+        <AppIcon name="plug" size="12" />
         <span>{{ testing ? 'Testing...' : 'Test' }}</span>
       </button>
       <button @click="showSummary = true" class="flex-1 compact-btn inline-flex items-center justify-center gap-1 rounded-lg text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors">
-        <WikuIcon name="bar-chart-3" size="12" />
+        <AppIcon name="bar-chart-3" size="12" />
         <span>Info</span>
       </button>
       <button @click="emit('delete', item)" class="compact-btn-icon inline-flex items-center justify-center rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
-        <WikuIcon name="trash-2" size="12" />
+        <AppIcon name="trash-2" size="12" />
       </button>
     </div>
   </div>

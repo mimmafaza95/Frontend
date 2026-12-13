@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from "vue";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useCustomerMonitoringStore } from "@/store/modules/customerMonitoring";
 import TableAlertConfig from "./components/TableAlertConfig.vue";
@@ -93,7 +93,7 @@ onMounted(async () => {
           <p class="text-xs text-gray-500 dark:text-[#8e8e8e]">Konfigurasi aturan monitoring otomatis dan saluran notifikasi untuk peristiwa pelanggan.</p>
         </div>
         <button v-if="config.isActive" @click="openCreate" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-dark rounded-lg cursor-pointer border-0">
-          <WikuIcon name="plus" size="12" /> Buat Aturan Baru
+          <AppIcon name="plus" size="12" /> Buat Aturan Baru
         </button>
       </div>
 
@@ -102,7 +102,7 @@ onMounted(async () => {
         <!-- Channels -->
         <div class="lg:col-span-1 rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] p-4">
           <div class="flex items-center gap-2 mb-4">
-            <WikuIcon name="settings" size="16" class="text-primary" />
+            <AppIcon name="settings" size="16" class="text-primary" />
             <span class="text-sm font-semibold text-gray-900 dark:text-white">Konfigurasi Global</span>
           </div>
 
@@ -112,7 +112,7 @@ onMounted(async () => {
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-full bg-green-100 dark:bg-green-500/10 text-green-600 flex items-center justify-center">
-                    <WikuIcon name="message-circle" size="16" />
+                    <AppIcon name="message-circle" size="16" />
                   </div>
                   <div>
                     <div class="text-xs font-semibold text-gray-900 dark:text-white">WhatsApp Gateway</div>
@@ -132,7 +132,7 @@ onMounted(async () => {
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-500/10 text-blue-600 flex items-center justify-center">
-                    <WikuIcon name="mail" size="16" />
+                    <AppIcon name="mail" size="16" />
                   </div>
                   <div>
                     <div class="text-xs font-semibold text-gray-900 dark:text-white">Email SMTP</div>
@@ -168,7 +168,7 @@ onMounted(async () => {
       </div>
 
       <div v-else class="rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] p-10 text-center">
-        <WikuIcon name="frown" size="28" class="text-gray-300 dark:text-[#555] mb-2 mx-auto" />
+        <AppIcon name="frown" size="28" class="text-gray-300 dark:text-[#555] mb-2 mx-auto" />
         <p class="text-xs text-gray-400 dark:text-[#8e8e8e]">Konfigurasi belum diatur!</p>
       </div>
     </div>

@@ -6,7 +6,7 @@ import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { useAuthStore } from "@/store/auth";
 import { formatCurrency, formatDate } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import SendMessageCustomer from "@/views/customer/SendMessageCustomer.vue";
 import ApprovePayment from "./ApprovePayment.vue";
 import AddTransaction from "./AddTransaction.vue";
@@ -583,14 +583,14 @@ onUnmounted(() => {
       <!-- Filter popover -->
       <div class="relative">
         <button @click.stop="showFilterPopover = !showFilterPopover" class="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-gray-600 dark:text-[#a3a3a3] bg-white dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-50 dark:hover:bg-[#2a2a2a] cursor-pointer">
-          <WikuIcon name="filter" size="11" /> Filter
+          <AppIcon name="filter" size="11" /> Filter
           <span v-if="activeFilterCount > 0" class="px-1.5 py-0.5 rounded-full bg-primary text-white text-[9px] font-bold leading-none">{{ activeFilterCount }}</span>
         </button>
         <div v-if="showFilterPopover" @click.stop class="absolute left-0 top-full mt-1 z-50 w-72 max-w-[calc(100vw-2rem)] bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-lg shadow-lg p-3">
           <div class="flex items-center justify-between mb-3">
             <p class="text-[11px] font-semibold text-gray-800 dark:text-zinc-200">Filter Transaksi</p>
             <button v-if="activeFilterCount > 0" @click="resetFilter" class="flex items-center gap-1 text-[10px] text-gray-500 dark:text-[#878787] hover:text-gray-700 dark:hover:text-white cursor-pointer border-0 bg-transparent">
-              <WikuIcon name="x" size="10" /> Reset
+              <AppIcon name="x" size="10" /> Reset
             </button>
           </div>
           <div class="space-y-3">
@@ -634,25 +634,25 @@ onUnmounted(() => {
       <!-- Buat Invoice -->
       <div v-if="canCreateInvoice" class="flex items-center">
         <button @click="openAdd" class="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-white bg-primary hover:bg-primary-hover border border-transparent rounded whitespace-nowrap cursor-pointer" title="Buat Invoice Baru">
-          <WikuIcon name="plus" size="11" /> Buat Invoice
+          <AppIcon name="plus" size="11" /> Buat Invoice
         </button>
       </div>
 
       <!-- Search + Kolom -->
       <div class="flex items-center gap-2 w-full sm:w-auto">
         <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-0.5 text-[11px] flex-1 sm:w-56">
-          <WikuIcon name="search" size="11" class="text-gray-400 dark:text-[#878787]" />
+          <AppIcon name="search" size="11" class="text-gray-400 dark:text-[#878787]" />
           <input v-model="params.search" @input="onSearch" placeholder="Cari invoice / nama..." class="bg-transparent border-none outline-none text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787] w-full text-[11px]" />
         </div>
         <div class="relative" ref="columnPickerRef">
           <button @click.stop="showColumnPicker = !showColumnPicker" class="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-gray-600 dark:text-[#a3a3a3] bg-white dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-50 dark:hover:bg-[#2a2a2a] cursor-pointer whitespace-nowrap" title="Kustom Kolom">
-            <WikuIcon name="list" size="11" /> Kolom
+            <AppIcon name="list" size="11" /> Kolom
           </button>
           <div v-if="showColumnPicker" @click.stop class="absolute right-0 top-full mt-1 z-50 w-52 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-lg shadow-lg p-1.5">
             <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wide px-1.5 py-1">Tampilkan Kolom</p>
             <div class="max-h-72 overflow-y-auto">
               <button v-for="c in allColumns" :key="c.field" @click="toggleColumn(c.field)" class="w-full flex items-center gap-2 px-1.5 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] rounded border-0 bg-transparent cursor-pointer text-left">
-                <WikuIcon :name="visibleFields.includes(c.field) ? 'check-square' : 'square'" size="12" :class="visibleFields.includes(c.field) ? 'text-primary' : 'text-gray-300 dark:text-[#555]'" />
+                <AppIcon :name="visibleFields.includes(c.field) ? 'check-square' : 'square'" size="12" :class="visibleFields.includes(c.field) ? 'text-primary' : 'text-gray-300 dark:text-[#555]'" />
                 {{ c.header }}
               </button>
             </div>
@@ -673,10 +673,10 @@ onUnmounted(() => {
           ? 'text-green-700/50 dark:text-green-400/50 bg-green-50/50 dark:bg-green-500/5 border-green-200/60 dark:border-green-800/60'
           : 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-500/10 border-green-200 dark:border-green-800 hover:bg-green-100 dark:hover:bg-green-500/20'"
       >
-        <WikuIcon name="hand-coins" size="11" /> Terima
+        <AppIcon name="hand-coins" size="11" /> Terima
       </button>
       <button @click="deleteBulk" class="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-800 rounded hover:bg-red-100 dark:hover:bg-red-500/20 cursor-pointer">
-        <WikuIcon name="trash-2" size="11" /> Hapus
+        <AppIcon name="trash-2" size="11" /> Hapus
       </button>
     </div>
 
@@ -698,7 +698,7 @@ onUnmounted(() => {
           </tr>
           <tr v-else-if="list.length === 0">
             <td :colspan="visibleColumns.length + 2" class="px-2 py-16 text-center text-[11px] text-gray-400">
-              <WikuIcon name="inbox" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
+              <AppIcon name="inbox" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
               Tidak ada data transaksi
             </td>
           </tr>
@@ -735,36 +735,36 @@ onUnmounted(() => {
             <td class="px-2 py-1.5 border-b border-gray-100 dark:border-[#262626]/50 relative">
               <div class="flex items-center justify-end gap-1">
                 <button v-if="row.status === 'PENDING' || row.status === 'PARTIAL'" @click="openApprove(row)" class="p-1 rounded hover:bg-green-100 dark:hover:bg-green-500/20 text-green-600 dark:text-green-400 cursor-pointer border-0 bg-transparent" title="Terima Pembayaran">
-                  <WikuIcon name="hand-coins" size="14" />
+                  <AppIcon name="hand-coins" size="14" />
                 </button>
                 <button @click="toggleMenu($event, row)" class="p-1 rounded hover:bg-gray-100 dark:hover:bg-[#222] text-gray-500 dark:text-zinc-400 cursor-pointer border-0 bg-transparent" title="Opsi">
-                  <WikuIcon name="ellipsis-vertical" size="14" />
+                  <AppIcon name="ellipsis-vertical" size="14" />
                 </button>
               </div>
               <div v-if="openMenuId === row.id" @click.stop class="absolute right-0 top-full mt-1 z-50 w-52 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-lg shadow-lg py-1 text-left">
                 <button v-if="row.status === 'PENDING' || row.status === 'PARTIAL'" @click="openApprove(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                  <WikuIcon name="hand-coins" size="12" class="text-green-500" /> Terima Pembayaran
+                  <AppIcon name="hand-coins" size="12" class="text-green-500" /> Terima Pembayaran
                 </button>
                 <button v-if="canEditInvoice && !isProtected(row)" @click="openEdit(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                  <WikuIcon name="pencil" size="12" class="text-gray-400" /> Edit Invoice
+                  <AppIcon name="pencil" size="12" class="text-gray-400" /> Edit Invoice
                 </button>
                 <button @click="onSendMessage(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                  <WikuIcon name="message-circle" size="12" class="text-green-500" /> WhatsApp
+                  <AppIcon name="message-circle" size="12" class="text-green-500" /> WhatsApp
                 </button>
                 <button @click="changeSuspend(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                  <WikuIcon :name="row.member?.isolir ? 'check' : 'ban'" size="12" class="text-gray-400" />
+                  <AppIcon :name="row.member?.isolir ? 'check' : 'ban'" size="12" class="text-gray-400" />
                   {{ row.member?.isolir ? 'Aktifkan Pelanggan' : 'Isolir Pelanggan' }}
                 </button>
                 <button @click="changeDisable(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                  <WikuIcon :name="row.member?.status === 1 ? 'x-circle' : 'check-circle'" size="12" class="text-gray-400" />
+                  <AppIcon :name="row.member?.status === 1 ? 'x-circle' : 'check-circle'" size="12" class="text-gray-400" />
                   {{ row.member?.status === 1 ? 'Disable Pelanggan' : 'Enable Pelanggan' }}
                 </button>
                 <button @click="printInvoice(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                  <WikuIcon name="receipt" size="12" class="text-gray-400" /> Cetak Invoice
+                  <AppIcon name="receipt" size="12" class="text-gray-400" /> Cetak Invoice
                 </button>
                 <div class="border-t border-gray-100 dark:border-[#333] my-0.5"></div>
                 <button v-if="!isProtected(row)" @click="deleteItem(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 border-0 bg-transparent cursor-pointer">
-                  <WikuIcon name="trash-2" size="12" /> Hapus
+                  <AppIcon name="trash-2" size="12" /> Hapus
                 </button>
               </div>
             </td>

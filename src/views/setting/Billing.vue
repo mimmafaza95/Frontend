@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import { useToastStore } from "@/stores/toast";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WInput from "@/components/ui/WInput.vue";
 import WSelect from "@/components/ui/WSelect.vue";
 import WButton from "@/components/ui/WButton.vue";
@@ -184,7 +184,7 @@ onMounted(load);
       </div>
 
       <div v-if="loading" class="flex justify-center py-16">
-        <WikuIcon name="loader-2" size="24" class="text-primary animate-spin" />
+        <AppIcon name="loader-2" size="24" class="text-primary animate-spin" />
       </div>
 
       <template v-else>
@@ -192,7 +192,7 @@ onMounted(load);
         <div class="bg-white dark:bg-[#151515] rounded-xl border border-gray-100 dark:border-slate-800 flex items-center justify-between gap-3 p-4">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-[#222] flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="book-open" size="18" class="text-slate-600 dark:text-slate-300" />
+              <AppIcon name="book-open" size="18" class="text-slate-600 dark:text-slate-300" />
             </div>
             <div class="min-w-0">
               <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Tutorial Isolir</h3>
@@ -207,7 +207,7 @@ onMounted(load);
         <div class="flex items-center justify-between gap-3 p-4">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="receipt" size="18" class="text-primary" />
+              <AppIcon name="receipt" size="18" class="text-primary" />
             </div>
             <div class="min-w-0">
               <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Aktifkan Penagihan Otomatis</h3>
@@ -226,7 +226,7 @@ onMounted(load);
         <div class="bg-white dark:bg-[#151515] rounded-xl border border-gray-100 dark:border-slate-800">
           <div class="flex items-center gap-3 p-4 border-b border-gray-100 dark:border-slate-800">
             <div class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="calendar-clock" size="18" class="text-indigo-600" />
+              <AppIcon name="calendar-clock" size="18" class="text-indigo-600" />
             </div>
             <div class="min-w-0">
               <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Penagihan & Isolir</h3>
@@ -255,7 +255,7 @@ onMounted(load);
         <div class="bg-white dark:bg-[#151515] rounded-xl border border-gray-100 dark:border-slate-800">
           <div class="flex items-center gap-3 p-4 border-b border-gray-100 dark:border-slate-800">
             <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-[#222] flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="book-open" size="18" class="text-slate-600 dark:text-slate-300" />
+              <AppIcon name="book-open" size="18" class="text-slate-600 dark:text-slate-300" />
             </div>
             <div class="min-w-0">
               <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Dokumentasi Variabel</h3>
@@ -279,7 +279,7 @@ onMounted(load);
           <div class="flex items-center justify-between gap-3 p-4 border-b border-gray-100 dark:border-slate-800">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-                <WikuIcon name="message-circle" size="18" class="text-emerald-600" />
+                <AppIcon name="message-circle" size="18" class="text-emerald-600" />
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Notifikasi WhatsApp</h3>
@@ -308,7 +308,7 @@ onMounted(load);
                   :class="waTab === t.key ? 'text-primary border-b-2 border-primary' : 'text-gray-500 dark:text-[#878787] hover:text-gray-700 dark:hover:text-zinc-300'"
                   @click="waTab = t.key"
                 >
-                  <WikuIcon :name="t.icon" size="12" /> {{ t.label }}
+                  <AppIcon :name="t.icon" size="12" /> {{ t.label }}
                 </button>
               </div>
 
@@ -347,7 +347,7 @@ onMounted(load);
           <div class="flex items-center justify-between gap-3 p-4 border-b border-gray-100 dark:border-slate-800">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center flex-shrink-0">
-                <WikuIcon name="mail" size="18" class="text-blue-600" />
+                <AppIcon name="mail" size="18" class="text-blue-600" />
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Notifikasi Email</h3>
@@ -379,7 +379,7 @@ onMounted(load);
       </template>
 
       <div v-else class="rounded-xl border border-dashed border-gray-200 dark:border-slate-800 py-16 text-center">
-        <WikuIcon name="receipt" size="26" class="text-gray-300 mb-2 block mx-auto" />
+        <AppIcon name="receipt" size="26" class="text-gray-300 mb-2 block mx-auto" />
         <p class="text-xs text-gray-400">Aktifkan penagihan otomatis untuk mulai mengatur jadwal & notifikasi.</p>
       </div>
     </template>

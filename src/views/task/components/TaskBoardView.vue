@@ -4,7 +4,7 @@ import { useTaskStore } from "@/store/modules/task";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { toInisialName, formatDate } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const props = defineProps({
   tasks: { type: Array, default: () => [] },
@@ -137,7 +137,7 @@ async function addCard(col) {
           @click="emit('manage-status')"
         >
           <span class="truncate uppercase">{{ col.name }}</span>
-          <WikuIcon name="chevron-down" size="12" class="flex-shrink-0 opacity-80" />
+          <AppIcon name="chevron-down" size="12" class="flex-shrink-0 opacity-80" />
         </button>
         <span class="text-[10px] text-gray-400">{{ col.tasks.length }}</span>
         <div class="ml-auto flex items-center gap-0.5">
@@ -147,7 +147,7 @@ async function addCard(col) {
             class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer"
             title="Tambah tugas"
           >
-            <WikuIcon name="plus" size="14" />
+            <AppIcon name="plus" size="14" />
           </button>
           <button
             v-if="canUpdate && canDeleteCol(col)"
@@ -155,7 +155,7 @@ async function addCard(col) {
             class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-500/10 cursor-pointer"
             title="Hapus status"
           >
-            <WikuIcon name="trash-2" size="14" />
+            <AppIcon name="trash-2" size="14" />
           </button>
         </div>
       </div>
@@ -172,7 +172,7 @@ async function addCard(col) {
         >
           <p class="text-xs text-gray-800 dark:text-zinc-200 leading-snug mb-2 line-clamp-2">{{ task.title }}</p>
           <div v-if="subtaskProgress(task)" class="mb-2 flex items-center gap-1.5">
-            <WikuIcon name="list-checks" size="11" class="text-gray-400 dark:text-zinc-500 flex-shrink-0" />
+            <AppIcon name="list-checks" size="11" class="text-gray-400 dark:text-zinc-500 flex-shrink-0" />
             <div class="flex-1 h-1 bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
               <div
                 class="h-full rounded-full transition-all"
@@ -184,10 +184,10 @@ async function addCard(col) {
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <span v-if="task.dueDate" class="inline-flex items-center gap-0.5 text-[10px]" :class="isOverdue(task) ? 'text-red-500' : 'text-gray-400'">
-              <WikuIcon name="calendar" size="10" /> {{ formatDate(task.dueDate, "DD MMM") }}
+              <AppIcon name="calendar" size="10" /> {{ formatDate(task.dueDate, "DD MMM") }}
             </span>
             <span v-if="task.priority" class="inline-flex items-center gap-0.5 text-[10px] font-medium" :class="priorityClass(task.priority)">
-              <WikuIcon name="flag" size="10" /> {{ task.priority }}
+              <AppIcon name="flag" size="10" /> {{ task.priority }}
             </span>
             <div class="flex items-center -space-x-1.5 ml-auto">
               <span
@@ -221,7 +221,7 @@ async function addCard(col) {
               class="px-2 py-1 rounded bg-primary text-white text-[10px] font-medium disabled:opacity-40 cursor-pointer"
             >Tambah</button>
             <button @click="addingIn = null" class="p-1 rounded text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer">
-              <WikuIcon name="x" size="13" />
+              <AppIcon name="x" size="13" />
             </button>
           </div>
         </div>
@@ -233,7 +233,7 @@ async function addCard(col) {
         @click="openAdd(col)"
         class="flex items-center gap-1.5 px-2 py-2 mx-2 mb-2 rounded-md text-[11px] text-gray-500 dark:text-zinc-400 hover:bg-gray-200/60 dark:hover:bg-white/5 hover:text-primary transition-colors cursor-pointer"
       >
-        <WikuIcon name="plus" size="13" /> Tambah Tugas
+        <AppIcon name="plus" size="13" /> Tambah Tugas
       </button>
     </div>
   </div>

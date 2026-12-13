@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps({
   modelValue: [String, Date, Number],
@@ -145,9 +145,9 @@ onUnmounted(() => {
   <div class="relative w-full">
     <div ref="triggerRef" @click="toggle" class="relative w-full rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 outline-none focus-within:border-primary transition-colors cursor-pointer truncate text-gray-700 dark:text-slate-300" :class="[sizeClass, { 'opacity-50 cursor-not-allowed': disabled, 'text-gray-400': !displayValue }]">
       <span class="block truncate">{{ displayValue || placeholder }}</span>
-      <WikuIcon :name="icon" size="13" class="absolute top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" :class="iconLeft" />
+      <AppIcon :name="icon" size="13" class="absolute top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" :class="iconLeft" />
       <button v-if="clearable && modelValue" @click.stop="clearVal" class="absolute top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer border-0 bg-transparent p-0 leading-none" :class="iconRight">&times;</button>
-      <WikuIcon v-else name="chevron-down" size="13" class="absolute top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" :class="iconRight" />
+      <AppIcon v-else name="chevron-down" size="13" class="absolute top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" :class="iconRight" />
     </div>
 
     <Teleport to="body">
@@ -159,11 +159,11 @@ onUnmounted(() => {
         @click.stop
       >
         <div class="flex items-center justify-between px-2 py-1.5 border-b border-gray-100 dark:border-slate-700">
-          <button @click="prevYear" class="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer border-0 bg-transparent"><WikuIcon name="chevrons-left" size="12" /></button>
-          <button @click="prevMonth" class="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer border-0 bg-transparent"><WikuIcon name="chevron-left" size="12" /></button>
+          <button @click="prevYear" class="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer border-0 bg-transparent"><AppIcon name="chevrons-left" size="12" /></button>
+          <button @click="prevMonth" class="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer border-0 bg-transparent"><AppIcon name="chevron-left" size="12" /></button>
           <span class="text-[11px] font-semibold text-gray-700 dark:text-slate-300">{{ monthNames[month] }} {{ year }}</span>
-          <button @click="nextMonth" class="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer border-0 bg-transparent"><WikuIcon name="chevron-right" size="12" /></button>
-          <button @click="nextYear" class="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer border-0 bg-transparent"><WikuIcon name="chevrons-right" size="12" /></button>
+          <button @click="nextMonth" class="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer border-0 bg-transparent"><AppIcon name="chevron-right" size="12" /></button>
+          <button @click="nextYear" class="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer border-0 bg-transparent"><AppIcon name="chevrons-right" size="12" /></button>
         </div>
         <div class="p-1.5">
           <div class="grid grid-cols-7 mb-0.5">

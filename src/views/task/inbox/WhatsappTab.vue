@@ -6,7 +6,7 @@ import { useWhatsappStore } from "@/store/modules/whatsapp";
 import { useToastStore } from "@/stores/toast";
 import { toInisialName, formatDate } from "@/service/Helper";
 import socket from "@/service/Socket";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const store = useLiveChatStore();
 const waStore = useWhatsappStore();
@@ -25,7 +25,7 @@ const filterDeviceId = computed(() => route.query.deviceId || null);
 
 const deviceOptions = computed(() =>
   (waStore.list || [])
-    .filter((d) => d.deviceType === "official")
+    .filter((d) => d.deviceType === "waba_official")
     .map((d) => ({
       label: d.number ? `${d.name} (${d.number})` : d.name,
       value: d.id,
@@ -188,7 +188,7 @@ function scrollBottom() {
           @update:model-value="onDeviceChange"
         />
         <div class="relative">
-          <WikuIcon name="search" size="13" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
+          <AppIcon name="search" size="13" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
           <input v-model="search" placeholder="Cari nomor..." class="w-full bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#2a2a2a] rounded-lg pl-8 pr-3 py-1.5 text-xs text-gray-700 dark:text-zinc-200 outline-none focus:border-primary" />
         </div>
       </div>
@@ -220,7 +220,7 @@ function scrollBottom() {
     <div class="flex-1 min-w-0 border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-white dark:bg-[#151515] flex flex-col overflow-hidden" :class="selectedPhone ? 'flex' : 'hidden md:flex'">
       <template v-if="selectedPhone">
         <div class="flex items-center gap-2 px-3 py-2.5 border-b border-gray-100 dark:border-[#2a2a2a]">
-          <button @click="selectedPhone = null" class="md:hidden p-1 rounded text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer"><WikuIcon name="chevron-left" size="16" /></button>
+          <button @click="selectedPhone = null" class="md:hidden p-1 rounded text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer"><AppIcon name="chevron-left" size="16" /></button>
           <span class="w-7 h-7 rounded-full bg-green-500/10 text-green-600 text-[10px] font-semibold flex items-center justify-center">{{ toInisialName(store.activeWaInfo?.member?.name || store.activeWaInfo?.phoneDisplay) }}</span>
           <div class="min-w-0">
             <p class="text-xs font-semibold text-gray-800 dark:text-zinc-200 truncate">{{ store.activeWaInfo?.member?.name || store.activeWaInfo?.phoneDisplay }}</p>
@@ -252,11 +252,11 @@ function scrollBottom() {
         <div class="p-2.5 border-t border-gray-100 dark:border-[#2a2a2a] flex items-center gap-2">
           <input v-model="draft" placeholder="Tulis pesan..." @keyup.enter="send"
             class="flex-1 bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#2a2a2a] rounded-lg px-3 py-2 text-xs text-gray-700 dark:text-zinc-200 outline-none focus:border-primary" />
-          <button @click="send" :disabled="!draft.trim() || sending" class="p-2 rounded-lg bg-green-500 text-white hover:bg-green-600 disabled:opacity-40 cursor-pointer"><WikuIcon name="send" size="14" /></button>
+          <button @click="send" :disabled="!draft.trim() || sending" class="p-2 rounded-lg bg-green-500 text-white hover:bg-green-600 disabled:opacity-40 cursor-pointer"><AppIcon name="send" size="14" /></button>
         </div>
       </template>
       <div v-else class="flex-1 flex flex-col items-center justify-center text-gray-300 dark:text-zinc-600">
-        <WikuIcon name="message-circle" size="32" class="mb-2" />
+        <AppIcon name="message-circle" size="32" class="mb-2" />
         <p class="text-xs">Pilih percakapan WhatsApp</p>
       </div>
     </div>
@@ -268,7 +268,7 @@ function scrollBottom() {
           @click="mediaPreview = null"
           class="absolute -top-9 right-0 p-1 rounded text-white/80 hover:text-white hover:bg-white/10 cursor-pointer"
         >
-          <WikuIcon name="x" size="20" />
+          <AppIcon name="x" size="20" />
         </button>
         <img :src="mediaPreview" class="relative max-w-[92vw] max-h-[92vh] rounded-lg object-contain shadow-2xl" />
       </div>

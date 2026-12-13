@@ -1,6 +1,6 @@
 <script setup>
 import { useRouter } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 defineProps({ block: Object });
 const router = useRouter();
@@ -19,7 +19,7 @@ const router = useRouter();
         class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer"
         :style="{ borderColor: (link.color || '#769cfb') + '40', color: link.color || '#769cfb', backgroundColor: (link.color || '#769cfb') + '08' }"
       >
-        <WikuIcon :name="link.icon || 'link'" size="12" />
+        <AppIcon :name="link.icon || 'link'" size="12" />
         {{ link.label }}
       </button>
     </div>

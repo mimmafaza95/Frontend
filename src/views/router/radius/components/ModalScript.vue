@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useToastStore } from '@/stores/toast'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps({
   openScript: Boolean,
@@ -48,18 +48,18 @@ function download() {
         <div class="p-4 sm:p-5">
           <div class="flex items-center justify-between mb-1">
             <h2 class="text-sm font-bold text-gray-900 dark:text-white">RADIUS Server</h2>
-            <button @click="emit('update:openScript', false)" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 border-none bg-transparent p-0.5 cursor-pointer"><WikuIcon name="x" size="16" /></button>
+            <button @click="emit('update:openScript', false)" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 border-none bg-transparent p-0.5 cursor-pointer"><AppIcon name="x" size="16" /></button>
           </div>
           <p class="text-xs text-gray-500 dark:text-[#878787] mb-3">Salin → buka terminal RouterOS → paste → Enter</p>
 
           <div class="space-y-1 mb-3">
             <label class="text-[10px] font-bold text-gray-500 dark:text-[#878787] uppercase tracking-wider">IP Server Radius (Default)</label>
             <div v-if="hasIp" class="flex items-center gap-2 bg-gray-50 dark:bg-[#0c0c0c] border border-gray-200 dark:border-[#262626] rounded-lg px-3 py-2">
-              <WikuIcon name="globe" size="13" class="text-gray-400 dark:text-[#878787]" />
+              <AppIcon name="globe" size="13" class="text-gray-400 dark:text-[#878787]" />
               <span class="text-xs font-mono font-semibold text-gray-800 dark:text-zinc-200">{{ radiusIp }}</span>
             </div>
             <div v-else class="flex items-center gap-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 rounded-lg px-3 py-2">
-              <WikuIcon name="alert-circle" size="13" class="text-amber-500 flex-shrink-0" />
+              <AppIcon name="alert-circle" size="13" class="text-amber-500 flex-shrink-0" />
               <span class="text-[11px] text-amber-700 dark:text-amber-400">Belum ada IP default. Tambahkan IP pada bagian <span class="font-semibold">IP Server Radius</span> di atas.</span>
             </div>
           </div>
@@ -79,10 +79,10 @@ function download() {
 
           <div class="flex justify-end gap-2 mt-3">
             <button @click="download" :disabled="!hasIp" class="px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#222] disabled:opacity-40 disabled:cursor-not-allowed rounded-lg transition-colors cursor-pointer border-none bg-transparent flex items-center gap-1">
-              <WikuIcon name="download" size="12" /> Download .sh
+              <AppIcon name="download" size="12" /> Download .sh
             </button>
             <button @click="copyAll" :disabled="!hasIp" class="px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-hover disabled:opacity-40 disabled:cursor-not-allowed rounded-lg transition-colors cursor-pointer border-none flex items-center gap-1">
-              <WikuIcon name="copy" size="12" /> Copy Semua
+              <AppIcon name="copy" size="12" /> Copy Semua
             </button>
           </div>
 

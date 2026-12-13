@@ -4,7 +4,7 @@ import { useTaskStore } from "@/store/modules/task";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { toInisialName } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import socket from "@/service/Socket";
 
 const props = defineProps({
@@ -146,7 +146,7 @@ async function onDrop(index) {
   <div class="pt-4 border-t border-gray-100 dark:border-[#2a2a2a]">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
-        <WikuIcon name="check-square" size="15" class="text-primary" />
+        <AppIcon name="check-square" size="15" class="text-primary" />
         <span class="text-xs font-semibold text-gray-700 dark:text-zinc-200">Checklist</span>
         <span
           class="px-1.5 py-0.5 rounded text-[10px] font-semibold"
@@ -175,7 +175,7 @@ async function onDrop(index) {
         @drop="onDrop(i)"
         class="group flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5"
       >
-        <WikuIcon name="grip-vertical" size="12" class="text-gray-300 dark:text-zinc-600 cursor-move opacity-0 group-hover:opacity-100" />
+        <AppIcon name="grip-vertical" size="12" class="text-gray-300 dark:text-zinc-600 cursor-move opacity-0 group-hover:opacity-100" />
         <input
           type="checkbox"
           :checked="item.isCompleted"
@@ -191,7 +191,7 @@ async function onDrop(index) {
             @keyup.esc="cancelEdit"
           />
           <button @click="saveEdit(item)" class="p-1 rounded text-green-500 hover:bg-green-500/10 cursor-pointer">
-            <WikuIcon name="check" size="12" />
+            <AppIcon name="check" size="12" />
           </button>
         </template>
         <template v-else>
@@ -207,10 +207,10 @@ async function onDrop(index) {
           >{{ toInisialName(item.assignedUser.name) }}</span>
           <div v-if="canUpdate" class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100">
             <button @click="startEdit(item)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer">
-              <WikuIcon name="pencil" size="11" />
+              <AppIcon name="pencil" size="11" />
             </button>
             <button @click="removeItem(item)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-500/10 cursor-pointer">
-              <WikuIcon name="trash-2" size="11" />
+              <AppIcon name="trash-2" size="11" />
             </button>
           </div>
         </template>
@@ -230,7 +230,7 @@ async function onDrop(index) {
         :disabled="!newTitle.trim() || adding"
         class="p-1 rounded text-primary hover:bg-primary/10 cursor-pointer disabled:opacity-40"
       >
-        <WikuIcon name="plus" size="14" />
+        <AppIcon name="plus" size="14" />
       </button>
     </div>
   </div>

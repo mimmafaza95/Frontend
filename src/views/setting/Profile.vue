@@ -3,7 +3,7 @@ import { ref, computed, onMounted, watch } from "vue";
 import { useAuthStore } from "@/store/auth";
 import { useToastStore } from "@/stores/toast";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 import WInput from "@/components/ui/WInput.vue";
 import WSelect from "@/components/ui/WSelect.vue";
@@ -162,8 +162,12 @@ async function onProfileImageChange(event) {
   }
   uploadingPersonal.value = true;
   try {
+    const uid = auth.user?.user?.id ?? auth.user?.userId ?? localStorage.getItem("userId");
+    if (!uid || Number.isNaN(Number(uid))) {
+      return toast.error("Gagal", "ID pengguna tidak valid, silakan login ulang");
+    }
     const formImage = new FormData();
-    formImage.append("userId", auth.user?.user?.id ?? localStorage.getItem("userId"));
+    formImage.append("userId", uid);
     formImage.append("imageProfile", file);
     const res = await ApiService.post("update_image_profile", formImage);
     if (res.data.success) {
@@ -221,7 +225,7 @@ async function onLogoChange(event) {
       <div class="bg-white dark:bg-[#151515] rounded-xl border border-gray-100 dark:border-slate-800">
         <div class="flex items-center gap-3 p-4 border-b border-gray-100 dark:border-slate-800">
           <div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <WikuIcon name="user" size="18" class="text-primary" />
+            <AppIcon name="user" size="18" class="text-primary" />
           </div>
           <div class="min-w-0">
             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Data Pribadi</h3>
@@ -244,7 +248,7 @@ async function onLogoChange(event) {
                   class="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-3 py-1.5 text-xs font-medium rounded-md bg-gray-100 dark:bg-[#222] text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#333] cursor-pointer transition-colors"
                   :class="uploadingPersonal ? 'opacity-50 pointer-events-none' : ''"
                 >
-                  <WikuIcon :name="uploadingPersonal ? 'loader-2' : 'upload'" size="14" :class="uploadingPersonal ? 'animate-spin' : ''" />
+                  <AppIcon :name="uploadingPersonal ? 'loader-2' : 'upload'" size="14" :class="uploadingPersonal ? 'animate-spin' : ''" />
                   <span>{{ uploadingPersonal ? 'Mengunggah...' : 'Ubah Foto' }}</span>
                 </label>
                 <p class="text-[11px] text-gray-400 dark:text-[#8e8e8e] mt-1.5">JPG, PNG (Maks 3MB)</p>
@@ -263,7 +267,7 @@ async function onLogoChange(event) {
           <div class="space-y-1.5">
             <label class="flex items-center gap-1 text-xs font-medium text-gray-700 dark:text-[#a3a3a3]">
               Email
-              <WikuIcon name="lock" size="12" class="text-gray-400" />
+              <AppIcon name="lock" size="12" class="text-gray-400" />
             </label>
             <WInput v-model="personal.email" fluid disabled placeholder="Email" />
           </div>
@@ -278,7 +282,7 @@ async function onLogoChange(event) {
       <div v-if="isMainAccount && !isMitra" class="bg-white dark:bg-[#151515] rounded-xl border border-gray-100 dark:border-slate-800">
         <div class="flex items-center gap-3 p-4 border-b border-gray-100 dark:border-slate-800">
           <div class="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center flex-shrink-0">
-            <WikuIcon name="building-2" size="18" class="text-blue-600 dark:text-blue-400" />
+            <AppIcon name="building-2" size="18" class="text-blue-600 dark:text-blue-400" />
           </div>
           <div class="min-w-0">
             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Data Perusahaan</h3>
@@ -301,7 +305,7 @@ async function onLogoChange(event) {
                   class="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-3 py-1.5 text-xs font-medium rounded-md bg-gray-100 dark:bg-[#222] text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#333] cursor-pointer transition-colors"
                   :class="uploadingCompany ? 'opacity-50 pointer-events-none' : ''"
                 >
-                  <WikuIcon :name="uploadingCompany ? 'loader-2' : 'upload'" size="14" :class="uploadingCompany ? 'animate-spin' : ''" />
+                  <AppIcon :name="uploadingCompany ? 'loader-2' : 'upload'" size="14" :class="uploadingCompany ? 'animate-spin' : ''" />
                   <span>{{ uploadingCompany ? 'Mengunggah...' : 'Ubah Logo' }}</span>
                 </label>
                 <p class="text-[11px] text-gray-400 dark:text-[#8e8e8e] mt-1.5">JPG, PNG (Maks 3MB)</p>
@@ -322,7 +326,7 @@ async function onLogoChange(event) {
               <label class="flex items-center gap-1 text-xs font-medium text-gray-700 dark:text-[#a3a3a3]">
                 Slogan
                 <span class="relative group inline-flex items-center cursor-help">
-                  <WikuIcon name="alert-circle" size="12" class="text-gray-400 group-hover:text-primary transition-colors" />
+                  <AppIcon name="alert-circle" size="12" class="text-gray-400 group-hover:text-primary transition-colors" />
                   <span class="pointer-events-none absolute left-0 bottom-full mb-1.5 w-48 rounded-md bg-gray-900 dark:bg-[#333] text-white text-[10px] leading-snug px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg">
                     Ditampilkan di bawah nama perusahaan pada halaman publik.
                   </span>

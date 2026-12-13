@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useLandingStore } from "@/store/landing";
 
 const landing = useLandingStore();
@@ -29,7 +29,7 @@ function iconFor(i) {
           class="group bg-gray-50 rounded-2xl p-6 border border-gray-100 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/10 hover:-translate-y-1 transition-all"
         >
           <div class="w-12 h-12 rounded-xl bg-navy flex items-center justify-center mb-4 group-hover:bg-accent transition-colors">
-            <WikuIcon :name="iconFor(i)" size="22" color="white" />
+            <AppIcon :name="iconFor(i)" size="22" color="white" />
           </div>
           <h3 class="text-base font-bold text-navy mb-1.5">{{ v.title }}</h3>
           <p class="text-sm text-gray-500 leading-relaxed">{{ v.desc }}</p>

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useLandingStore } from "@/store/landing";
 
@@ -56,8 +56,8 @@ const inputClass =
               :disabled="sending"
               class="inline-flex items-center justify-center gap-2 bg-accent text-white px-7 py-3.5 rounded-xl font-bold hover:bg-accent-hover transition-all shadow-lg shadow-accent/30 disabled:opacity-60 cursor-pointer border-none"
             >
-              <WikuIcon v-if="sending" name="loader-2" size="18" class="animate-spin" />
-              <WikuIcon v-else name="map-pin" size="18" />
+              <AppIcon v-if="sending" name="loader-2" size="18" class="animate-spin" />
+              <AppIcon v-else name="map-pin" size="18" />
               {{ sending ? "Memeriksa..." : c.cta }}
             </button>
           </form>

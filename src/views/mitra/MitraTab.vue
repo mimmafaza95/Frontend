@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { formatDate } from "@/service/Helper";
 import { useMitraStore } from "@/store/modules/mitra";
 import AddMitra from "./AddMitra.vue";
@@ -154,7 +154,7 @@ function cellText(row, field) {
     <div class="h-10 flex items-center justify-between px-4 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex items-center gap-3 text-gray-500 dark:text-[#878787]">
         <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-0.5 text-[11px] min-w-[180px]">
-          <WikuIcon name="search" size="11" />
+          <AppIcon name="search" size="11" />
           <input v-model="search" placeholder="Cari mitra..." class="bg-transparent border-0 outline-none text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787] w-full text-[11px]" />
         </div>
         <WSelect v-model="statusFilter" :options="statusOptions" placeholder="Status" size="xs" clearable class="w-28" />
@@ -162,7 +162,7 @@ function cellText(row, field) {
       <div class="flex items-center gap-2">
         <div class="relative" ref="columnPickerRef">
           <button @click="toggleColumnPicker" class="flex items-center gap-1 px-2 py-0.5 text-[11px] bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">
-            <WikuIcon name="columns" size="11" /> Kolom
+            <AppIcon name="columns" size="11" /> Kolom
           </button>
           <div v-if="showColumnPicker" @click="showColumnPicker = false" class="fixed inset-0 z-20" />
           <div v-if="showColumnPicker" class="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-lg shadow-lg z-30 py-1 max-h-72 overflow-y-auto">
@@ -173,10 +173,10 @@ function cellText(row, field) {
           </div>
         </div>
         <button @click="openMassal = true" class="flex items-center gap-1 px-2 py-0.5 text-[11px] bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">
-          <WikuIcon name="layers" size="11" /> Massal
+          <AppIcon name="layers" size="11" /> Massal
         </button>
         <button @click="onAddNew" class="flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-white bg-primary rounded hover:bg-primary-hover transition-colors cursor-pointer border-0">
-          <WikuIcon name="plus" size="11" /> Mitra
+          <AppIcon name="plus" size="11" /> Mitra
         </button>
       </div>
     </div>
@@ -229,13 +229,13 @@ function cellText(row, field) {
             <td class="px-2 py-1.5 text-[11px] border-b border-gray-200 dark:border-[#262626]">
               <div class="flex items-center gap-1">
                 <button @click="onEdit(row)" class="p-1 rounded hover:bg-primary/10 text-primary cursor-pointer border-0 bg-transparent" title="Edit">
-                  <WikuIcon name="pencil" size="13" />
+                  <AppIcon name="pencil" size="13" />
                 </button>
                 <button @click="onDelete(row)" class="p-1 rounded hover:bg-red-100 dark:hover:bg-red-900/30 text-red-500 dark:text-red-400 cursor-pointer border-0 bg-transparent" title="Hapus">
-                  <WikuIcon name="trash-2" size="13" />
+                  <AppIcon name="trash-2" size="13" />
                 </button>
                 <button @click="onDetail(row)" class="p-1 rounded text-gray-400 dark:text-[#878787] hover:text-gray-700 dark:hover:text-zinc-300 cursor-pointer border-0 bg-transparent" title="Detail">
-                  <WikuIcon name="chevron-right" size="13" />
+                  <AppIcon name="chevron-right" size="13" />
                 </button>
               </div>
             </td>
@@ -245,7 +245,7 @@ function cellText(row, field) {
 
       <div v-if="!loading && list.length === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400 dark:text-[#878787]">
         <div class="text-center">
-          <WikuIcon name="building-2" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
+          <AppIcon name="building-2" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
           <p>{{ (search || statusFilter) ? 'Mitra tidak ditemukan' : 'Belum ada data mitra' }}</p>
         </div>
       </div>

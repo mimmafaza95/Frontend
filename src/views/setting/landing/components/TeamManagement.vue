@@ -4,7 +4,7 @@ import ApiService from "@/service/ApiService";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { toInisialName } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 import WInput from "@/components/ui/WInput.vue";
 import WDialog from "@/components/ui/WDialog.vue";
@@ -239,11 +239,11 @@ function removeRow(row) {
   <div>
     <div class="flex flex-wrap items-center gap-2 mb-3">
       <div class="relative flex-1 min-w-[180px] max-w-xs">
-        <WikuIcon name="search" size="12" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+        <AppIcon name="search" size="12" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
         <WInput v-model="search" placeholder="Cari nama / jabatan..." fluid class="pl-8" />
       </div>
       <WButton @click="openCreate">
-        <WikuIcon name="plus" size="12" /> Tambah Anggota
+        <AppIcon name="plus" size="12" /> Tambah Anggota
       </WButton>
     </div>
 
@@ -252,7 +252,7 @@ function removeRow(row) {
     </div>
 
     <div v-else-if="!filtered.length" class="border border-dashed border-gray-300 dark:border-[#333] rounded-xl p-8 text-center text-gray-400 dark:text-[#555] text-xs">
-      <WikuIcon name="users" size="28" class="mx-auto mb-2" />
+      <AppIcon name="users" size="28" class="mx-auto mb-2" />
       <p v-if="search">Tidak ada anggota yang cocok dengan pencarian.</p>
       <p v-else>Belum ada anggota tim. Klik "Tambah Anggota" untuk mulai.</p>
     </div>
@@ -275,7 +275,7 @@ function removeRow(row) {
         @drop.prevent="onDrop(idx)"
         @dragend="resetDrag"
       >
-        <WikuIcon name="grip-vertical" size="12" class="absolute top-1.5 left-1.5 text-gray-300 dark:text-[#444]" />
+        <AppIcon name="grip-vertical" size="12" class="absolute top-1.5 left-1.5 text-gray-300 dark:text-[#444]" />
 
         <button
           @click="toggleActive(row)"
@@ -307,7 +307,7 @@ function removeRow(row) {
             title="WhatsApp"
             class="text-green-500 hover:text-green-600 transition-colors"
           >
-            <WikuIcon name="message-circle" size="13" />
+            <AppIcon name="message-circle" size="13" />
           </a>
           <a
             v-if="row.socialLink"
@@ -317,7 +317,7 @@ function removeRow(row) {
             title="Link sosial"
             class="text-gray-400 hover:text-primary transition-colors"
           >
-            <WikuIcon name="link" size="13" />
+            <AppIcon name="link" size="13" />
           </a>
         </div>
 
@@ -330,10 +330,10 @@ function removeRow(row) {
 
         <div class="flex items-center justify-center gap-1 mt-2 pt-2 border-t border-gray-100 dark:border-[#222]">
           <button @click="openEdit(row)" title="Edit" class="p-1.5 rounded-lg text-gray-400 hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer border-none bg-transparent">
-            <WikuIcon name="pencil" size="13" />
+            <AppIcon name="pencil" size="13" />
           </button>
           <button @click="removeRow(row)" title="Hapus" class="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer border-none bg-transparent">
-            <WikuIcon name="trash-2" size="13" />
+            <AppIcon name="trash-2" size="13" />
           </button>
         </div>
       </div>
@@ -359,10 +359,10 @@ function removeRow(row) {
               @click.stop="removePhoto"
               class="absolute top-1 right-1 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center cursor-pointer border-none text-[10px] z-10"
             >
-              <WikuIcon name="x" size="10" />
+              <AppIcon name="x" size="10" />
             </button>
             <div v-else>
-              <WikuIcon name="camera" size="18" class="text-gray-400 dark:text-[#555] mx-auto" />
+              <AppIcon name="camera" size="18" class="text-gray-400 dark:text-[#555] mx-auto" />
               <p class="text-[10px] text-gray-400 mt-1">Klik untuk upload foto</p>
             </div>
           </div>

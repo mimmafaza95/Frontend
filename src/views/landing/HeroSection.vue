@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { BRAND, scrollToId } from "./brand";
 import { useLandingStore } from "@/store/landing";
 
@@ -58,7 +58,7 @@ const trust = [
             @click="scrollToId('paket')"
           >
             {{ c.ctaPrimary }}
-            <WikuIcon name="arrow-right" size="18" />
+            <AppIcon name="arrow-right" size="18" />
           </button>
           <button
             class="inline-flex items-center justify-center gap-2 bg-white/10 text-white px-7 py-3.5 rounded-xl font-bold border border-white/25 hover:bg-white/20 transition-colors cursor-pointer backdrop-blur-sm"
@@ -71,7 +71,7 @@ const trust = [
         <div class="flex items-center justify-center lg:justify-start gap-5 sm:gap-8">
           <template v-for="(t, i) in trust" :key="t.label">
             <div class="flex items-center gap-2">
-              <WikuIcon :name="t.icon" size="18" class="text-accent" />
+              <AppIcon :name="t.icon" size="18" class="text-accent" />
               <span class="text-sm font-semibold text-white/90">{{ t.label }}</span>
             </div>
             <span v-if="i < trust.length - 1" class="w-px h-5 bg-white/25" />

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useReportStore } from "@/store/modules/report";
 import { useAuthStore } from "@/store/auth";
@@ -180,7 +180,7 @@ async function submitReport() {
       >
         <div class="flex items-start gap-3">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-110" :class="[item.bg, item.color]">
-            <WikuIcon :name="item.icon" size="18" />
+            <AppIcon :name="item.icon" size="18" />
           </div>
           <div class="flex-1 min-w-0">
             <h3 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition-colors">{{ item.name }}</h3>
@@ -191,7 +191,7 @@ async function submitReport() {
     </div>
 
     <div v-if="loadingReport" class="flex items-center justify-center py-20 text-xs text-gray-400 dark:text-[#878787]">
-      <WikuIcon name="loader-2" size="18" class="animate-spin mr-2" />
+      <AppIcon name="loader-2" size="18" class="animate-spin mr-2" />
       Memuat laporan...
     </div>
     <ReportPreview v-else-if="reportData.length" :report-data="reportData" :report-type="reportSelected" :form-report="formReport" :owner-name="ownerName" />

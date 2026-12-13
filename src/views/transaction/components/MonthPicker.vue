@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const props = defineProps({
   modelValue: { type: String, default: "" },
@@ -115,21 +115,21 @@ onUnmounted(() => {
       @click.stop="toggleMenu"
       class="flex items-center gap-1.5 w-full px-2.5 py-1.5 text-xs bg-white dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-lg text-gray-700 dark:text-zinc-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
     >
-      <WikuIcon name="calendar" size="13" class="text-gray-400 dark:text-[#878787]" />
+      <AppIcon name="calendar" size="13" class="text-gray-400 dark:text-[#878787]" />
       <span class="flex-1 text-left truncate" :class="!modelValue && 'text-gray-400 dark:text-[#878787]'">{{ displayLabel }}</span>
-      <WikuIcon v-if="clearable && modelValue && !disabled" name="x" size="12" class="text-gray-400 hover:text-gray-600" @click.stop="clear" />
-      <WikuIcon name="chevron-down" size="12" class="text-gray-400" />
+      <AppIcon v-if="clearable && modelValue && !disabled" name="x" size="12" class="text-gray-400 hover:text-gray-600" @click.stop="clear" />
+      <AppIcon name="chevron-down" size="12" class="text-gray-400" />
     </button>
 
     <Teleport to="body">
       <div v-if="open" @click.stop :style="menuStyle" class="z-[100] bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-lg shadow-lg p-2">
         <div class="flex items-center justify-between mb-2">
           <button type="button" @click="changeYear(-1)" class="p-1 rounded hover:bg-gray-100 dark:hover:bg-[#222] text-gray-500 dark:text-zinc-400 cursor-pointer border-0 bg-transparent">
-            <WikuIcon name="chevron-left" size="12" />
+            <AppIcon name="chevron-left" size="12" />
           </button>
           <span class="text-[11px] font-semibold text-gray-800 dark:text-zinc-200">{{ viewYear }}</span>
           <button type="button" @click="changeYear(1)" class="p-1 rounded hover:bg-gray-100 dark:hover:bg-[#222] text-gray-500 dark:text-zinc-400 cursor-pointer border-0 bg-transparent">
-            <WikuIcon name="chevron-right" size="12" />
+            <AppIcon name="chevron-right" size="12" />
           </button>
         </div>
         <div class="grid grid-cols-3 gap-1">

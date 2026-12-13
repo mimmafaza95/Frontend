@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, onUnmounted, nextTick } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -278,7 +278,7 @@ onUnmounted(destroyMap);
 
     <!-- Not found -->
     <div v-else-if="notFound" class="max-w-lg mx-auto bg-white rounded-xl border border-gray-200 p-8 text-center">
-      <WikuIcon name="alert-triangle" size="40" class="text-gray-300 mx-auto mb-4" />
+      <AppIcon name="alert-triangle" size="40" class="text-gray-300 mx-auto mb-4" />
       <div class="text-lg font-semibold text-gray-700">Form Tidak Tersedia</div>
       <p class="text-sm text-gray-500 mt-2">Maaf, form pendaftaran untuk perusahaan ini tidak tersedia atau sedang dinonaktifkan.</p>
       <button @click="router.push('/')" class="mt-4 px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg cursor-pointer border-0">Kembali ke Home</button>
@@ -287,7 +287,7 @@ onUnmounted(destroyMap);
     <!-- Success -->
     <div v-else-if="success" class="max-w-lg mx-auto bg-white rounded-xl border border-gray-200 p-8 text-center">
       <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-        <WikuIcon name="check" size="36" class="text-green-500" />
+        <AppIcon name="check" size="36" class="text-green-500" />
       </div>
       <div class="text-lg font-semibold text-gray-700">Pendaftaran Berhasil Diajukan!</div>
       <p class="text-sm text-gray-500 mt-2 mb-4">Hai <strong>{{ formData.name }}</strong>, terima kasih telah mendaftar.</p>
@@ -429,7 +429,7 @@ onUnmounted(destroyMap);
               <template v-if="!previewHousePhoto.image">
                 <div class="p-4">
                   <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
-                    <WikuIcon name="camera" size="20" class="text-gray-400" />
+                    <AppIcon name="camera" size="20" class="text-gray-400" />
                   </div>
                   <p class="text-sm font-medium text-gray-600 mb-1">Ambil atau Pilih Foto Rumah</p>
                   <p class="text-xs text-gray-400">Drag & drop atau klik (Max. 3MB)</p>
@@ -439,7 +439,7 @@ onUnmounted(destroyMap);
                 <div class="w-full h-full p-2">
                   <img :src="previewHousePhoto.image" class="w-full h-full rounded-xl object-cover" />
                   <button type="button" @click.stop="removeHousePhoto" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-red-500 text-white flex items-center justify-center border-0 cursor-pointer">
-                    <WikuIcon name="trash-2" size="13" />
+                    <AppIcon name="trash-2" size="13" />
                   </button>
                 </div>
               </template>
@@ -458,16 +458,16 @@ onUnmounted(destroyMap);
                   <div class="relative w-24 h-24">
                     <div class="w-full h-full rounded-xl border border-gray-200 bg-white overflow-hidden flex items-center justify-center">
                       <img v-if="['jpg','jpeg','png','image'].includes(item.previewDocumentType)" :src="item.image" class="object-cover w-full h-full" />
-                      <WikuIcon v-else :name="item.previewDocumentType === 'pdf' ? 'file-text' : 'file-spreadsheet'" size="28" class="text-gray-400" />
+                      <AppIcon v-else :name="item.previewDocumentType === 'pdf' ? 'file-text' : 'file-spreadsheet'" size="28" class="text-gray-400" />
                     </div>
                     <button type="button" @click.prevent="removeDocumentList(i)" class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg border-2 border-white cursor-pointer">
-                      <WikuIcon name="x" size="11" />
+                      <AppIcon name="x" size="11" />
                     </button>
                   </div>
                   <p class="truncate text-[10px] text-gray-400 text-center">{{ item.fileName }}</p>
                 </div>
                 <label v-if="documentList.length < 5" class="cursor-pointer w-24 h-24 rounded-xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center gap-1 bg-white hover:border-indigo-400">
-                  <WikuIcon name="plus" size="16" class="text-gray-400" />
+                  <AppIcon name="plus" size="16" class="text-gray-400" />
                   <span class="text-[10px] text-gray-400 font-medium">Upload</span>
                   <input accept=".jpg,.jpeg,.png,.xlsx,.pdf" @change="onchangeDocument($event)" type="file" class="hidden" />
                 </label>
@@ -482,15 +482,15 @@ onUnmounted(destroyMap);
               <div id="mapRegister" class="bg-gray-100" style="height:300px"></div>
               <div class="absolute top-3 right-3 z-[1000] flex flex-col gap-2">
                 <div class="bg-white/90 backdrop-blur-md p-1 rounded-xl shadow-lg flex flex-col gap-1 border border-white/20">
-                  <button type="button" @click="openMapSatelit" class="w-8 h-8 flex items-center justify-center rounded-lg border-0 cursor-pointer" :class="sateliteMap ? 'bg-indigo-600 text-white' : 'bg-transparent text-gray-500'"><WikuIcon name="map" size="14" /></button>
-                  <button type="button" @click="openLabel" class="w-8 h-8 flex items-center justify-center rounded-lg border-0 cursor-pointer" :class="showLabel ? 'bg-indigo-600 text-white' : 'bg-transparent text-gray-500'"><WikuIcon name="info" size="14" /></button>
+                  <button type="button" @click="openMapSatelit" class="w-8 h-8 flex items-center justify-center rounded-lg border-0 cursor-pointer" :class="sateliteMap ? 'bg-indigo-600 text-white' : 'bg-transparent text-gray-500'"><AppIcon name="map" size="14" /></button>
+                  <button type="button" @click="openLabel" class="w-8 h-8 flex items-center justify-center rounded-lg border-0 cursor-pointer" :class="showLabel ? 'bg-indigo-600 text-white' : 'bg-transparent text-gray-500'"><AppIcon name="info" size="14" /></button>
                 </div>
                 <div class="bg-white/90 backdrop-blur-md p-1 rounded-xl shadow-lg flex flex-col gap-1 border border-white/20">
-                  <button type="button" @click="mapZoomIn" class="w-8 h-8 flex items-center justify-center rounded-lg border-0 cursor-pointer text-gray-700"><WikuIcon name="plus" size="14" /></button>
-                  <button type="button" @click="mapZoomOut" class="w-8 h-8 flex items-center justify-center rounded-lg border-0 cursor-pointer text-gray-700"><WikuIcon name="minus" size="14" /></button>
+                  <button type="button" @click="mapZoomIn" class="w-8 h-8 flex items-center justify-center rounded-lg border-0 cursor-pointer text-gray-700"><AppIcon name="plus" size="14" /></button>
+                  <button type="button" @click="mapZoomOut" class="w-8 h-8 flex items-center justify-center rounded-lg border-0 cursor-pointer text-gray-700"><AppIcon name="minus" size="14" /></button>
                 </div>
                 <div class="bg-white/90 backdrop-blur-md p-1 rounded-xl shadow-lg border border-white/20">
-                  <button type="button" @click="goToLocation" class="w-8 h-8 flex items-center justify-center rounded-lg border-0 cursor-pointer text-gray-700"><WikuIcon name="crosshair" size="14" /></button>
+                  <button type="button" @click="goToLocation" class="w-8 h-8 flex items-center justify-center rounded-lg border-0 cursor-pointer text-gray-700"><AppIcon name="crosshair" size="14" /></button>
                 </div>
               </div>
             </div>
@@ -509,7 +509,7 @@ onUnmounted(destroyMap);
           <div class="border-t border-gray-100 my-4"></div>
 
           <button type="submit" :disabled="submitting" class="w-full flex items-center justify-center gap-1.5 py-2 text-sm font-medium text-white bg-primary hover:bg-primary-dark disabled:opacity-60 rounded-lg cursor-pointer border-0">
-            <WikuIcon name="check" size="14" /> {{ submitting ? 'Mengirim...' : 'Daftar Sekarang' }}
+            <AppIcon name="check" size="14" /> {{ submitting ? 'Mengirim...' : 'Daftar Sekarang' }}
           </button>
         </form>
       </div>

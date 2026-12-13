@@ -4,7 +4,7 @@ import { useTaskStore } from "@/store/modules/task";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { toInisialName, formatDate } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WDatePicker from "@/components/ui/WDatePicker.vue";
 
 const props = defineProps({
@@ -230,7 +230,7 @@ function priorityLabel(p) {
             @dragleave="dropTarget === g.id && (dropTarget = null)"
             @drop="onDropGroup(g)"
           >
-            <WikuIcon :name="collapsed[g.id] ? 'chevron-right' : 'chevron-down'" size="12" class="text-gray-400" />
+            <AppIcon :name="collapsed[g.id] ? 'chevron-right' : 'chevron-down'" size="12" class="text-gray-400" />
             <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" :style="{ backgroundColor: g.color }" />
             <span class="text-[11px] font-semibold text-gray-600 dark:text-zinc-300 uppercase tracking-wide">{{ g.name }}</span>
             <span class="text-[10px] text-gray-400 bg-gray-200/70 dark:bg-[#222] px-1.5 rounded-full">{{ g.tasks.length }}</span>
@@ -251,7 +251,7 @@ function priorityLabel(p) {
                     @click="expandedTasks[task.id] = !expandedTasks[task.id]"
                     class="p-0.5 rounded text-gray-400 hover:text-gray-600 cursor-pointer flex-shrink-0"
                   >
-                    <WikuIcon :name="expandedTasks[task.id] ? 'chevron-down' : 'chevron-right'" size="12" />
+                    <AppIcon :name="expandedTasks[task.id] ? 'chevron-down' : 'chevron-right'" size="12" />
                   </button>
                   <span v-else class="w-4 flex-shrink-0" />
 
@@ -278,14 +278,14 @@ function priorityLabel(p) {
                       @click="emit('open', task)"
                     >{{ task.title }}</button>
                     <span v-if="task.subtasks?.length" class="inline-flex items-center gap-0.5 text-[10px] text-gray-400 flex-shrink-0">
-                      <WikuIcon name="list-checks" size="11" /> {{ task.subtasks.length }}
+                      <AppIcon name="list-checks" size="11" /> {{ task.subtasks.length }}
                     </span>
                     <button
                       v-if="canUpdate"
                       @click.stop="startEdit(task)"
                       class="p-1 rounded text-gray-400 opacity-0 group-hover:opacity-100 hover:text-primary hover:bg-primary/10 cursor-pointer flex-shrink-0"
                     >
-                      <WikuIcon name="pencil" size="11" />
+                      <AppIcon name="pencil" size="11" />
                     </button>
                   </template>
                 </div>
@@ -309,7 +309,7 @@ function priorityLabel(p) {
                       v-if="!(task.task_asign_users || []).length"
                       class="w-6 h-6 rounded-full border border-dashed border-gray-200 dark:border-[#333] flex items-center justify-center text-gray-300 dark:text-zinc-600"
                     >
-                      <WikuIcon name="plus" size="11" />
+                      <AppIcon name="plus" size="11" />
                     </span>
                   </div>
                   <span v-if="(task.task_asign_users || []).length > 3" class="text-[10px] text-gray-400">+{{ task.task_asign_users.length - 3 }}</span>
@@ -335,7 +335,7 @@ function priorityLabel(p) {
                     :class="priorityClass(task.priority)"
                     @click.stop="openMenu($event, 'priority', task)"
                   >
-                    <WikuIcon name="flag" size="12" />
+                    <AppIcon name="flag" size="12" />
                     <span>{{ priorityLabel(task.priority) }}</span>
                   </button>
                 </div>
@@ -347,7 +347,7 @@ function priorityLabel(p) {
                     @click.stop="deleteTask(task)"
                     class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-500/10 cursor-pointer"
                   >
-                    <WikuIcon name="trash-2" size="13" />
+                    <AppIcon name="trash-2" size="13" />
                   </button>
                 </div>
               </div>
@@ -383,12 +383,12 @@ function priorityLabel(p) {
                   </div>
                   <div class="w-[130px] flex-shrink-0">
                     <span v-if="sub.priority" class="inline-flex items-center gap-1 text-[10px]" :class="priorityClass(sub.priority)">
-                      <WikuIcon name="flag" size="10" /> {{ sub.priority }}
+                      <AppIcon name="flag" size="10" /> {{ sub.priority }}
                     </span>
                   </div>
                   <div class="w-8 flex-shrink-0 flex justify-end">
                     <button v-if="canDelete" @click.stop="deleteTask(sub)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-500/10 cursor-pointer">
-                      <WikuIcon name="trash-2" size="12" />
+                      <AppIcon name="trash-2" size="12" />
                     </button>
                   </div>
                 </div>
@@ -398,7 +398,7 @@ function priorityLabel(p) {
                   class="flex items-center gap-2 px-3 py-1.5 border-b border-gray-50 dark:border-[#1e1e1e]"
                 >
                   <div class="flex items-center gap-2 pl-10 flex-1">
-                    <WikuIcon name="plus" size="12" class="text-gray-400" />
+                    <AppIcon name="plus" size="12" class="text-gray-400" />
                     <input
                       v-model="newSubtasks[task.id]"
                       placeholder="Tambah subtask..."
@@ -412,7 +412,7 @@ function priorityLabel(p) {
 
             <!-- add task -->
             <div v-if="canCreate" class="flex items-center gap-2 px-3 py-2 border-b border-gray-50 dark:border-[#1e1e1e]">
-              <WikuIcon name="plus" size="14" class="text-gray-400" />
+              <AppIcon name="plus" size="14" class="text-gray-400" />
               <input
                 v-model="newTaskTitle[g.id]"
                 placeholder="Tambah tugas..."
@@ -429,13 +429,13 @@ function priorityLabel(p) {
           @click="emit('manage-status')"
           class="flex items-center gap-2 px-3 py-2 text-[11px] text-gray-400 hover:text-primary transition-colors cursor-pointer"
         >
-          <WikuIcon name="plus" size="13" /> Status baru
+          <AppIcon name="plus" size="13" /> Status baru
         </button>
       </div>
     </div>
 
     <div v-if="!tasks.length" class="py-8 text-center">
-      <WikuIcon name="inbox" size="32" class="mx-auto text-gray-300 dark:text-zinc-600 mb-2" />
+      <AppIcon name="inbox" size="32" class="mx-auto text-gray-300 dark:text-zinc-600 mb-2" />
       <p class="text-xs text-gray-400">Belum ada tugas di grup ini</p>
     </div>
 
@@ -455,7 +455,7 @@ function priorityLabel(p) {
           >
             <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" :style="{ backgroundColor: s.color }" />
             <span class="text-xs text-gray-700 dark:text-zinc-200">{{ s.name }}</span>
-            <WikuIcon v-if="menuTask.statusTaskId === s.id" name="check" size="13" class="text-primary ml-auto" />
+            <AppIcon v-if="menuTask.statusTaskId === s.id" name="check" size="13" class="text-primary ml-auto" />
           </button>
         </div>
 
@@ -468,9 +468,9 @@ function priorityLabel(p) {
             @click="changePriority(menuTask, p)"
             class="w-full flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer text-left"
           >
-            <WikuIcon name="flag" size="13" :class="priorityClass(p)" />
+            <AppIcon name="flag" size="13" :class="priorityClass(p)" />
             <span class="text-xs text-gray-700 dark:text-zinc-200">{{ p }}</span>
-            <WikuIcon v-if="menuTask.priority === p" name="check" size="13" class="text-primary ml-auto" />
+            <AppIcon v-if="menuTask.priority === p" name="check" size="13" class="text-primary ml-auto" />
           </button>
         </div>
 
@@ -485,7 +485,7 @@ function priorityLabel(p) {
           >
             <span class="w-6 h-6 rounded-full bg-primary/10 text-primary text-[10px] font-semibold flex items-center justify-center flex-shrink-0">{{ toInisialName(u.name) }}</span>
             <span class="flex-1 text-xs text-gray-700 dark:text-zinc-200 truncate">{{ u.name }}</span>
-            <WikuIcon v-if="isAssigned(menuTask, u.id)" name="check" size="13" class="text-primary flex-shrink-0" />
+            <AppIcon v-if="isAssigned(menuTask, u.id)" name="check" size="13" class="text-primary flex-shrink-0" />
           </button>
           <p v-if="!technicians.length" class="px-3 py-2 text-[11px] text-gray-400">Tidak ada staf</p>
         </div>

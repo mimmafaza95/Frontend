@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { BRAND, NAV_LINKS, scrollToId } from "./brand";
 
 const scrolled = ref(false);
@@ -70,7 +70,7 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
           @click="mobileOpen = !mobileOpen"
           aria-label="Menu"
         >
-          <WikuIcon :name="mobileOpen ? 'x' : 'menu'" size="20" />
+          <AppIcon :name="mobileOpen ? 'x' : 'menu'" size="20" />
         </button>
       </div>
     </nav>

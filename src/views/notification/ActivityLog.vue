@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import ApiService from "@/service/ApiService";
 import { diffForHumans } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const loading = ref(true);
 const logs = ref([]);
@@ -90,7 +90,7 @@ onMounted(fetchLogs);
           class="relative flex items-start gap-3 pb-5 last:pb-1"
         >
           <div class="relative z-10 w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ring-4 ring-white dark:ring-[#111111]" :class="colorOf(item)">
-            <WikuIcon :name="iconOf(item)" size="14" />
+            <AppIcon :name="iconOf(item)" size="14" />
           </div>
           <div class="flex-1 min-w-0 pt-0.5">
             <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -120,7 +120,7 @@ onMounted(fetchLogs);
 
     <div v-else class="flex flex-col items-center justify-center py-20">
       <div class="w-16 h-16 rounded-2xl bg-gray-100 dark:bg-[#222] flex items-center justify-center mb-4">
-        <WikuIcon name="history" size="26" class="text-gray-300 dark:text-[#555]" />
+        <AppIcon name="history" size="26" class="text-gray-300 dark:text-[#555]" />
       </div>
       <p class="text-sm font-medium text-gray-500 dark:text-[#8e8e8e]">Tidak ada log aktivitas</p>
       <p class="text-[11px] text-gray-400 dark:text-[#666] mt-1">Aktivitas sistem akan tercatat di sini.</p>

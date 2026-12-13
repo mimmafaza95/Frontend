@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { BRAND, scrollToId } from "./brand";
 import { useLandingStore } from "@/store/landing";
 
@@ -26,7 +26,7 @@ const c = computed(() => landing.section("cta"));
               @click="scrollToId('coverage')"
             >
               {{ c.ctaPrimary }}
-              <WikuIcon name="arrow-right" size="18" />
+              <AppIcon name="arrow-right" size="18" />
             </button>
             <a
               :href="BRAND.whatsapp"
@@ -34,7 +34,7 @@ const c = computed(() => landing.section("cta"));
               rel="noopener"
               class="inline-flex items-center gap-2 bg-white/5 text-white px-8 py-3.5 rounded-xl font-bold border border-white/20 hover:bg-white/10 transition-colors"
             >
-              <WikuIcon name="phone" size="17" />
+              <AppIcon name="phone" size="17" />
               {{ c.ctaSecondary }}
             </a>
           </div>

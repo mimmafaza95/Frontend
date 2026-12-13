@@ -1,8 +1,8 @@
-# Wiku ID - ISP Dashboard
+# isp ID - ISP Dashboard
 
 **Aplikasi ISP customize workspace seperti ClickUp.** Dashboard manajemen ISP modern dengan sidebar dua panel (icon rail + menu panel), workspace modular, dan kustomisasi menu. Setiap ISP bisa memilih modul yang sesuai dengan kebutuhannya — konsepnya mirip ClickUp Spaces + Notion Pages tapi khusus untuk operasional ISP.
 
-> **Prinsip desain UI:** alur/flow fitur mengikuti aplikasi Wiku, tetapi **tampilan tidak harus menyalin Wiku**.
+> **Prinsip desain UI:** alur/flow fitur mengikuti aplikasi isp, tetapi **tampilan tidak harus menyalin isp**.
 > Buat **versi ISP** yang selaras dengan tema aplikasi ini — Tailwind, komponen `ui/*`, `WSelect`, warna
 > primary navy, layout padat/konsisten dengan halaman lain. Jangan pakai PrimeVue/Bootstrap.
 
@@ -32,7 +32,7 @@
 
 - **Node.js** v18 atau lebih baru
 - **npm** v9 atau lebih baru
-- **Backend**: [backend_wiku](https://github.com/your-repo/backend_wiku) (port 8000)
+- **Backend**: [Backend](https://github.com/your-repo/Backend) (port 8000)
 
 ---
 
@@ -67,7 +67,7 @@ isp_dashboard/
 │   │   └── permissions.json     # Struktur hak akses role
 ├── components/
 │   ├── SidebarIsp.vue        # Sidebar ClickUp-style (rail + panel)
-│   ├── WikuIcon.vue          # Dynamic Lucide icon component
+│   ├── AppIcon.vue          # Dynamic Lucide icon component
 │   └── ui/                   # Custom UI components
 │       ├── WButton.vue
 │       ├── WInput.vue
@@ -250,12 +250,12 @@ Menggunakan `@theme inline` dengan CSS variables untuk dark mode:
 
 Warna global didefinisikan via CSS variables di `:root` dan `.dark`.
 
-### WikuIcon
+### ispIcon
 
-Gunakan `<WikuIcon>` untuk render Lucide icon:
+Gunakan `<ispIcon>` untuk render Lucide icon:
 
 ```vue
-<WikuIcon name="home" size="16" color="#769cfb" />
+<ispIcon name="home" size="16" color="#769cfb" />
 ```
 
 Nama icon mengikuti kebab-case Lucide (`users`, `credit-card`, `building-2`, dll).
@@ -365,7 +365,7 @@ Composable `useDarkMode()`:
 
 ### Ikon
 
-Semua ikon menggunakan **Lucide** via `<WikuIcon name="..." />`. Daftar ikon: https://lucide.dev/icons
+Semua ikon menggunakan **Lucide** via `<ispIcon name="..." />`. Daftar ikon: https://lucide.dev/icons
 
 ---
 

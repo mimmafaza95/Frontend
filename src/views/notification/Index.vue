@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -31,7 +31,7 @@ const activeTab = computed(() =>
         :class="activeTab === tab.routeName ? 'text-primary' : 'text-gray-400 dark:text-[#8e8e8e] hover:text-gray-600 dark:hover:text-[#d4d4d4]'"
         @click="router.push({ name: tab.routeName })"
       >
-        <WikuIcon :name="tab.icon" size="13" />
+        <AppIcon :name="tab.icon" size="13" />
         <span>{{ tab.name }}</span>
         <span v-if="activeTab === tab.routeName" class="absolute left-0 right-0 -bottom-px h-0.5 bg-primary rounded-full" />
       </button>

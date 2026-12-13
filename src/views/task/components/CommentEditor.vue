@@ -9,7 +9,7 @@ import TaskItem from "@tiptap/extension-task-item";
 import Mention from "@tiptap/extension-mention";
 import Suggestion from "@tiptap/suggestion";
 import { toInisialName, formatCurrency } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import ApiService from "@/service/ApiService";
 
 const props = defineProps({
@@ -418,7 +418,7 @@ onBeforeUnmount(() => editor.value?.destroy());
             class="px-2 py-1 rounded-md text-[10px] font-semibold transition-colors cursor-pointer"
             :class="mentionTab === t.id ? 'bg-primary/10 text-primary' : 'text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300'"
           >{{ t.label }}</button>
-          <WikuIcon v-if="remoteLoading" name="loader" size="11" class="animate-spin text-gray-400 ml-auto mr-1" />
+          <AppIcon v-if="remoteLoading" name="loader" size="11" class="animate-spin text-gray-400 ml-auto mr-1" />
         </div>
 
         <p v-else class="px-3 py-1.5 text-[10px] font-semibold text-gray-400 uppercase">Perintah</p>
@@ -434,7 +434,7 @@ onBeforeUnmount(() => editor.value?.destroy());
         >
           <template v-if="popup.type === 'slash'">
             <span class="w-6 h-6 rounded bg-gray-100 dark:bg-[#222] flex items-center justify-center flex-shrink-0">
-              <WikuIcon :name="item.icon" size="13" class="text-gray-500 dark:text-zinc-300" />
+              <AppIcon :name="item.icon" size="13" class="text-gray-500 dark:text-zinc-300" />
             </span>
             <span class="flex-1 min-w-0">
               <span class="block text-xs text-gray-700 dark:text-zinc-200 truncate">{{ item.title }}</span>
@@ -443,7 +443,7 @@ onBeforeUnmount(() => editor.value?.destroy());
           </template>
           <template v-else-if="item.kind === 'invoice'">
             <span class="w-6 h-6 rounded bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="receipt" size="13" class="text-amber-600" />
+              <AppIcon name="receipt" size="13" class="text-amber-600" />
             </span>
             <span class="flex-1 min-w-0">
               <span class="block text-xs font-medium text-gray-700 dark:text-zinc-200 truncate">{{ item.label }}</span>
@@ -452,7 +452,7 @@ onBeforeUnmount(() => editor.value?.destroy());
           </template>
           <template v-else-if="item.kind === 'member'">
             <span class="w-6 h-6 rounded-full bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="user" size="13" class="text-emerald-600" />
+              <AppIcon name="user" size="13" class="text-emerald-600" />
             </span>
             <span class="flex-1 min-w-0">
               <span class="block text-xs text-gray-700 dark:text-zinc-200 truncate">{{ item.label }}</span>
@@ -461,7 +461,7 @@ onBeforeUnmount(() => editor.value?.destroy());
           </template>
           <template v-else-if="item.kind === 'mitra'">
             <span class="w-6 h-6 rounded bg-violet-50 dark:bg-violet-500/10 flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="building-2" size="13" class="text-violet-600" />
+              <AppIcon name="building-2" size="13" class="text-violet-600" />
             </span>
             <span class="flex-1 min-w-0">
               <span class="block text-xs text-gray-700 dark:text-zinc-200 truncate">{{ item.label }}</span>

@@ -2,7 +2,7 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import { useConfirmStore } from '@/stores/confirm'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import ApiService from '@/service/ApiService'
 import permissionsData from '@/assets/data/permissions.json'
 
@@ -262,19 +262,19 @@ function confirmDelete(role) {
         <p class="text-[10px] text-gray-500 dark:text-[#8e8e8e]">Kelola role dan hak akses pengguna</p>
       </div>
       <button @click="openAdd" class="w-full sm:w-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-dark rounded-lg transition-colors">
-        <WikuIcon name="plus" size="13" />
+        <AppIcon name="plus" size="13" />
         <span>Tambah Role</span>
       </button>
     </div>
 
     <div class="flex items-center gap-3">
       <div class="relative flex-1">
-        <WikuIcon name="search" size="13" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
+        <AppIcon name="search" size="13" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
         <input v-model="search" placeholder="Cari role..."
           class="w-full rounded-lg border border-gray-300 dark:border-[#333] bg-white dark:bg-[#222] pl-8 pr-3 py-1.5 text-xs text-gray-700 dark:text-[#a3a3a3] outline-none focus:border-primary transition-colors" />
       </div>
       <button @click="fetchRoles" class="compact-btn-icon flex-shrink-0 inline-flex items-center justify-center rounded-lg text-gray-500 dark:text-[#8e8e8e] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors">
-        <WikuIcon name="refresh-cw" size="13" />
+        <AppIcon name="refresh-cw" size="13" />
       </button>
     </div>
 
@@ -292,7 +292,7 @@ function confirmDelete(role) {
 
     <div v-else-if="filteredRoles.length === 0" class="flex flex-col items-center py-16 bg-white dark:bg-[#151515] rounded-2xl border-2 border-dashed border-gray-200 dark:border-[#333]">
       <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-2">
-        <WikuIcon name="shield" size="20" class="text-primary" />
+        <AppIcon name="shield" size="20" class="text-primary" />
       </div>
       <p class="text-xs text-gray-500 dark:text-[#8e8e8e]">{{ search ? 'Role tidak ditemukan' : 'Belum ada role' }}</p>
     </div>
@@ -302,7 +302,7 @@ function confirmDelete(role) {
         class="bg-white dark:bg-[#151515] rounded-xl border border-gray-100 dark:border-[#2a2a2a] p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 hover:shadow-sm transition-shadow">
         <div class="flex items-center gap-3 min-w-0 flex-1">
           <div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <WikuIcon name="shield" size="16" class="text-primary" />
+            <AppIcon name="shield" size="16" class="text-primary" />
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 flex-wrap">
@@ -315,13 +315,13 @@ function confirmDelete(role) {
         </div>
         <div class="flex items-center gap-1 flex-shrink-0 self-end sm:self-auto">
           <button @click="openDetail(role)" title="Detail" class="compact-btn-icon inline-flex items-center justify-center rounded-lg text-gray-500 dark:text-[#8e8e8e] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors">
-            <WikuIcon name="eye" size="12" />
+            <AppIcon name="eye" size="12" />
           </button>
           <button @click="openEdit(role)" v-if="!role.isSystem" title="Edit" class="compact-btn-icon inline-flex items-center justify-center rounded-lg text-gray-500 dark:text-[#8e8e8e] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors">
-            <WikuIcon name="pencil" size="12" />
+            <AppIcon name="pencil" size="12" />
           </button>
           <button @click="confirmDelete(role)" v-if="!role.isSystem" title="Hapus" class="compact-btn-icon inline-flex items-center justify-center rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
-            <WikuIcon name="trash-2" size="12" />
+            <AppIcon name="trash-2" size="12" />
           </button>
         </div>
       </div>
@@ -335,7 +335,7 @@ function confirmDelete(role) {
             <div class="flex items-center justify-between mb-4">
               <h2 class="text-sm font-bold text-gray-900 dark:text-white">{{ formMode === 'add' ? 'Tambah Role' : 'Edit Role' }}</h2>
               <button @click="showForm = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
-                <WikuIcon name="x" size="16" />
+                <AppIcon name="x" size="16" />
               </button>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
@@ -358,7 +358,7 @@ function confirmDelete(role) {
                   <p class="text-[10px] text-primary-600 dark:text-primary-400 mt-2 leading-relaxed">Menggunakan template akan mengatur ulang pilihan izin halaman secara otomatis.</p>
                 </div>
                 <div class="flex items-center gap-2 p-3 bg-gray-50 dark:bg-[#222]/50 rounded-lg">
-                  <WikuIcon name="check-square" size="14" class="text-primary" />
+                  <AppIcon name="check-square" size="14" class="text-primary" />
                   <span class="text-xs text-gray-600 dark:text-[#8e8e8e]"><b class="text-gray-900 dark:text-white">{{ totalPermissions }}</b> hak akses dipilih</span>
                 </div>
               </div>
@@ -377,7 +377,7 @@ function confirmDelete(role) {
                     <div v-if="formData.permissions.includes(catPerms[0].slug)" class="pl-6 space-y-2 border-l-2 border-gray-100 dark:border-[#333] ml-2">
                       <div v-for="p in catPerms.slice(1)" :key="p.slug" class="flex items-center gap-2">
                         <input type="checkbox" :checked="formData.permissions.includes(p.slug)" :disabled="isLocked(p.slug)" @change="toggleChild(p.slug)" :id="`perm-${p.slug}`" class="rounded border-gray-300 dark:border-[#555] text-primary focus:ring-primary/30 disabled:opacity-60" />
-                        <label :for="`perm-${p.slug}`" class="text-[10px] font-medium text-gray-600 dark:text-[#8e8e8e] cursor-pointer select-none">{{ p.label }} <WikuIcon v-if="isLocked(p.slug)" name="lock" size="9" class="inline text-gray-400" /></label>
+                        <label :for="`perm-${p.slug}`" class="text-[10px] font-medium text-gray-600 dark:text-[#8e8e8e] cursor-pointer select-none">{{ p.label }} <AppIcon v-if="isLocked(p.slug)" name="lock" size="9" class="inline text-gray-400" /></label>
                       </div>
                     </div>
                   </div>
@@ -401,13 +401,13 @@ function confirmDelete(role) {
             <div class="flex items-center justify-between mb-4">
               <h2 class="text-sm font-bold text-gray-900 dark:text-white">Detail Role</h2>
               <button @click="showDetail = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
-                <WikuIcon name="x" size="16" />
+                <AppIcon name="x" size="16" />
               </button>
             </div>
             <div v-if="detailData.id" class="space-y-4">
               <div class="flex items-start gap-4 p-4 bg-gray-50 dark:bg-[#222]/50 rounded-xl border border-gray-100 dark:border-[#333]">
                 <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <WikuIcon name="shield" size="18" class="text-primary" />
+                  <AppIcon name="shield" size="18" class="text-primary" />
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
@@ -448,7 +448,7 @@ function confirmDelete(role) {
                   </div>
                 </div>
                 <div v-else class="flex flex-col items-center py-8 bg-gray-50 dark:bg-[#222]/50 rounded-xl border border-dashed border-gray-200 dark:border-[#333]">
-                  <WikuIcon name="info" size="16" class="text-gray-400 mb-1" />
+                  <AppIcon name="info" size="16" class="text-gray-400 mb-1" />
                   <span class="text-xs text-gray-500">Tidak ada hak akses yang diatur.</span>
                 </div>
               </div>

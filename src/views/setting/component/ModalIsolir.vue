@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WDialog from "@/components/ui/WDialog.vue";
 import WButton from "@/components/ui/WButton.vue";
 import TabIsolirPPPoE from "./TabIsolirPPPoE.vue";
@@ -36,7 +36,7 @@ const tabs = [
         <div class="bg-gradient-to-r from-primary to-navy rounded-lg p-3 text-white">
           <div class="flex items-center gap-2.5 mb-2">
             <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="wifi" size="16" color="white" />
+              <AppIcon name="wifi" size="16" color="white" />
             </div>
             <div class="min-w-0">
               <h4 class="text-sm font-bold">Tutorial Isolir Pelanggan</h4>
@@ -59,7 +59,7 @@ const tabs = [
             :class="activeTab === t.key ? 'border-primary bg-primary/5' : 'border-gray-200 dark:border-[#333] hover:border-primary/40'"
             @click="activeTab = t.key"
           >
-            <WikuIcon :name="t.icon" size="14" :class="activeTab === t.key ? 'text-primary' : 'text-gray-400'" />
+            <AppIcon :name="t.icon" size="14" :class="activeTab === t.key ? 'text-primary' : 'text-gray-400'" />
             <span class="block font-semibold text-gray-800 dark:text-gray-200 text-xs mt-0.5">{{ t.label }}</span>
             <small class="text-gray-500 text-[10px]">{{ t.desc }}</small>
           </button>

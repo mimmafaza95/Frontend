@@ -17,7 +17,7 @@ import PackageChart from "./components/PackageChart.vue";
 import RecentTransactions from "./components/RecentTransactions.vue";
 import TopMitra from "./components/TopMitra.vue";
 import PendingWithdrawCard from "./components/PendingWithdrawCard.vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const dash = useDashboardStore();
 const auth = useAuthStore();
@@ -87,7 +87,7 @@ async function loadLayout() {
     widgets.value = [];
   }
 }
-const DISMISSED_KEY = "wiku_isp_custom_dismissed";
+const DISMISSED_KEY = "isp_custom_dismissed";
 
 function getDismissed() {
   try {
@@ -142,7 +142,7 @@ function originalIndex(w) {
   return widgets.value.indexOf(w);
 }
 
-// Custom widget server-backed (alur Wiku /vendor/custom_widget/*)
+// Custom widget server-backed (alur platform /vendor/custom_widget/*)
 async function fetchCustomWidgets() {
   try {
     const res = await ApiService.query("isp/custom_widget/all_data");
@@ -461,7 +461,7 @@ onUnmounted(() => stopResize());
     >
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center flex-shrink-0">
-          <WikuIcon name="wallet" size="16" color="white" />
+          <AppIcon name="wallet" size="16" color="white" />
         </div>
         <div class="min-w-0">
           <p class="text-[10px] text-white/70">Saldo Tersedia</p>
@@ -477,7 +477,7 @@ onUnmounted(() => stopResize());
           class="inline-flex items-center gap-1.5 bg-white text-primary px-3.5 py-2 rounded-lg text-xs font-bold hover:bg-white/90 transition-colors cursor-pointer border-none flex-shrink-0"
           @click="router.push({ name: 'setting_withdrawal' })"
         >
-          <WikuIcon name="arrow-up-right" size="14" />
+          <AppIcon name="arrow-up-right" size="14" />
           Tarik Dana
         </button>
       </div>
@@ -495,7 +495,7 @@ onUnmounted(() => stopResize());
     >
       <div class="relative mb-6">
         <div class="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-          <WikuIcon name="layout" size="32" />
+          <AppIcon name="layout" size="32" />
         </div>
         <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white border-2 border-white dark:border-[#151515] text-xs font-bold shadow-sm">
           +
@@ -510,7 +510,7 @@ onUnmounted(() => stopResize());
         class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-primary rounded-lg hover:bg-primary/90 transition-all cursor-pointer border-none mt-4"
         @click="openAddDialog"
       >
-        <WikuIcon name="plus" size="14" />
+        <AppIcon name="plus" size="14" />
         Tambah Widget Pertama
       </button>
     </div>
@@ -583,7 +583,7 @@ onUnmounted(() => stopResize());
               @dragstart="onDragStart(originalIndex(widget), $event)"
               @dragend="resetDrag"
             >
-              <WikuIcon name="grip-vertical" size="13" />
+              <AppIcon name="grip-vertical" size="13" />
             </span>
           </div>
 
@@ -624,7 +624,7 @@ onUnmounted(() => stopResize());
           <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-[#2a2a2a]">
             <h2 class="text-sm font-bold text-gray-900 dark:text-white">Katalog Widget Baru</h2>
             <button class="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#222] transition-all" @click="showAddDialog = false">
-              <WikuIcon name="x" size="14" />
+              <AppIcon name="x" size="14" />
             </button>
           </div>
           <div class="p-4 space-y-4">
@@ -646,7 +646,7 @@ onUnmounted(() => stopResize());
                 >
                   <div class="flex items-center gap-2.5 flex-1 min-w-0" @click="selectTemplate(tmpl)">
                     <div class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded-lg bg-transparent">
-                      <WikuIcon :name="tmpl.icon" size="18" :class="tmpl.iconColor" />
+                      <AppIcon :name="tmpl.icon" size="18" :class="tmpl.iconColor" />
                     </div>
                     <div class="min-w-0">
                       <h4 class="text-xs font-bold text-gray-900 dark:text-white truncate">{{ tmpl.label }}</h4>
@@ -660,7 +660,7 @@ onUnmounted(() => stopResize());
                       class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-red-500 dark:text-red-400 rounded-md hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer bg-transparent border-none"
                       @click.stop="widgets = widgets.filter(w => w.type !== tmpl.type)"
                     >
-                      <WikuIcon name="trash-2" size="11" />
+                      <AppIcon name="trash-2" size="11" />
                       Hapus
                     </button>
                   </div>
@@ -697,7 +697,7 @@ onUnmounted(() => stopResize());
                   class="text-[11px] font-bold text-primary hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none"
                   @click="showAddDialog = false; openCustomBuilder()"
                 >
-                  <WikuIcon name="plus" size="12" />
+                  <AppIcon name="plus" size="12" />
                   Buat Widget Kustom
                 </button>
               </div>
@@ -712,7 +712,7 @@ onUnmounted(() => stopResize());
                     @click="addCustomWidgetToGrid(sw); showAddDialog = false"
                   >
                     <div class="w-8 h-8 flex items-center justify-center border border-gray-200 dark:border-[#333] rounded-lg flex-shrink-0">
-                      <WikuIcon :name="customIconName(sw.displayConfig)" size="16" class="text-primary" />
+                      <AppIcon :name="customIconName(sw.displayConfig)" size="16" class="text-primary" />
                     </div>
                     <div class="min-w-0">
                       <h4 class="text-xs font-bold text-gray-900 dark:text-white truncate">{{ sw.name }}</h4>
@@ -727,7 +727,7 @@ onUnmounted(() => stopResize());
                       :disabled="deletingCustomId === sw.id"
                       @click.stop="deleteCustomWidget(sw)"
                     >
-                      <WikuIcon name="trash-2" size="11" />
+                      <AppIcon name="trash-2" size="11" />
                       {{ deletingCustomId === sw.id ? "Menghapus..." : "Hapus" }}
                     </button>
                   </div>

@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, nextTick, onUnmounted } from "vue";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -208,7 +208,7 @@ onUnmounted(() => {
       <div class="relative bg-white dark:bg-[#151515] rounded-xl shadow-xl w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[92vh] flex flex-col">
         <div class="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-[#2a2a2a] shrink-0">
           <h2 class="text-sm font-bold text-gray-900 dark:text-white">{{ regionId ? 'Edit Wilayah' : 'Tambah Wilayah' }}</h2>
-          <button @click="open = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300"><WikuIcon name="x" size="16" /></button>
+          <button @click="open = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300"><AppIcon name="x" size="16" /></button>
         </div>
 
         <div class="flex-1 overflow-y-auto p-5 space-y-4">
@@ -221,7 +221,7 @@ onUnmounted(() => {
             <label class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-[#8e8e8e]">Cari Wilayah (Batas Otomatis)</label>
             <div class="relative">
               <input v-model="query" @input="onSearchInput" @focus="showSuggest = true" placeholder="Contoh: Cicurug" class="w-full rounded-lg border border-gray-300 dark:border-[#333] bg-white dark:bg-[#222] px-3 py-2 text-xs text-gray-700 dark:text-[#a3a3a3] outline-none focus:border-primary" />
-              <WikuIcon v-if="loadingBoundary" name="loader" size="13" class="absolute right-2 top-1/2 -translate-y-1/2 animate-spin text-gray-400" />
+              <AppIcon v-if="loadingBoundary" name="loader" size="13" class="absolute right-2 top-1/2 -translate-y-1/2 animate-spin text-gray-400" />
             </div>
             <div v-if="showSuggest && suggestions.length" class="absolute z-30 left-0 right-0 mt-1 bg-white dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-lg shadow-lg max-h-52 overflow-y-auto">
               <button v-for="s in suggestions" :key="s.objectid" type="button" @click="selectSuggestion(s)" class="w-full text-left px-3 py-2 text-xs hover:bg-gray-100 dark:hover:bg-[#2a2a2a] border-0 bg-transparent cursor-pointer border-b border-gray-100 dark:border-[#2a2a2a] last:border-0">

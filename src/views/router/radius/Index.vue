@@ -4,7 +4,7 @@ import ApiService from '@/service/ApiService'
 import { useToastStore } from '@/stores/toast'
 import { useConfirmStore } from '@/stores/confirm'
 import { useAuthStore } from '@/store/auth'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import AddEdit from './components/AddEdit.vue'
 import ModalScript from './components/ModalScript.vue'
 
@@ -221,7 +221,7 @@ onMounted(() => {
     <div class="h-10 flex items-center justify-between px-4 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <h1 class="text-sm font-bold text-gray-900 dark:text-white">Radius Server</h1>
       <button @click="refreshAll" class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-gray-500 dark:text-[#878787] hover:text-primary hover:bg-primary/10 rounded-lg transition-colors cursor-pointer border-none bg-transparent">
-        <WikuIcon name="refresh-cw" size="12" /> Muat ulang
+        <AppIcon name="refresh-cw" size="12" /> Muat ulang
       </button>
     </div>
 
@@ -233,7 +233,7 @@ onMounted(() => {
             <p class="text-[10px] text-gray-500 dark:text-[#878787] mt-0.5">IP yang dipakai Mikrotik untuk terhubung ke server Radius. IP <span class="font-semibold text-primary">Default</span> yang digunakan pada script.</p>
           </div>
           <button @click="fetchIps" class="p-1.5 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-none bg-transparent" title="Muat ulang">
-            <WikuIcon name="refresh-cw" size="12" :class="loadingIps ? 'animate-spin' : ''" />
+            <AppIcon name="refresh-cw" size="12" :class="loadingIps ? 'animate-spin' : ''" />
           </button>
         </div>
 
@@ -244,7 +244,7 @@ onMounted(() => {
             <div v-for="row in serverIps" :key="row.id" class="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-100 dark:border-[#262626] rounded-lg p-2.5">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="flex items-center gap-1.5 min-w-0">
-                  <WikuIcon name="globe" size="12" class="text-gray-400 dark:text-[#878787] flex-shrink-0" />
+                  <AppIcon name="globe" size="12" class="text-gray-400 dark:text-[#878787] flex-shrink-0" />
                   <span class="text-xs font-mono font-semibold text-gray-800 dark:text-zinc-200 truncate">{{ row.ip }}</span>
                 </div>
                 <span class="text-[9px] font-bold px-1.5 py-0.5 rounded flex-shrink-0" :class="row.isDefault ? 'bg-primary/10 text-primary' : 'bg-gray-200 dark:bg-[#333] text-gray-500 dark:text-[#878787]'">
@@ -255,22 +255,22 @@ onMounted(() => {
               <div v-if="canManageIps && editingIpId === row.id" class="flex items-center gap-1.5">
                 <input v-model="editingIpValue" @keyup.enter="saveEditIp" class="flex-1 min-w-0 rounded-md border border-gray-300 dark:border-[#333] bg-white dark:bg-[#0c0c0c] px-2 py-1 text-[11px] font-mono text-gray-900 dark:text-white outline-none focus:border-primary" />
                 <button @click="saveEditIp" class="p-1 rounded text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 cursor-pointer border-none bg-transparent" title="Simpan">
-                  <WikuIcon name="check" size="13" />
+                  <AppIcon name="check" size="13" />
                 </button>
                 <button @click="cancelEditIp" class="p-1 rounded text-gray-400 hover:text-gray-600 dark:hover:text-white cursor-pointer border-none bg-transparent" title="Batal">
-                  <WikuIcon name="x" size="13" />
+                  <AppIcon name="x" size="13" />
                 </button>
               </div>
 
               <div v-else-if="canManageIps" class="flex items-center gap-1 justify-end">
                 <button v-if="!row.isDefault" @click="makeDefault(row)" class="p-1 rounded text-gray-400 hover:text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 cursor-pointer border-none bg-transparent" title="Jadikan default">
-                  <WikuIcon name="check-circle" size="13" />
+                  <AppIcon name="check-circle" size="13" />
                 </button>
                 <button @click="startEditIp(row)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-none bg-transparent" title="Edit">
-                  <WikuIcon name="pencil" size="13" />
+                  <AppIcon name="pencil" size="13" />
                 </button>
                 <button @click="removeIp(row)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer border-none bg-transparent" title="Hapus">
-                  <WikuIcon name="trash-2" size="13" />
+                  <AppIcon name="trash-2" size="13" />
                 </button>
               </div>
             </div>
@@ -280,7 +280,7 @@ onMounted(() => {
         <div v-if="canManageIps" class="flex items-center gap-2 mt-2.5 flex-wrap">
           <input v-model="newIp" @keyup.enter="addIp" placeholder="Tambah IP baru (contoh: 103.197.189.20)" class="flex-1 min-w-[180px] rounded-md border border-gray-300 dark:border-[#333] bg-gray-50 dark:bg-[#0c0c0c] px-2.5 py-1.5 text-[11px] font-mono text-gray-900 dark:text-white outline-none focus:border-primary" />
           <button @click="addIp" :disabled="savingIp || !newIp.trim()" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-white bg-primary hover:bg-primary-hover disabled:opacity-50 rounded-lg transition-colors cursor-pointer border-none">
-            <WikuIcon name="plus" size="12" /> Tambah
+            <AppIcon name="plus" size="12" /> Tambah
           </button>
         </div>
       </div>
@@ -294,7 +294,7 @@ onMounted(() => {
       </div>
 
       <div v-else-if="radiusList.length === 0" class="flex flex-col items-center justify-center py-16 text-gray-500 dark:text-[#878787]">
-        <WikuIcon name="server" size="24" class="mb-2 opacity-50" />
+        <AppIcon name="server" size="24" class="mb-2 opacity-50" />
         <p class="text-sm font-medium">Belum ada Radius Server</p>
         <p class="text-xs mt-1 text-center px-4">Tambahkan Mikrotik di menu Core Network → Mikrotik, lalu konfigurasi Radius-nya di sini</p>
       </div>
@@ -305,7 +305,7 @@ onMounted(() => {
           <div class="flex items-start justify-between mb-3 gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                <WikuIcon name="server" size="15" class="text-primary" />
+                <AppIcon name="server" size="15" class="text-primary" />
               </div>
               <div class="min-w-0">
                 <p class="text-xs font-semibold text-gray-900 dark:text-white truncate">{{ item.vendor?.vendor_mikrotik?.name || item.serverName || item.vendor?.name || '-' }}</p>
@@ -313,7 +313,7 @@ onMounted(() => {
               </div>
             </div>
             <button @click="openEditData(item)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-none bg-transparent flex-shrink-0" title="Konfigurasi">
-              <WikuIcon name="pencil" size="12" />
+              <AppIcon name="pencil" size="12" />
             </button>
           </div>
 
@@ -331,19 +331,19 @@ onMounted(() => {
                 {{ showSecretIdx === idx ? item.secret : '••••••••' }}
               </span>
               <button @click="toggleSecret(idx)" class="p-0.5 rounded text-gray-400 hover:text-gray-600 dark:hover:text-white cursor-pointer border-none bg-transparent">
-                <WikuIcon :name="showSecretIdx === idx ? 'eye-off' : 'eye'" size="12" />
+                <AppIcon :name="showSecretIdx === idx ? 'eye-off' : 'eye'" size="12" />
               </button>
             </div>
 
             <div class="pt-2.5 border-t border-gray-100 dark:border-[#262626]">
               <button @click="openModalScript(item)" class="w-full inline-flex items-center justify-center gap-1 px-2 py-1.5 text-[10px] font-medium text-gray-500 dark:text-[#878787] bg-gray-50 dark:bg-[#1a1a1a] hover:bg-primary/10 hover:text-primary rounded-lg transition-colors cursor-pointer border-none">
-                <WikuIcon name="terminal" size="11" /> Script
+                <AppIcon name="terminal" size="11" /> Script
               </button>
             </div>
           </template>
 
           <div v-else class="flex flex-col items-center justify-center py-4 text-gray-500 dark:text-[#878787]">
-            <WikuIcon name="alert-circle" size="18" class="mb-1.5 opacity-60" />
+            <AppIcon name="alert-circle" size="18" class="mb-1.5 opacity-60" />
             <p class="text-[11px] font-medium">Secret belum diatur</p>
             <p class="text-[10px] mt-0.5">Klik ikon pensil untuk konfigurasi</p>
           </div>
@@ -355,11 +355,11 @@ onMounted(() => {
           <h2 class="text-xs font-bold text-gray-900 dark:text-white">Log Autentikasi Terbaru</h2>
           <div class="flex items-center gap-1.5">
             <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-300 dark:border-[#333] rounded px-2 py-1">
-              <WikuIcon name="search" size="10" class="text-gray-400 dark:text-[#878787]" />
+              <AppIcon name="search" size="10" class="text-gray-400 dark:text-[#878787]" />
               <input v-model="logSearch" placeholder="Cari username/IP/MAC..." class="bg-transparent border-none outline-none text-[10px] w-32 sm:w-44 text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787]" />
             </div>
             <button @click="fetchLogs" class="p-1.5 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-none bg-transparent" title="Muat ulang log">
-              <WikuIcon name="refresh-cw" size="12" :class="loadingLogs ? 'animate-spin' : ''" />
+              <AppIcon name="refresh-cw" size="12" :class="loadingLogs ? 'animate-spin' : ''" />
             </button>
           </div>
         </div>

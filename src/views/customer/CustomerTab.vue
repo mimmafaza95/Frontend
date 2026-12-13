@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import ApiService from "@/service/ApiService";
@@ -746,7 +746,7 @@ function bulkDelete() {
           <div class="text-lg font-bold text-red-500">{{ summary.countIsolir }}</div>
         </div>
         <button @click="openSummaryDetail('isolir')" class="mt-1.5 pt-1.5 border-t border-gray-100 dark:border-[#262626] flex items-center gap-1 text-[10px] font-medium text-red-500 hover:underline cursor-pointer border-x-0 border-b-0 bg-transparent p-0 text-left">
-          Lihat detail <WikuIcon name="arrow-right" size="10" />
+          Lihat detail <AppIcon name="arrow-right" size="10" />
         </button>
       </div>
       <div v-if="!isMitra" class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded px-3 py-2 flex flex-col justify-between">
@@ -755,7 +755,7 @@ function bulkDelete() {
           <div class="text-lg font-bold text-amber-500">{{ summary.countDisconnect }}</div>
         </div>
         <button @click="openSummaryDetail('disconnect')" class="mt-1.5 pt-1.5 border-t border-gray-100 dark:border-[#262626] flex items-center gap-1 text-[10px] font-medium text-amber-500 hover:underline cursor-pointer border-x-0 border-b-0 bg-transparent p-0 text-left">
-          Lihat detail <WikuIcon name="arrow-right" size="10" />
+          Lihat detail <AppIcon name="arrow-right" size="10" />
         </button>
       </div>
       <div class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded px-3 py-2 flex flex-col justify-between">
@@ -764,7 +764,7 @@ function bulkDelete() {
           <div class="text-lg font-bold text-gray-400">{{ summary.countDisable }}</div>
         </div>
         <button @click="openSummaryDetail('disable')" class="mt-1.5 pt-1.5 border-t border-gray-100 dark:border-[#262626] flex items-center gap-1 text-[10px] font-medium text-gray-500 dark:text-zinc-400 hover:underline cursor-pointer border-x-0 border-b-0 bg-transparent p-0 text-left">
-          Lihat detail <WikuIcon name="arrow-right" size="10" />
+          Lihat detail <AppIcon name="arrow-right" size="10" />
         </button>
       </div>
     </div>
@@ -775,7 +775,7 @@ function bulkDelete() {
     <div class="h-10 flex items-center justify-between px-4 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-0.5 text-[11px] min-w-[160px]">
-          <WikuIcon name="search" size="11" />
+          <AppIcon name="search" size="11" />
           <input v-model="searchQuery" @input="onSearchInput" :placeholder="isMitra ? 'Cari mitra...' : 'Cari nama, username, telepon...'" class="bg-transparent border-0 outline-none text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787] w-full text-[11px]" />
         </div>
         <DateFilterPopover
@@ -787,13 +787,13 @@ function bulkDelete() {
         />
         <div class="relative" ref="filterRef">
           <button @click="toggleFilter" class="flex items-center gap-1 px-2 py-0.5 text-[11px] bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">
-            <WikuIcon name="filter" size="11" /> Filter
+            <AppIcon name="filter" size="11" /> Filter
           </button>
           <div v-if="showFilter" class="absolute left-0 top-full mt-1 z-50 w-72 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-lg shadow-lg p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-gray-700 dark:text-zinc-200">Filter {{ isMitra ? 'Mitra' : 'Pelanggan' }}</span>
               <button @click="isMitra ? resetMitraFilter() : resetFilter()" class="flex items-center gap-1 text-[11px] text-gray-500 dark:text-[#878787] hover:text-primary cursor-pointer border-0 bg-transparent">
-                <WikuIcon name="refresh-cw" size="11" /> Reset
+                <AppIcon name="refresh-cw" size="11" /> Reset
               </button>
             </div>
             <div v-if="isMitra" class="space-y-0.5">
@@ -826,33 +826,33 @@ function bulkDelete() {
       <div class="flex items-center gap-2 text-gray-500 dark:text-[#878787]">
         <div class="relative" ref="columnPickerRef">
           <button @click="toggleColumnPicker" class="flex items-center gap-1 px-2 py-0.5 text-[11px] bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">
-            <WikuIcon name="columns" size="11" />
+            <AppIcon name="columns" size="11" />
             Kolom
           </button>
           <div v-if="showColumnPicker" @click.stop class="absolute right-0 top-full mt-1 z-50 w-48 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded shadow-lg py-1 max-h-64 overflow-y-auto">
             <div v-for="col in allColumns" :key="col.field" @click="toggleColumn(col.field)" class="flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] cursor-pointer">
               <span class="w-3.5 h-3.5 border border-gray-400 dark:border-zinc-600 rounded" :class="{ 'bg-primary border-primary': visibleFields.includes(col.field) }">
-                <WikuIcon v-if="visibleFields.includes(col.field)" name="check" size="10" class="text-white" />
+                <AppIcon v-if="visibleFields.includes(col.field)" name="check" size="10" class="text-white" />
               </span>
               {{ col.header }}
             </div>
           </div>
         </div>
         <button @click="isMitra ? (openMitraExport = true) : (openExport = true)" class="flex items-center gap-1 px-2 py-0.5 text-[11px] bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">
-          <WikuIcon name="download" size="11" />
+          <AppIcon name="download" size="11" />
           Export
         </button>
         <button @click="isMitra ? (openMitraMassal = true) : (openMassal = true)" class="flex items-center gap-1 px-2 py-0.5 text-[11px] bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">
-          <WikuIcon name="list-plus" size="11" />
+          <AppIcon name="list-plus" size="11" />
           Massal
         </button>
         <button @click="isMitra ? (openMitraImport = true) : (openImport = true)" class="flex items-center gap-1 px-2 py-0.5 text-[11px] bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">
-          <WikuIcon name="file-spreadsheet" size="11" />
+          <AppIcon name="file-spreadsheet" size="11" />
           Import Excel
         </button>
         <div class="flex overflow-hidden rounded bg-primary text-white cursor-pointer">
           <span @click="isMitra ? (openMitraCreate = true) : onAddNew()" class="px-2.5 py-1 text-[11px] font-medium border-r border-primary-dark flex items-center gap-1 hover:bg-primary-hover transition-colors">+ {{ isMitra ? 'Mitra' : 'Pelanggan' }}</span>
-          <span class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><WikuIcon name="chevron-down" size="11" /></span>
+          <span class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><AppIcon name="chevron-down" size="11" /></span>
         </div>
       </div>
     </div>
@@ -861,19 +861,19 @@ function bulkDelete() {
     <div v-if="selectedIds.length && !isMitra" class="flex items-center gap-2 px-4 py-1.5 border-b border-gray-200 dark:border-[#262626] bg-primary/5 flex-shrink-0">
       <span class="text-[11px] font-medium text-gray-600 dark:text-zinc-300">{{ selectedIds.length }} dipilih</span>
       <button @click="bulkSuspend(true)" class="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-800 rounded hover:bg-red-100 dark:hover:bg-red-500/20 cursor-pointer">
-        <WikuIcon name="ban" size="11" /> Isolir
+        <AppIcon name="ban" size="11" /> Isolir
       </button>
       <button @click="bulkSuspend(false)" class="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-800 rounded hover:bg-green-100 dark:hover:bg-green-500/20 cursor-pointer">
-        <WikuIcon name="check" size="11" /> Aktifkan
+        <AppIcon name="check" size="11" /> Aktifkan
       </button>
       <button @click="bulkDisable(true)" class="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-gray-600 dark:text-zinc-300 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">
-        <WikuIcon name="x-circle" size="11" /> Disable
+        <AppIcon name="x-circle" size="11" /> Disable
       </button>
       <button @click="bulkDisable(false)" class="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-800 rounded hover:bg-blue-100 dark:hover:bg-blue-500/20 cursor-pointer">
-        <WikuIcon name="check-circle" size="11" /> Enable
+        <AppIcon name="check-circle" size="11" /> Enable
       </button>
       <button @click="bulkDelete()" class="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-800 rounded hover:bg-red-100 dark:hover:bg-red-500/20 cursor-pointer">
-        <WikuIcon name="trash-2" size="11" /> Hapus
+        <AppIcon name="trash-2" size="11" /> Hapus
       </button>
       <button @click="clearSelection()" class="ml-auto text-[11px] text-gray-500 dark:text-[#878787] hover:text-gray-700 dark:hover:text-zinc-300 cursor-pointer border-0 bg-transparent">Batal Pilih</button>
     </div>
@@ -893,7 +893,7 @@ function bulkDelete() {
               <div class="flex items-center gap-1">
                 <span class="truncate">{{ col.header }}</span>
                 <span v-if="sortKey === col.field" class="text-primary">
-                  <WikuIcon :name="sortOrder === 'ASC' ? 'arrow-up' : 'arrow-down'" size="10" />
+                  <AppIcon :name="sortOrder === 'ASC' ? 'arrow-up' : 'arrow-down'" size="10" />
                 </span>
               </div>
             </th>
@@ -1008,76 +1008,76 @@ function bulkDelete() {
               <div class="relative flex items-center justify-center gap-1">
                 <template v-if="isMitra">
                   <button @click="onMitraImpersonate(row)" class="p-1 rounded hover:bg-primary/10 text-primary cursor-pointer border-0 bg-transparent" title="Login Sebagai">
-                    <WikuIcon name="user-cog" size="14" />
+                    <AppIcon name="user-cog" size="14" />
                   </button>
                   <button @click="toggleMenu($event, row)" class="p-1 rounded hover:bg-gray-100 dark:hover:bg-[#222] text-gray-500 dark:text-zinc-400 cursor-pointer border-0 bg-transparent" title="Opsi">
-                    <WikuIcon name="ellipsis-vertical" size="14" />
+                    <AppIcon name="ellipsis-vertical" size="14" />
                   </button>
                   <div v-if="openMenuId === row.id" @click.stop class="absolute right-0 top-full mt-1 z-50 w-44 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-lg shadow-lg py-1 text-left">
                     <button v-if="Number(row.status) === 1" @click="onMitraSuspend(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                      <WikuIcon name="pause-circle" size="12" class="text-amber-500" />
+                      <AppIcon name="pause-circle" size="12" class="text-amber-500" />
                       Suspend
                     </button>
                     <button v-else @click="onMitraAktivasi(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                      <WikuIcon name="play-circle" size="12" class="text-green-500" />
+                      <AppIcon name="play-circle" size="12" class="text-green-500" />
                       Aktivasi
                     </button>
                     <button v-if="row.isolir" @click="onMitraIsolir(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                      <WikuIcon name="wifi" size="12" class="text-green-500" />
+                      <AppIcon name="wifi" size="12" class="text-green-500" />
                       Aktifkan
                     </button>
                     <button v-else @click="onMitraIsolir(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                      <WikuIcon name="wifi-off" size="12" class="text-red-500" />
+                      <AppIcon name="wifi-off" size="12" class="text-red-500" />
                       Isolir
                     </button>
                     <button @click="onDetail(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                      <WikuIcon name="eye" size="12" class="text-gray-400" />
+                      <AppIcon name="eye" size="12" class="text-gray-400" />
                       Detail
                     </button>
                     <button @click="onMitraEdit(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                      <WikuIcon name="pencil" size="12" class="text-gray-400" />
+                      <AppIcon name="pencil" size="12" class="text-gray-400" />
                       Edit
                     </button>
                     <button @click="onMitraDelete(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 border-0 bg-transparent cursor-pointer">
-                      <WikuIcon name="trash-2" size="12" />
+                      <AppIcon name="trash-2" size="12" />
                       Hapus
                     </button>
                   </div>
                 </template>
                 <template v-else>
                 <button v-if="canRemote(row)" @click="onRemote(row)" class="p-1 rounded hover:bg-blue-100 dark:hover:bg-blue-900/30 text-blue-600 dark:text-blue-400 cursor-pointer border-0 bg-transparent" title="Remote Router">
-                  <WikuIcon name="monitor" size="14" />
+                  <AppIcon name="monitor" size="14" />
                 </button>
                 <button @click="toggleMenu($event, row)" class="p-1 rounded hover:bg-gray-100 dark:hover:bg-[#222] text-gray-500 dark:text-zinc-400 cursor-pointer border-0 bg-transparent" title="Opsi">
-                  <WikuIcon name="ellipsis-vertical" size="14" />
+                  <AppIcon name="ellipsis-vertical" size="14" />
                 </button>
                 <div v-if="openMenuId === row.id" @click.stop class="absolute right-0 top-full mt-1 z-50 w-40 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-lg shadow-lg py-1 text-left">
                   <button @click="changeSuspend(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                    <WikuIcon :name="row.isolir ? 'check' : 'ban'" size="12" class="text-gray-400" />
+                    <AppIcon :name="row.isolir ? 'check' : 'ban'" size="12" class="text-gray-400" />
                     {{ row.isolir ? 'Aktifkan' : 'Isolir' }}
                   </button>
                   <button @click="changeDisable(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                    <WikuIcon :name="row.status === 1 ? 'x-circle' : 'check-circle'" size="12" class="text-gray-400" />
+                    <AppIcon :name="row.status === 1 ? 'x-circle' : 'check-circle'" size="12" class="text-gray-400" />
                     {{ row.status === 1 ? 'Disable' : 'Enable' }}
                   </button>
                   <button @click="onDetail(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                    <WikuIcon name="eye" size="12" class="text-gray-400" />
+                    <AppIcon name="eye" size="12" class="text-gray-400" />
                     Detail
                   </button>
                   <button v-if="canRemote(row)" @click="onRemote(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                    <WikuIcon name="monitor" size="12" class="text-blue-500" />
+                    <AppIcon name="monitor" size="12" class="text-blue-500" />
                     Remote Router
                   </button>
                   <button @click="onSendMessage(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                    <WikuIcon name="send" size="12" class="text-green-500" />
+                    <AppIcon name="send" size="12" class="text-green-500" />
                     Kirim Pesan
                   </button>
                   <button @click="onEdit(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] border-0 bg-transparent cursor-pointer">
-                    <WikuIcon name="pencil" size="12" class="text-gray-400" />
+                    <AppIcon name="pencil" size="12" class="text-gray-400" />
                     Edit
                   </button>
                   <button @click="onDelete(row)" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 border-0 bg-transparent cursor-pointer">
-                    <WikuIcon name="trash-2" size="12" />
+                    <AppIcon name="trash-2" size="12" />
                     Hapus
                   </button>
                 </div>
@@ -1090,7 +1090,7 @@ function bulkDelete() {
 
       <div v-if="!loading && list.length === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400 dark:text-[#878787]">
         <div class="text-center">
-          <WikuIcon :name="isMitra ? 'building-2' : 'user-x'" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
+          <AppIcon :name="isMitra ? 'building-2' : 'user-x'" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
           <p>Tidak ada {{ isMitra ? 'mitra' : 'pelanggan' }}</p>
         </div>
       </div>

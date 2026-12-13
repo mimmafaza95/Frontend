@@ -1,7 +1,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from "vue";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useAuthStore } from "@/store/auth";
 import { useMikrotikStore } from "@/store/modules/mikrotik";
@@ -199,7 +199,7 @@ onMounted(async () => {
         <p class="text-xs text-gray-500 dark:text-[#8e8e8e]">Kelola form pendaftaran pelanggan baru</p>
       </div>
       <button @click="saveConfig" :disabled="saving" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-dark disabled:opacity-50 rounded-lg cursor-pointer border-0">
-        <WikuIcon name="save" size="12" /> {{ saving ? 'Menyimpan...' : 'Simpan' }}
+        <AppIcon name="save" size="12" /> {{ saving ? 'Menyimpan...' : 'Simpan' }}
       </button>
     </div>
 
@@ -209,7 +209,7 @@ onMounted(async () => {
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-500/10 flex items-center justify-center">
-              <WikuIcon name="file-pen" size="18" class="text-indigo-600" />
+              <AppIcon name="file-pen" size="18" class="text-indigo-600" />
             </div>
             <div>
               <h4 class="text-sm font-semibold text-gray-900 dark:text-white">Aktifkan Form Pendaftaran</h4>
@@ -234,10 +234,10 @@ onMounted(async () => {
                 <WSelect v-model="memberTypePerServer[m.id]" :options="memberTypeOptions" placeholder="Tipe" size="xs" class="w-28" />
                 <input :value="registerLink(m, memberTypePerServer[m.id])" readonly class="flex-1 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-1 text-[11px] text-gray-500 outline-none" />
                 <button @click="copyLink(m, memberTypePerServer[m.id])" class="p-1.5 rounded bg-gray-100 dark:bg-[#222] hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer border-0" title="Salin">
-                  <WikuIcon name="copy" size="12" />
+                  <AppIcon name="copy" size="12" />
                 </button>
                 <button @click="openLink(m, memberTypePerServer[m.id])" class="p-1.5 rounded bg-primary text-white hover:bg-primary-dark cursor-pointer border-0" title="Buka">
-                  <WikuIcon name="external-link" size="12" />
+                  <AppIcon name="external-link" size="12" />
                 </button>
               </div>
             </div>
@@ -250,7 +250,7 @@ onMounted(async () => {
         <div class="flex items-center justify-between mb-3">
           <span class="text-sm font-semibold text-gray-900 dark:text-white">Konfigurasi Field</span>
           <button v-if="availableFieldsToAdd.length" @click="showAddFieldDialog = true" class="flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-gray-600 dark:text-[#a3a3a3] bg-gray-100 dark:bg-[#222] rounded-lg hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer border-0">
-            <WikuIcon name="plus" size="11" /> Tambah Field
+            <AppIcon name="plus" size="11" /> Tambah Field
           </button>
         </div>
         <div class="overflow-x-auto">
@@ -268,7 +268,7 @@ onMounted(async () => {
               <tr v-for="f in fieldList" :key="f.key" class="border-t border-gray-100 dark:border-[#262626]">
                 <td class="px-3 py-2">
                   <div class="flex items-center gap-2 text-xs text-gray-700 dark:text-[#a3a3a3]">
-                    <WikuIcon :name="fieldIcon[f.key] || 'circle'" size="13" class="text-gray-400" />
+                    <AppIcon :name="fieldIcon[f.key] || 'circle'" size="13" class="text-gray-400" />
                     {{ f.label }}
                   </div>
                 </td>
@@ -283,7 +283,7 @@ onMounted(async () => {
                 </td>
                 <td class="px-2 py-2 text-right">
                   <button v-if="!MANDATORY.includes(f.key)" @click="removeField(f.key)" class="p-1 rounded text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 cursor-pointer border-0 bg-transparent">
-                    <WikuIcon name="trash-2" size="12" />
+                    <AppIcon name="trash-2" size="12" />
                   </button>
                 </td>
               </tr>
@@ -319,7 +319,7 @@ onMounted(async () => {
             <div class="relative">
               <button @click="pkgOpen = !pkgOpen" class="w-full flex items-center justify-between rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs text-left outline-none focus:border-primary cursor-pointer">
                 <span :class="formConfig.settings.excludedPackages.length ? 'text-gray-700 dark:text-slate-300' : 'text-gray-400'">{{ formConfig.settings.excludedPackages.length ? formConfig.settings.excludedPackages.length + ' paket dipilih' : 'Tampilkan semua paket (default)' }}</span>
-                <WikuIcon name="chevron-down" size="12" class="text-gray-400" />
+                <AppIcon name="chevron-down" size="12" class="text-gray-400" />
               </button>
               <div v-if="pkgOpen" @click="pkgOpen = false" class="fixed inset-0 z-10" />
               <div v-if="pkgOpen" class="absolute left-0 right-0 top-full mt-1 z-20 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg p-2 max-h-56 overflow-y-auto">
@@ -367,7 +367,7 @@ onMounted(async () => {
                 <div class="relative">
                   <button @click="techOpen = !techOpen" class="w-full flex items-center justify-between rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs text-left outline-none focus:border-primary cursor-pointer">
                     <span :class="formConfig.settings.assignedTechnicians.length ? 'text-gray-700 dark:text-slate-300' : 'text-gray-400'">{{ formConfig.settings.assignedTechnicians.length ? formConfig.settings.assignedTechnicians.length + ' teknisi dipilih' : 'Pilih teknisi...' }}</span>
-                    <WikuIcon name="chevron-down" size="12" class="text-gray-400" />
+                    <AppIcon name="chevron-down" size="12" class="text-gray-400" />
                   </button>
                   <div v-if="techOpen" @click="techOpen = false" class="fixed inset-0 z-10" />
                   <div v-if="techOpen" class="absolute left-0 right-0 top-full mt-1 z-20 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg p-2 max-h-56 overflow-y-auto">
@@ -392,7 +392,7 @@ onMounted(async () => {
           <div class="px-4 py-3 border-b border-gray-100 dark:border-slate-800 text-sm font-bold text-gray-900 dark:text-white">Tambah Field</div>
           <div class="p-3 max-h-80 overflow-y-auto space-y-2">
             <button v-for="f in availableFieldsToAdd" :key="f.key" @click="addField(f)" class="w-full flex items-center gap-3 p-2.5 rounded-lg border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer text-left">
-              <WikuIcon :name="fieldIcon[f.key] || 'circle'" size="14" class="text-indigo-600" />
+              <AppIcon :name="fieldIcon[f.key] || 'circle'" size="14" class="text-indigo-600" />
               <div>
                 <div class="text-xs font-medium text-gray-800 dark:text-zinc-200">{{ f.label }}</div>
                 <div class="text-[10px] text-gray-500">{{ f.category }}</div>

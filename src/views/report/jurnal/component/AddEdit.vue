@@ -4,7 +4,7 @@ import WDialog from "@/components/ui/WDialog.vue";
 import WButton from "@/components/ui/WButton.vue";
 import WSelect from "@/components/ui/WSelect.vue";
 import WDatePicker from "@/components/ui/WDatePicker.vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useJournalStore } from "@/store/modules/journal";
 import { formatCurrency } from "@/service/Helper";
@@ -254,7 +254,7 @@ async function submit() {
               class="flex flex-col items-center gap-1.5 p-2.5 rounded-lg border cursor-pointer transition-all"
               :class="form.usedFor === u.key ? u.active : 'bg-gray-50 dark:bg-white/[0.03] border-gray-200 dark:border-[#2a2a2a] text-gray-500'"
             >
-              <WikuIcon :name="u.icon" size="16" />
+              <AppIcon :name="u.icon" size="16" />
               <span class="text-[11px] font-semibold">{{ u.label }}</span>
             </div>
           </div>
@@ -292,7 +292,7 @@ async function submit() {
             <div v-for="(row, i) in form.journal_voucher_details" :key="i" class="p-3 rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#1c1c1c] relative">
               <div v-if="form.journal_voucher_details.length > 1" class="flex justify-end">
                 <button @click="removeRow(i)" class="text-red-400 hover:text-red-600 cursor-pointer border-0 bg-transparent p-0">
-                  <WikuIcon name="x" size="13" />
+                  <AppIcon name="x" size="13" />
                 </button>
               </div>
               <div class="flex items-center gap-4 mb-3">
@@ -320,7 +320,7 @@ async function submit() {
               </div>
             </div>
             <button @click="addRow" class="w-full py-2.5 rounded-lg border border-dashed border-gray-300 dark:border-[#333] bg-gray-50/50 dark:bg-white/[0.02] hover:bg-gray-100 dark:hover:bg-white/[0.05] text-xs font-semibold text-gray-600 dark:text-gray-400 cursor-pointer transition-colors flex items-center justify-center gap-1.5">
-              <WikuIcon name="plus" size="13" />
+              <AppIcon name="plus" size="13" />
               Tambah Baris Akun
             </button>
           </div>
@@ -340,7 +340,7 @@ async function submit() {
             <span class="text-sm font-extrabold text-rose-600 dark:text-rose-400">{{ formatCurrency(total.credit) }}</span>
           </div>
           <div v-if="form.journalVersion && !isBalanced" class="col-span-2 pt-2 border-t border-red-100 dark:border-red-500/20 flex items-center gap-2 text-red-600 dark:text-red-400">
-            <WikuIcon name="alert-circle" size="12" />
+            <AppIcon name="alert-circle" size="12" />
             <span class="text-[10px] font-bold uppercase">Jurnal belum seimbang (Selisih: {{ formatCurrency(Math.abs(total.debit - total.credit)) }})</span>
           </div>
         </div>

@@ -4,7 +4,7 @@ import * as XLSX from 'xlsx'
 import { saveAs } from 'file-saver'
 import ApiService from '@/service/ApiService'
 import { useToastStore } from '@/stores/toast'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps(['filterParams'])
 const emit = defineEmits(['close'])
@@ -147,7 +147,7 @@ async function exportToScript() {
       <div class="relative bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-xl shadow-xl w-full max-w-lg max-h-[calc(100dvh-1.5rem)] flex flex-col">
         <div class="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-[#262626] shrink-0">
           <h3 class="text-sm font-bold text-gray-800 dark:text-zinc-200">Export Data Pelanggan</h3>
-          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"><WikuIcon name="x" size="16" /></button>
+          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"><AppIcon name="x" size="16" /></button>
         </div>
 
         <div class="p-5 space-y-3">
@@ -159,30 +159,30 @@ async function exportToScript() {
             class="flex items-center gap-4 p-4 rounded-xl border border-gray-200 dark:border-slate-700 cursor-pointer transition-all hover:border-green-400 hover:bg-green-50 dark:hover:bg-green-500/10"
             :class="{ 'opacity-50 pointer-events-none': loadingExport }">
             <div class="w-11 h-11 rounded-lg bg-green-100 dark:bg-green-500/20 flex items-center justify-center shrink-0">
-              <WikuIcon name="file-spreadsheet" size="20" class="text-green-600 dark:text-green-400" />
+              <AppIcon name="file-spreadsheet" size="20" class="text-green-600 dark:text-green-400" />
             </div>
             <div class="flex-1">
               <p class="font-semibold text-sm text-gray-800 dark:text-zinc-200">Export ke Excel</p>
               <p class="text-[11px] text-gray-500 dark:text-gray-400">Download data pelanggan format .xlsx</p>
             </div>
-            <WikuIcon name="chevron-right" size="16" class="text-gray-400" />
+            <AppIcon name="chevron-right" size="16" class="text-gray-400" />
           </div>
 
           <div @click="!loadingExport && exportToScript()"
             class="flex items-center gap-4 p-4 rounded-xl border border-gray-200 dark:border-slate-700 cursor-pointer transition-all hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10"
             :class="{ 'opacity-50 pointer-events-none': loadingExport }">
             <div class="w-11 h-11 rounded-lg bg-blue-100 dark:bg-blue-500/20 flex items-center justify-center shrink-0">
-              <WikuIcon name="code" size="20" class="text-blue-600 dark:text-blue-400" />
+              <AppIcon name="code" size="20" class="text-blue-600 dark:text-blue-400" />
             </div>
             <div class="flex-1">
               <p class="font-semibold text-sm text-gray-800 dark:text-zinc-200">Export Script MikroTik</p>
               <p class="text-[11px] text-gray-500 dark:text-gray-400">Generate script .txt PPP Secret / Hotspot User</p>
             </div>
-            <WikuIcon name="chevron-right" size="16" class="text-gray-400" />
+            <AppIcon name="chevron-right" size="16" class="text-gray-400" />
           </div>
 
           <div v-if="loadingExport" class="flex items-center justify-center gap-2 pt-2">
-            <WikuIcon name="loader" size="16" class="animate-spin text-primary" />
+            <AppIcon name="loader" size="16" class="animate-spin text-primary" />
             <span class="text-xs text-gray-500">Sedang memproses export...</span>
           </div>
         </div>

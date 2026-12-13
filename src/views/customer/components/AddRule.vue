@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch } from "vue";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useCustomerMonitoringStore } from "@/store/modules/customerMonitoring";
 
@@ -211,10 +211,10 @@ async function submit() {
       <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" />
       <div class="relative bg-white dark:bg-slate-900 rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col">
         <div class="flex items-center gap-2 px-5 py-3 border-b border-gray-100 dark:border-slate-800">
-          <WikuIcon name="bell" size="16" class="text-primary" />
+          <AppIcon name="bell" size="16" class="text-primary" />
           <span class="text-sm font-bold text-gray-900 dark:text-white">{{ detailData?.id ? 'Edit Aturan Alert' : 'Buat Aturan Alert' }}</span>
           <button @click="close" class="ml-auto text-gray-400 hover:text-gray-600 cursor-pointer border-0 bg-transparent">
-            <WikuIcon name="x" size="16" />
+            <AppIcon name="x" size="16" />
           </button>
         </div>
 
@@ -242,7 +242,7 @@ async function submit() {
             <p class="text-xs font-semibold text-gray-700 dark:text-[#a3a3a3] mb-2">Pilih Pelanggan ({{ form.memberIds.length }} dipilih)</p>
             <button @click="memberOpen = !memberOpen" class="w-full flex items-center justify-between rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-left outline-none focus:border-primary cursor-pointer">
               <span class="text-gray-400">{{ form.memberIds.length ? form.memberIds.length + ' pelanggan dipilih' : 'Pilih member' }}</span>
-              <WikuIcon name="chevron-down" size="12" class="text-gray-400" />
+              <AppIcon name="chevron-down" size="12" class="text-gray-400" />
             </button>
             <div v-if="memberOpen" @click="memberOpen = false" class="fixed inset-0 z-10" />
             <div v-if="memberOpen" class="absolute left-0 right-0 top-full mt-1 z-20 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg p-2">
@@ -295,7 +295,7 @@ async function submit() {
             <p class="text-xs font-semibold text-gray-700 dark:text-[#a3a3a3] mb-2">Pilih Penerima Notifikasi ({{ form.recipientIds.length }} dipilih)</p>
             <button @click="recipientOpen = !recipientOpen" class="w-full flex items-center justify-between rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-left outline-none focus:border-primary cursor-pointer">
               <span class="text-gray-400">{{ form.recipientIds.length ? form.recipientIds.length + ' penerima dipilih' : 'Pilih penerima' }}</span>
-              <WikuIcon name="chevron-down" size="12" class="text-gray-400" />
+              <AppIcon name="chevron-down" size="12" class="text-gray-400" />
             </button>
             <div v-if="recipientOpen" @click="recipientOpen = false" class="fixed inset-0 z-10" />
             <div v-if="recipientOpen" class="absolute left-0 right-0 top-full mt-1 z-20 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg p-2 max-h-48 overflow-y-auto">

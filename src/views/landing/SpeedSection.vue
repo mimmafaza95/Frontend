@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useLandingStore } from "@/store/landing";
 
 const landing = useLandingStore();
@@ -28,11 +28,11 @@ const flow = [
         <template v-for="(f, i) in flow" :key="f.title">
           <div class="flex flex-col items-center gap-3">
             <div class="w-20 h-20 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center">
-              <WikuIcon :name="f.icon" size="30" class="text-accent" />
+              <AppIcon :name="f.icon" size="30" class="text-accent" />
             </div>
             <span class="text-sm font-semibold text-white/85">{{ f.title }}</span>
           </div>
-          <WikuIcon
+          <AppIcon
             v-if="i < flow.length - 1"
             name="arrow-right"
             size="22"

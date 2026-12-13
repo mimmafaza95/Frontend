@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import WDatePicker from '@/components/ui/WDatePicker.vue'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -235,7 +235,7 @@ onUnmounted(destroyMap)
       <div class="border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-lg text-center py-8 cursor-pointer hover:border-primary transition-colors" @click="$refs.fileInput.click()">
         <input type="file" ref="fileInput" accept=".jpeg,.jpg,.png" class="hidden" @change="onFile" />
         <template v-if="!docs.image">
-          <WikuIcon name="image" size="24" class="mx-auto mb-2 text-gray-300" />
+          <AppIcon name="image" size="24" class="mx-auto mb-2 text-gray-300" />
           <p class="text-xs text-gray-400">Klik untuk upload foto rumah</p>
           <p class="text-[10px] text-gray-400">Maks 3MB</p>
         </template>
@@ -252,13 +252,13 @@ onUnmounted(destroyMap)
       <div class="grid grid-cols-3 gap-2">
         <div v-for="(item, i) in docs.documentList" :key="i" class="relative border border-gray-200 dark:border-slate-700 rounded-lg h-20 flex items-center justify-center bg-gray-50 dark:bg-slate-800/50">
           <img v-if="isPreviewImage(item)" :src="item.image" class="w-full h-full object-cover rounded" />
-          <WikuIcon v-else name="file-text" size="20" class="text-gray-400" />
+          <AppIcon v-else name="file-text" size="20" class="text-gray-400" />
           <button @click="removeDoc(i)" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-500 text-white flex items-center justify-center text-[8px] cursor-pointer border-0">&times;</button>
         </div>
         <label v-if="docs.documentList.length < 5" class="border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-lg h-20 flex items-center justify-center cursor-pointer hover:border-primary transition-colors">
           <input type="file" accept=".jpg,.jpeg,.png,.pdf,.xlsx,.xls" class="hidden" @change="onDoc" />
           <div class="text-center">
-            <WikuIcon name="plus" size="16" class="mx-auto text-gray-300" />
+            <AppIcon name="plus" size="16" class="mx-auto text-gray-300" />
             <p class="text-[9px] text-gray-400">Upload</p>
           </div>
         </label>
@@ -281,20 +281,20 @@ onUnmounted(destroyMap)
           <div class="absolute top-3 right-3 z-[1000] flex flex-col gap-2">
             <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-1 rounded-xl shadow-lg flex flex-col gap-1 border border-white/20">
               <button type="button" @click="openMapSatelit" :title="sateliteMap ? 'Mode Jalan' : 'Mode Satelit'" class="w-8 h-8 flex items-center justify-center rounded-lg cursor-pointer border-0" :class="sateliteMap ? 'bg-indigo-600 text-white' : 'bg-transparent text-gray-500'">
-                <WikuIcon name="map" size="14" />
+                <AppIcon name="map" size="14" />
               </button>
             </div>
             <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-1 rounded-xl shadow-lg flex flex-col gap-1 border border-white/20">
               <button type="button" @click="mapZoomIn" title="Zoom In" class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-700 dark:text-gray-200 bg-transparent cursor-pointer border-0">
-                <WikuIcon name="plus" size="14" />
+                <AppIcon name="plus" size="14" />
               </button>
               <button type="button" @click="mapZoomOut" title="Zoom Out" class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-700 dark:text-gray-200 bg-transparent cursor-pointer border-0">
-                <WikuIcon name="minus" size="14" />
+                <AppIcon name="minus" size="14" />
               </button>
             </div>
             <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-1 rounded-xl shadow-lg border border-white/20">
               <button type="button" @click="goToLocation" title="Ke Lokasi Saya" class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-700 dark:text-gray-200 bg-transparent cursor-pointer border-0">
-                <WikuIcon name="crosshair" size="14" />
+                <AppIcon name="crosshair" size="14" />
               </button>
             </div>
           </div>

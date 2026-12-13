@@ -3,7 +3,7 @@ import { ref, computed, onMounted, onUnmounted, nextTick } from "vue";
 import { useRouter } from "vue-router";
 import { Chart, registerables } from "chart.js";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import TableTobBandwidthUsage from "./components/TableTobBandwidthUsage.vue";
 import ModalAlertLog from "./components/ModalAlertLog.vue";
 import { useCustomerMonitoringStore } from "@/store/modules/customerMonitoring";
@@ -184,7 +184,7 @@ onUnmounted(() => {
   <div v-else class="p-4">
     <!-- Not active -->
     <div v-if="!isActive" class="flex flex-col items-center justify-center py-20 text-center">
-      <WikuIcon name="frown" size="32" class="text-gray-300 dark:text-[#555] mb-3" />
+      <AppIcon name="frown" size="32" class="text-gray-300 dark:text-[#555] mb-3" />
       <p class="text-sm text-gray-500 dark:text-[#8e8e8e]">Monitoring belum diaktifkan!</p>
       <button @click="router.push('/customer/config')" class="mt-4 px-4 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-dark rounded-lg cursor-pointer border-0">
         Aktifkan Sekarang
@@ -202,11 +202,11 @@ onUnmounted(() => {
         </div>
         <div class="flex items-center gap-2">
           <button @click="showModalAlertLog = true" class="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-[#a3a3a3] border border-gray-200 dark:border-slate-700 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer bg-transparent">
-            <WikuIcon name="history" size="12" /> Log Alert
+            <AppIcon name="history" size="12" /> Log Alert
           </button>
           <WSelect v-model="selectedTimeRange" :options="timeRangeOptions" @change="refreshAll" class="w-40" />
           <button @click="refreshAll" class="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-dark rounded-lg cursor-pointer border-0">
-            <WikuIcon name="refresh-cw" size="12" /> Refresh
+            <AppIcon name="refresh-cw" size="12" /> Refresh
           </button>
         </div>
       </div>
@@ -216,7 +216,7 @@ onUnmounted(() => {
         <div class="rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] p-4">
           <div class="flex items-center justify-between">
             <div class="p-2 rounded-lg bg-blue-50 dark:bg-blue-500/10">
-              <WikuIcon name="bar-chart-3" size="16" class="text-blue-500" />
+              <AppIcon name="bar-chart-3" size="16" class="text-blue-500" />
             </div>
           </div>
           <p class="text-[10px] text-gray-400 dark:text-[#8e8e8e] uppercase tracking-wide font-medium mt-3">Total Bandwidth</p>
@@ -229,7 +229,7 @@ onUnmounted(() => {
         <div class="rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] p-4">
           <div class="flex items-center justify-between">
             <div class="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-500/10">
-              <WikuIcon name="server" size="16" class="text-indigo-500" />
+              <AppIcon name="server" size="16" class="text-indigo-500" />
             </div>
             <span class="text-[10px] font-semibold text-green-600 bg-green-50 dark:bg-green-500/10 px-2 py-0.5 rounded-full">
               {{ summary.sessionActive?.total ? ((summary.sessionActive.active / summary.sessionActive.total) * 100).toFixed(0) : 0 }}%
@@ -245,7 +245,7 @@ onUnmounted(() => {
         <div class="rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] p-4">
           <div class="flex items-center justify-between">
             <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-500/10">
-              <WikuIcon name="zap" size="16" class="text-amber-500" />
+              <AppIcon name="zap" size="16" class="text-amber-500" />
             </div>
             <span class="text-[10px] font-semibold text-gray-500 bg-gray-100 dark:bg-[#222] px-2 py-0.5 rounded-full">Rata-rata</span>
           </div>
@@ -259,7 +259,7 @@ onUnmounted(() => {
         <div class="rounded-xl border border-gray-200 dark:border-[#2a2a2a] bg-white dark:bg-[#151515] p-4">
           <div class="flex items-center justify-between">
             <div class="p-2 rounded-lg bg-red-50 dark:bg-red-500/10">
-              <WikuIcon name="alert-triangle" size="16" class="text-red-500" />
+              <AppIcon name="alert-triangle" size="16" class="text-red-500" />
             </div>
           </div>
           <p class="text-[10px] text-gray-400 dark:text-[#8e8e8e] uppercase tracking-wide font-medium mt-3">Alert Kritis</p>

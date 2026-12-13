@@ -3,7 +3,7 @@ import { ref, onMounted, computed } from "vue";
 import ApiService from "@/service/ApiService";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 import WInput from "@/components/ui/WInput.vue";
 import WDialog from "@/components/ui/WDialog.vue";
@@ -245,11 +245,11 @@ function removeRow(row) {
   <div>
     <div class="flex flex-wrap items-center gap-2 mb-3">
       <div class="relative flex-1 min-w-[180px] max-w-xs">
-        <WikuIcon name="search" size="12" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+        <AppIcon name="search" size="12" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
         <WInput v-model="search" placeholder="Cari deskripsi..." fluid class="pl-8" />
       </div>
       <WButton @click="openCreate">
-        <WikuIcon name="plus" size="12" /> Tambah Gambar
+        <AppIcon name="plus" size="12" /> Tambah Gambar
       </WButton>
     </div>
 
@@ -258,7 +258,7 @@ function removeRow(row) {
     </div>
 
     <div v-else-if="!filtered.length" class="border border-dashed border-gray-300 dark:border-[#333] rounded-xl p-8 text-center text-gray-400 dark:text-[#555] text-xs">
-      <WikuIcon name="image" size="28" class="mx-auto mb-2" />
+      <AppIcon name="image" size="28" class="mx-auto mb-2" />
       <p v-if="search">Tidak ada gambar yang cocok dengan pencarian.</p>
       <p v-else>Belum ada gambar. Klik "Tambah Gambar" untuk mulai.</p>
     </div>
@@ -281,7 +281,7 @@ function removeRow(row) {
         @drop.prevent="onDrop(idx)"
         @dragend="resetDrag"
       >
-        <WikuIcon name="grip-vertical" size="12" class="absolute top-1.5 left-1.5 text-white drop-shadow z-10" />
+        <AppIcon name="grip-vertical" size="12" class="absolute top-1.5 left-1.5 text-white drop-shadow z-10" />
 
         <span
           v-if="row.isLanding"
@@ -317,13 +317,13 @@ function removeRow(row) {
           </p>
           <div class="flex items-center justify-end gap-1 mt-1.5 pt-1.5 border-t border-gray-100 dark:border-[#222]">
             <button @click="openDetail(row)" title="Detail" class="p-1.5 rounded-lg text-gray-400 hover:text-navy hover:bg-navy/10 transition-colors cursor-pointer border-none bg-transparent">
-              <WikuIcon name="eye" size="13" />
+              <AppIcon name="eye" size="13" />
             </button>
             <button @click="openEdit(row)" title="Edit" class="p-1.5 rounded-lg text-gray-400 hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer border-none bg-transparent">
-              <WikuIcon name="pencil" size="13" />
+              <AppIcon name="pencil" size="13" />
             </button>
             <button @click="removeRow(row)" title="Hapus" class="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer border-none bg-transparent">
-              <WikuIcon name="trash-2" size="13" />
+              <AppIcon name="trash-2" size="13" />
             </button>
           </div>
         </div>
@@ -352,10 +352,10 @@ function removeRow(row) {
               @click.stop="removeImagePick"
               class="absolute top-1 right-1 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center cursor-pointer border-none text-[10px] z-10"
             >
-              <WikuIcon name="x" size="10" />
+              <AppIcon name="x" size="10" />
             </button>
             <div v-else>
-              <WikuIcon name="image" size="18" class="text-gray-400 dark:text-[#555] mx-auto" />
+              <AppIcon name="image" size="18" class="text-gray-400 dark:text-[#555] mx-auto" />
               <p class="text-[10px] text-gray-400 mt-1">Klik untuk upload gambar</p>
             </div>
           </div>
@@ -397,7 +397,7 @@ function removeRow(row) {
           aria-label="Tutup"
           @click="closeDetail"
         >
-          <WikuIcon name="x" size="20" />
+          <AppIcon name="x" size="20" />
         </button>
         <figure class="max-w-3xl w-full">
           <img :src="detail.imagePath" :alt="detail.caption || ''" class="w-full max-h-[70vh] object-contain rounded-xl bg-white/5" />

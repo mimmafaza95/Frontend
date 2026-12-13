@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
 import axios from "axios";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { scrollToId } from "./brand";
 import { useLandingStore } from "@/store/landing";
 
@@ -107,7 +107,7 @@ onMounted(async () => {
           </div>
 
           <div class="w-11 h-11 rounded-xl bg-navy flex items-center justify-center mb-4">
-            <WikuIcon :name="pkgIcon(pkg)" size="20" color="white" />
+            <AppIcon :name="pkgIcon(pkg)" size="20" color="white" />
           </div>
 
           <h3 class="text-lg font-extrabold text-navy">{{ pkg.name }}</h3>
@@ -121,7 +121,7 @@ onMounted(async () => {
 
           <ul class="mt-6 space-y-3 flex-1">
             <li v-for="f in pkg.features" :key="f" class="flex items-start gap-2.5 text-sm text-gray-600">
-              <WikuIcon name="check" size="15" class="text-accent flex-shrink-0 mt-0.5" />
+              <AppIcon name="check" size="15" class="text-accent flex-shrink-0 mt-0.5" />
               <span>{{ f }}</span>
             </li>
           </ul>

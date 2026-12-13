@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import { saveAs } from "file-saver";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useMikrotikStore } from "@/store/modules/mikrotik";
 import { useRegionStore } from "@/store/modules/region";
@@ -114,7 +114,7 @@ function reset() {
       <div class="relative bg-white dark:bg-[#151515] rounded-xl shadow-xl w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh] flex flex-col">
         <div class="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-[#2a2a2a] shrink-0">
           <h2 class="text-sm font-bold text-gray-900 dark:text-white">{{ isMitra ? 'Upload Excel Mitra' : 'Upload Excel Pelanggan' }}</h2>
-          <button @click="open = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300"><WikuIcon name="x" size="16" /></button>
+          <button @click="open = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300"><AppIcon name="x" size="16" /></button>
         </div>
 
         <div class="flex-1 overflow-y-auto p-5 space-y-4">
@@ -133,12 +133,12 @@ function reset() {
           <div class="space-y-1">
             <label class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-[#8e8e8e]">File Excel <span class="text-red-500">*</span></label>
             <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-gray-300 dark:border-[#444] bg-gray-50 dark:bg-[#1c1c1c] cursor-pointer hover:border-primary">
-              <WikuIcon name="file-spreadsheet" size="16" class="text-green-600" />
+              <AppIcon name="file-spreadsheet" size="16" class="text-green-600" />
               <span class="text-[11px] text-gray-600 dark:text-zinc-300 truncate">{{ fileName || 'Pilih file .xlsx / .xls (maks 5MB)' }}</span>
               <input type="file" accept=".xlsx,.xls" class="hidden" @change="onFileChange" />
             </label>
             <button @click="downloadTemplate" class="inline-flex items-center gap-1 text-[11px] text-primary hover:underline cursor-pointer border-0 bg-transparent p-0 mt-1">
-              <WikuIcon name="download" size="11" /> Download Template Excel
+              <AppIcon name="download" size="11" /> Download Template Excel
             </button>
           </div>
 

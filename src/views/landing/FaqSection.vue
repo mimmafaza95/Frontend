@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useLandingStore } from "@/store/landing";
 
 const landing = useLandingStore();
@@ -36,7 +36,7 @@ function toggle(i) {
           >
             <span class="text-sm font-semibold text-navy">{{ faq.q }}</span>
             <span class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors" :class="openIndex === i ? 'bg-accent text-white' : 'bg-gray-100 text-gray-500'">
-              <WikuIcon :name="openIndex === i ? 'minus' : 'plus'" size="14" />
+              <AppIcon :name="openIndex === i ? 'minus' : 'plus'" size="14" />
             </span>
           </button>
           <div v-if="openIndex === i" class="px-5 pb-5 -mt-1">

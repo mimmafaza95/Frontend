@@ -5,7 +5,7 @@ import { useToastStore } from '@/stores/toast'
 import { useConfirmStore } from '@/stores/confirm'
 import { useAuthStore } from '@/store/auth'
 import ApiService from '@/service/ApiService'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import WDialog from '@/components/ui/WDialog.vue'
 import WButton from '@/components/ui/WButton.vue'
 import MapOdp from './components/MapOdp.vue'
@@ -132,10 +132,10 @@ const showServerLocationDialog = ref(false)
 const pendingServerLocation = ref(null)
 const selectedServerToLocate = ref(null)
 const savingServerLocation = ref(false)
-const showServerLines = ref(localStorage.getItem('wiku_odp_show_server_lines') !== 'false')
+const showServerLines = ref(localStorage.getItem('isp_odp_show_server_lines') !== 'false')
 
 watch(showServerLines, (v) => {
-  localStorage.setItem('wiku_odp_show_server_lines', v)
+  localStorage.setItem('isp_odp_show_server_lines', v)
 })
 
 const odpOptions = computed(() => listAllOdp.value.filter(o => (o.type === 'odp' || o.type === 'odc') && o.name))
@@ -623,17 +623,17 @@ function closeDetail() { selectedDetail.value = null }
         <template v-if="canCreate">
           <button @click="openAdd('odp', { name: 'ODP', icon: 'git-branch', color: '#769cfb' })"
             class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors cursor-pointer border-none">
-            <WikuIcon name="plus" size="12" />
+            <AppIcon name="plus" size="12" />
             <span class="hidden sm:inline">Tambah ODP</span>
           </button>
           <button @click="openAdd('odc', { name: 'ODC', icon: 'box', color: '#4F46E5' })"
             class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-gray-700 dark:text-zinc-200 bg-gray-100 dark:bg-[#181818] hover:bg-gray-200 dark:hover:bg-[#222] border border-gray-200 dark:border-[#262626] rounded-lg transition-colors cursor-pointer">
-            <WikuIcon name="plus" size="12" />
+            <AppIcon name="plus" size="12" />
             <span class="hidden sm:inline">Tambah ODC</span>
           </button>
         </template>
         <div class="flex items-center gap-2 bg-gray-50 dark:bg-[#181818] border border-gray-200 dark:border-[#262626] rounded-md px-2 sm:px-3 py-1.5">
-          <WikuIcon name="search" size="12" class="text-gray-500 dark:text-[#878787]" />
+          <AppIcon name="search" size="12" class="text-gray-500 dark:text-[#878787]" />
           <input v-model="searchQuery" placeholder="Cari..." class="bg-transparent border-none outline-none text-xs w-24 sm:w-36 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-[#878787]" />
         </div>
       </div>
@@ -750,10 +750,10 @@ function closeDetail() { selectedDetail.value = null }
               class="w-full h-32 object-contain rounded bg-gray-50 dark:bg-[#0c0c0c]" />
             <button v-if="custImagePreview || editCustomerData.imageHome" type="button" @click.stop="removeCustomerImage"
               class="absolute top-1 right-1 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center cursor-pointer border-none text-[10px] z-10">
-              <WikuIcon name="x" size="10" />
+              <AppIcon name="x" size="10" />
             </button>
             <div v-else>
-              <WikuIcon name="image" size="18" class="text-gray-400 dark:text-[#555] mx-auto" />
+              <AppIcon name="image" size="18" class="text-gray-400 dark:text-[#555] mx-auto" />
               <p class="text-[10px] text-gray-400 mt-1">Upload Foto (maks 5MB)</p>
             </div>
           </div>
@@ -771,7 +771,7 @@ function closeDetail() { selectedDetail.value = null }
     <WDialog v-model:visible="showAssignLocationDialog" header="Atur Lokasi Pelanggan" width="max-w-md">
       <div class="space-y-3">
         <div v-if="selectedLocationForAssign" class="bg-primary/10 text-primary rounded-lg p-2.5 text-xs flex items-center gap-1.5">
-          <WikuIcon name="map-pin" size="12" />
+          <AppIcon name="map-pin" size="12" />
           <span>Lat: {{ Number(selectedLocationForAssign.lat).toFixed(6) }}, Lng: {{ Number(selectedLocationForAssign.lng).toFixed(6) }}</span>
         </div>
         <div v-else class="bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-lg p-2.5 text-xs">
@@ -796,7 +796,7 @@ function closeDetail() { selectedDetail.value = null }
     <WDialog v-model:visible="showServerLocationDialog" header="Atur Lokasi Server" width="max-w-md">
       <div class="space-y-3">
         <div v-if="pendingServerLocation" class="bg-primary/10 text-primary rounded-lg p-2.5 text-xs flex items-center gap-1.5">
-          <WikuIcon name="map-pin" size="12" />
+          <AppIcon name="map-pin" size="12" />
           <span>Lat: {{ Number(pendingServerLocation.lat).toFixed(6) }}, Lng: {{ Number(pendingServerLocation.lng).toFixed(6) }}</span>
         </div>
         <p class="text-[11px] text-gray-500 dark:text-[#878787]">Titik lokasi pada peta akan disimpan ke server yang dipilih.</p>

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { useSmtpStore } from "@/store/modules/smtp";
@@ -216,24 +216,24 @@ onUnmounted(() => {
     <!-- Toolbar -->
     <div class="flex flex-wrap items-center gap-2 px-3 sm:px-4 py-2 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex items-center gap-1.5 text-[10px] text-gray-500 dark:text-[#878787] mr-auto">
-        <WikuIcon name="mail" size="13" color="#059669" />
+        <AppIcon name="mail" size="13" color="#059669" />
         <span class="font-semibold text-gray-700 dark:text-zinc-300">SMTP Setup</span>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-gray-500 dark:text-[#878787] w-full sm:w-auto">
         <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-1 text-[11px] flex-1 sm:flex-none sm:min-w-[160px]">
-          <WikuIcon name="search" size="11" class="shrink-0" />
+          <AppIcon name="search" size="11" class="shrink-0" />
           <input v-model="searchQuery" placeholder="Cari SMTP..." class="bg-transparent border-0 outline-none text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787] w-full min-w-0 text-[11px]" />
         </div>
         <div class="flex overflow-hidden rounded bg-primary text-white cursor-pointer shrink-0">
           <span @click="resetForm(); openDetail({}, 'Tambah Konfigurasi')" class="px-2.5 py-1 text-[11px] font-medium border-r border-primary-dark flex items-center gap-1 hover:bg-primary-hover transition-colors">
-            <WikuIcon name="plus" size="11" />
+            <AppIcon name="plus" size="11" />
             <span class="hidden sm:inline">Tambah Manual</span>
             <span class="sm:hidden">Tambah</span>
           </span>
-          <span @click="resetForm(); openDetail({}, 'Tambah Konfigurasi')" class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><WikuIcon name="chevron-down" size="11" /></span>
+          <span @click="resetForm(); openDetail({}, 'Tambah Konfigurasi')" class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><AppIcon name="chevron-down" size="11" /></span>
         </div>
         <button @click="loginGoogle" class="flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded bg-amber-500 hover:bg-amber-600 text-white transition-colors cursor-pointer border-0 shrink-0">
-          <WikuIcon name="globe" size="11" />
+          <AppIcon name="globe" size="11" />
           Login Google
         </button>
       </div>
@@ -245,7 +245,7 @@ onUnmounted(() => {
       <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 rounded-xl p-3">
         <div class="flex items-start sm:items-center gap-3">
           <div class="flex shrink-0 w-9 h-9 sm:w-10 sm:h-10 bg-blue-100 dark:bg-blue-900/50 rounded-full items-center justify-center">
-            <WikuIcon name="info" size="18" class="text-blue-600 dark:text-blue-400" />
+            <AppIcon name="info" size="18" class="text-blue-600 dark:text-blue-400" />
           </div>
           <div class="min-w-0">
             <div class="text-xs sm:text-sm font-bold text-blue-900 dark:text-blue-300">Gagal login saat pakai Gmail manual?</div>
@@ -255,7 +255,7 @@ onUnmounted(() => {
           </div>
         </div>
         <a href="https://www.rumahweb.com/journal/cara-mengaktifkan-application-password-gmail/" target="_blank" class="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors whitespace-nowrap cursor-pointer border-0 bg-transparent shrink-0 self-start sm:self-auto">
-          <WikuIcon name="external-link" size="12" />
+          <AppIcon name="external-link" size="12" />
           Lihat Tutorial
         </a>
       </div>
@@ -273,7 +273,7 @@ onUnmounted(() => {
       <!-- Empty State -->
       <div v-else-if="filteredList.length === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400 dark:text-[#878787]">
         <div class="text-center">
-          <WikuIcon name="mail" size="32" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
+          <AppIcon name="mail" size="32" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
           <p>SMTP belum di buat</p>
         </div>
       </div>
@@ -284,7 +284,7 @@ onUnmounted(() => {
           <div class="flex items-start justify-between mb-3">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style="background-color: #059669">
-                <WikuIcon name="mail" size="14" />
+                <AppIcon name="mail" size="14" />
               </div>
               <div class="min-w-0">
                 <p class="text-xs font-semibold text-gray-900 dark:text-white truncate">{{ item.name }}</p>
@@ -297,13 +297,13 @@ onUnmounted(() => {
             </div>
             <div class="flex items-center gap-0.5">
               <button @click="openTestEmail(item)" title="Test Email" class="p-1 rounded text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-                <WikuIcon name="send" size="13" />
+                <AppIcon name="send" size="13" />
               </button>
               <button @click="openDetail(item, 'Edit Konfigurasi')" title="Edit" class="p-1 rounded text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-                <WikuIcon name="pencil" size="13" />
+                <AppIcon name="pencil" size="13" />
               </button>
               <button @click="deleteData(item.id)" title="Hapus" class="p-1 rounded text-gray-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-                <WikuIcon name="trash-2" size="13" />
+                <AppIcon name="trash-2" size="13" />
               </button>
             </div>
           </div>
@@ -395,7 +395,7 @@ onUnmounted(() => {
                 <div class="relative">
                   <input :type="showEye ? 'text' : 'password'" v-model="formData.password" placeholder="Password" class="w-full px-2.5 py-1.5 pr-8 text-xs border border-gray-300 dark:border-[#444] rounded-lg bg-white dark:bg-[#222] text-gray-900 dark:text-zinc-200 placeholder-gray-400 dark:placeholder-[#666] focus:outline-none focus:ring-1 focus:ring-primary" />
                   <button type="button" @click="showEye = !showEye" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer border-0 bg-transparent p-0">
-                    <WikuIcon :name="showEye ? 'eye' : 'eye-off'" size="13" />
+                    <AppIcon :name="showEye ? 'eye' : 'eye-off'" size="13" />
                   </button>
                 </div>
               </div>
@@ -405,7 +405,7 @@ onUnmounted(() => {
               <button type="button" @click="openEdit = false; showEye = false" class="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">Batal</button>
               <button type="submit" :disabled="loadingSubmit" class="px-4 py-1.5 rounded-lg text-xs font-medium text-white bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer border-0">
                 <template v-if="loadingSubmit">
-                  <span class="flex items-center gap-1"><WikuIcon name="loader-2" size="11" class="animate-spin" /> Menyimpan...</span>
+                  <span class="flex items-center gap-1"><AppIcon name="loader-2" size="11" class="animate-spin" /> Menyimpan...</span>
                 </template>
                 <template v-else>Simpan</template>
               </button>

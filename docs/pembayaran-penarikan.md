@@ -52,10 +52,10 @@ router.use("/isp", routerIspPayment);            // route pembayaran & penarikan
 | GET | `/isp/withdraw/pending_summary` | `dashboardController.pendingWithdrawRequestSummary` | Ringkasan pending (widget dashboard ISP). |
 | PUT | `/isp/withdraw/status/:id` | `dashboardController.updateWithdrawalStatus` | ISP setujui/tolak. |
 
-> **Nama endpoint mengikuti Wiku.** `POST /isp/withdraw`, `GET /isp/withdraw_history`,
-> `GET /isp/withdraw/pending_summary` sengaja sama dengan `/vendor/*` milik Wiku. Backend ini
-> merupakan **clone dari `backend_wiku`** dan semua alur mengikuti Wiku — lihat
-> `backend/docs/README.md` untuk peta endpoint Wiku ↔ ISP.
+> **Nama endpoint mengikuti isp.** `POST /isp/withdraw`, `GET /isp/withdraw_history`,
+> `GET /isp/withdraw/pending_summary` sengaja sama dengan `/vendor/*` milik isp. Backend ini
+> merupakan **clone dari `Backend`** dan semua alur mengikuti isp — lihat
+> `backend/docs/README.md` untuk peta endpoint isp ↔ ISP.
 
 > **Reuse controller vendor.** Fungsi ditambahkan ke controller vendor yang sudah ada
 > (`settings.js` sudah punya modul pembayaran; `dashboardController.js` sudah punya modul penarikan),
@@ -99,7 +99,7 @@ router.use("/isp", routerIspPayment);            // route pembayaran & penarikan
   - Mitra: info gateway dikelola ISP; pilih Metode Pembayaran Aktif; atur Biaya Admin; isi Rekening;
     tombol ke halaman Penarikan Dana.
 - **Penarikan Dana** (`views/setting/Withdrawal.vue`, route `setting_withdrawal`):
-  - Mitra: kartu saldo tersedia/tertunda, dialog Tarik Dana (ala Wiku: tarik seluruh saldo, nominal,
+  - Mitra: kartu saldo tersedia/tertunda, dialog Tarik Dana (ala isp: tarik seluruh saldo, nominal,
     rincian biaya layanan + total diterima), tabel riwayat gaya master.
   - ISP: tabel gaya master pengajuan mitra + aksi Setujui/Tolak.
 - **Dashboard**:

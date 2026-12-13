@@ -4,7 +4,7 @@ import { Chart, registerables } from "chart.js";
 import ApiService from "@/service/ApiService";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 
 Chart.register(...registerables);
@@ -58,7 +58,7 @@ const displayConfig = computed(() => {
 
 const iconName = computed(() => {
   const raw = displayConfig.value.icon || "bar-chart-3";
-  // kompatibel data lama Wiku ("bi bi-xxx") — pakai nama lucide generik
+  // kompatibel data lama ("bi bi-xxx") — pakai nama lucide generik
   if (raw.startsWith("bi ")) return "bar-chart-3";
   return raw;
 });
@@ -266,12 +266,12 @@ function handleDelete() {
             class="inline-flex items-center gap-1 text-[10px] py-0.5 px-2 rounded-full font-semibold mt-2"
             :style="{ backgroundColor: `${displayConfig.color}15`, color: displayConfig.color }"
           >
-            <WikuIcon name="hash" size="10" />
+            <AppIcon name="hash" size="10" />
             Counter
           </span>
         </div>
         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" :style="iconStyle">
-          <WikuIcon :name="iconName" size="20" />
+          <AppIcon :name="iconName" size="20" />
         </div>
       </div>
     </template>
@@ -291,7 +291,7 @@ function handleDelete() {
           </span>
         </div>
         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" :style="iconStyle">
-          <WikuIcon :name="iconName" size="20" />
+          <AppIcon :name="iconName" size="20" />
         </div>
       </div>
       <div v-if="hasChartData" class="flex-1 min-h-[180px] relative">
@@ -301,7 +301,7 @@ function handleDelete() {
         v-else
         class="flex-1 min-h-[180px] flex flex-col items-center justify-center text-center text-gray-400 border-2 border-dashed border-gray-200 dark:border-[#2a2a2a] rounded-lg"
       >
-        <WikuIcon name="bar-chart-3" size="26" class="opacity-30 mb-1 mx-auto" />
+        <AppIcon name="bar-chart-3" size="26" class="opacity-30 mb-1 mx-auto" />
         <span class="text-xs font-semibold">Tidak ada data</span>
         <span class="text-[10px] mt-0.5">Coba ubah filter tanggal</span>
       </div>
@@ -314,7 +314,7 @@ function handleDelete() {
           {{ widget.name }}
         </p>
         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" :style="iconStyle">
-          <WikuIcon :name="iconName" size="20" />
+          <AppIcon :name="iconName" size="20" />
         </div>
       </div>
       <div
@@ -361,7 +361,7 @@ function handleDelete() {
         v-else
         class="flex-1 py-10 flex flex-col items-center justify-center text-center bg-gray-50 dark:bg-[#1a1a1a] rounded-lg border-2 border-dashed border-gray-200 dark:border-[#2a2a2a]"
       >
-        <WikuIcon name="inbox" size="26" class="text-gray-300 mb-1 mx-auto" />
+        <AppIcon name="inbox" size="26" class="text-gray-300 mb-1 mx-auto" />
         <p class="text-xs font-semibold text-gray-400">Tidak ada data</p>
       </div>
     </template>
@@ -372,7 +372,7 @@ function handleDelete() {
     class="absolute inset-0 bg-white/90 dark:bg-[#151515]/90 flex items-center justify-center z-30 rounded-lg"
   >
     <div class="text-center w-full px-2">
-      <WikuIcon name="alert-triangle" size="24" class="text-yellow-500 mb-1 mx-auto" />
+      <AppIcon name="alert-triangle" size="24" class="text-yellow-500 mb-1 mx-auto" />
       <p class="text-xs text-gray-500 text-center">{{ widget.error }}</p>
     </div>
   </div>
@@ -380,11 +380,11 @@ function handleDelete() {
   <!-- Actions -->
   <div class="mt-auto pt-2 border-t border-gray-100 dark:border-[#2a2a2a] flex justify-end gap-1.5 relative z-40">
       <WButton severity="secondary" variant="text" size="sm" @click="handleEdit">
-        <WikuIcon name="pencil" size="12" />
+        <AppIcon name="pencil" size="12" />
         Edit
       </WButton>
       <WButton severity="danger" variant="text" size="sm" :loading="deleting" @click="handleDelete">
-        <WikuIcon name="trash-2" size="12" />
+        <AppIcon name="trash-2" size="12" />
         Hapus
       </WButton>
     </div>

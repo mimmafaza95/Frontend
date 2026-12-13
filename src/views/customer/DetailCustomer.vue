@@ -4,7 +4,7 @@ import dayjs from 'dayjs'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import ApiService from '@/service/ApiService'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import { useMitraStore } from '@/store/modules/mitra'
 import { formatCurrency } from '@/service/Helper'
 
@@ -179,7 +179,7 @@ const val = (v) => (v === null || v === undefined || v === '') ? '-' : v
 
         <div class="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-[#262626] shrink-0">
           <h3 class="text-sm font-bold text-gray-800 dark:text-zinc-200">{{ isMitra ? 'Detail Mitra' : 'Detail Pelanggan' }}</h3>
-          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"><WikuIcon name="x" size="16" /></button>
+          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 cursor-pointer"><AppIcon name="x" size="16" /></button>
         </div>
 
         <div v-if="loading" class="flex-1 flex items-center justify-center py-16 text-xs text-gray-400">
@@ -271,26 +271,26 @@ const val = (v) => (v === null || v === undefined || v === '') ? '-' : v
             <div v-else-if="tabIdx === 1" class="space-y-4">
               <div v-if="detail.imageHome" class="bg-white dark:bg-slate-800/50 rounded-lg p-3 border border-gray-100 dark:border-slate-700">
                 <div class="flex items-center gap-2 mb-2">
-                  <div class="w-7 h-7 bg-blue-100 dark:bg-blue-500/10 rounded-lg flex items-center justify-center shrink-0"><WikuIcon name="home" size="14" class="text-blue-500" /></div>
+                  <div class="w-7 h-7 bg-blue-100 dark:bg-blue-500/10 rounded-lg flex items-center justify-center shrink-0"><AppIcon name="home" size="14" class="text-blue-500" /></div>
                   <div><p class="text-[11px] font-semibold text-gray-800 dark:text-zinc-200 leading-tight">Foto Rumah</p><p class="text-[9px] text-gray-400">Dokumentasi lokasi</p></div>
                 </div>
                 <div class="relative h-40 sm:h-48 rounded-lg overflow-hidden cursor-pointer group bg-gray-50 dark:bg-slate-800" @click="openImage(detail.imageHome)">
                   <img :src="detail.imageHome" class="w-full h-full object-cover" />
-                  <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center"><WikuIcon name="zoom-in" size="22" class="text-white opacity-0 group-hover:opacity-100 transition-opacity" /></div>
+                  <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center"><AppIcon name="zoom-in" size="22" class="text-white opacity-0 group-hover:opacity-100 transition-opacity" /></div>
                 </div>
-                <span class="inline-flex items-center gap-1 mt-2 px-2 py-0.5 bg-blue-50 dark:bg-blue-500/10 rounded-full text-[9px] text-blue-600 font-medium"><WikuIcon name="badge-check" size="11" /> Foto Utama</span>
+                <span class="inline-flex items-center gap-1 mt-2 px-2 py-0.5 bg-blue-50 dark:bg-blue-500/10 rounded-full text-[9px] text-blue-600 font-medium"><AppIcon name="badge-check" size="11" /> Foto Utama</span>
               </div>
 
               <div v-if="imageDocs.length" class="bg-white dark:bg-slate-800/50 rounded-lg p-3 border border-gray-100 dark:border-slate-700">
                 <div class="flex items-center gap-2 mb-2">
-                  <div class="w-7 h-7 bg-indigo-100 dark:bg-indigo-500/10 rounded-lg flex items-center justify-center shrink-0"><WikuIcon name="images" size="14" class="text-indigo-500" /></div>
+                  <div class="w-7 h-7 bg-indigo-100 dark:bg-indigo-500/10 rounded-lg flex items-center justify-center shrink-0"><AppIcon name="images" size="14" class="text-indigo-500" /></div>
                   <div><p class="text-[11px] font-semibold text-gray-800 dark:text-zinc-200 leading-tight">Galeri Dokumen</p><p class="text-[9px] text-gray-400">{{ imageDocs.length }} foto</p></div>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   <div v-for="(a, i) in imageDocs" :key="i" class="rounded-lg overflow-hidden bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700">
                     <div class="relative h-24 sm:h-28 cursor-pointer group" @click="openImage(a.imagePath || a.previewPath)">
                       <img :src="a.imagePath || a.previewPath" class="w-full h-full object-cover" />
-                      <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center"><WikuIcon name="zoom-in" size="18" class="text-white opacity-0 group-hover:opacity-100 transition-opacity" /></div>
+                      <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center"><AppIcon name="zoom-in" size="18" class="text-white opacity-0 group-hover:opacity-100 transition-opacity" /></div>
                     </div>
                     <div class="p-1.5"><p class="text-[9px] font-medium text-gray-600 dark:text-zinc-300 truncate">{{ a.fileName }}</p><span class="text-[9px] text-gray-400">{{ a.fileSize }}</span></div>
                   </div>
@@ -299,23 +299,23 @@ const val = (v) => (v === null || v === undefined || v === '') ? '-' : v
 
               <div v-if="fileDocs.length" class="bg-white dark:bg-slate-800/50 rounded-lg p-3 border border-gray-100 dark:border-slate-700">
                 <div class="flex items-center gap-2 mb-2">
-                  <div class="w-7 h-7 bg-green-100 dark:bg-green-500/10 rounded-lg flex items-center justify-center shrink-0"><WikuIcon name="file-text" size="14" class="text-green-500" /></div>
+                  <div class="w-7 h-7 bg-green-100 dark:bg-green-500/10 rounded-lg flex items-center justify-center shrink-0"><AppIcon name="file-text" size="14" class="text-green-500" /></div>
                   <div><p class="text-[11px] font-semibold text-gray-800 dark:text-zinc-200 leading-tight">Berkas Dokumen</p><p class="text-[9px] text-gray-400">{{ fileDocs.length }} file</p></div>
                 </div>
                 <div class="flex flex-col gap-2">
                   <div v-for="(a, i) in fileDocs" :key="i" class="flex items-center gap-3 p-2 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-lg">
-                    <div class="w-9 h-9 rounded-lg bg-green-50 dark:bg-green-500/10 flex items-center justify-center shrink-0"><WikuIcon name="file-text" size="16" class="text-green-500" /></div>
+                    <div class="w-9 h-9 rounded-lg bg-green-50 dark:bg-green-500/10 flex items-center justify-center shrink-0"><AppIcon name="file-text" size="16" class="text-green-500" /></div>
                     <div class="flex-1 min-w-0">
                       <p class="text-[11px] font-medium text-gray-700 dark:text-zinc-200 truncate">{{ a.fileName }}</p>
                       <div class="flex items-center gap-1 text-[9px] text-gray-400"><span class="px-1 py-0.5 bg-gray-200 dark:bg-slate-700 rounded font-medium uppercase">{{ a.previewDocumentType }}</span><span>•</span><span>{{ a.fileSize }}</span></div>
                     </div>
-                    <a :href="a.imagePath || a.previewPath" :download="a.fileName" target="_blank" class="w-8 h-8 bg-primary hover:bg-primary-hover rounded-lg flex items-center justify-center text-white shrink-0 cursor-pointer"><WikuIcon name="download" size="14" /></a>
+                    <a :href="a.imagePath || a.previewPath" :download="a.fileName" target="_blank" class="w-8 h-8 bg-primary hover:bg-primary-hover rounded-lg flex items-center justify-center text-white shrink-0 cursor-pointer"><AppIcon name="download" size="14" /></a>
                   </div>
                 </div>
               </div>
 
               <div v-if="!detail.imageHome && !docs.length" class="py-10 text-center">
-                <div class="w-14 h-14 bg-amber-100 dark:bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-3"><WikuIcon name="inbox" size="24" class="text-amber-500" /></div>
+                <div class="w-14 h-14 bg-amber-100 dark:bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-3"><AppIcon name="inbox" size="24" class="text-amber-500" /></div>
                 <p class="text-sm font-semibold text-gray-800 dark:text-zinc-200">Tidak Ada Dokumen</p>
                 <p class="text-[11px] text-gray-500 max-w-xs mx-auto">Belum ada dokumen yang ditambahkan untuk pelanggan ini.</p>
               </div>
@@ -323,24 +323,24 @@ const val = (v) => (v === null || v === undefined || v === '') ? '-' : v
 
             <div v-else-if="tabIdx === 2">
               <div v-if="!hasLatLng" class="py-10 text-center">
-                <div class="w-14 h-14 bg-indigo-100 dark:bg-indigo-500/10 rounded-full flex items-center justify-center mx-auto mb-3"><WikuIcon name="map-pin" size="24" class="text-indigo-500" /></div>
+                <div class="w-14 h-14 bg-indigo-100 dark:bg-indigo-500/10 rounded-full flex items-center justify-center mx-auto mb-3"><AppIcon name="map-pin" size="24" class="text-indigo-500" /></div>
                 <p class="text-sm font-semibold text-gray-800 dark:text-zinc-200">Lokasi Belum Ditentukan</p>
                 <p class="text-[11px] text-gray-500 max-w-xs mx-auto">Titik lokasi rumah pelanggan belum diatur. Silakan atur melalui menu edit pelanggan.</p>
               </div>
               <div v-else class="space-y-3">
                 <div class="flex items-center gap-2">
-                  <div class="w-8 h-8 bg-indigo-100 dark:bg-indigo-500/10 rounded-lg flex items-center justify-center shrink-0"><WikuIcon name="map-pin" size="16" class="text-indigo-500" /></div>
+                  <div class="w-8 h-8 bg-indigo-100 dark:bg-indigo-500/10 rounded-lg flex items-center justify-center shrink-0"><AppIcon name="map-pin" size="16" class="text-indigo-500" /></div>
                   <div class="min-w-0"><p class="text-[11px] font-semibold text-gray-800 dark:text-zinc-200 leading-tight">Lokasi Rumah Pelanggan</p><p class="text-[9px] text-gray-400 truncate font-mono">{{ detail.latitude }}, {{ detail.longitude }}</p></div>
                 </div>
                 <div id="detailLocMap" class="w-full h-64 sm:h-80 rounded-lg overflow-hidden border border-gray-200 dark:border-slate-700 z-0"></div>
-                <a :href="mapsLink" target="_blank" class="flex items-center justify-center gap-2 w-full py-2 bg-primary hover:bg-primary-hover text-white text-[11px] font-bold rounded-lg cursor-pointer"><WikuIcon name="navigation" size="14" /> BUKA DI GOOGLE MAPS</a>
+                <a :href="mapsLink" target="_blank" class="flex items-center justify-center gap-2 w-full py-2 bg-primary hover:bg-primary-hover text-white text-[11px] font-bold rounded-lg cursor-pointer"><AppIcon name="navigation" size="14" /> BUKA DI GOOGLE MAPS</a>
               </div>
             </div>
 
             <div v-else class="space-y-3">
               <div class="flex items-center gap-2">
                 <div class="relative flex-1 min-w-0">
-                  <WikuIcon name="search" size="14" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <AppIcon name="search" size="14" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input v-model="tx.search" @input="onTxSearch" :placeholder="isMitra ? 'Cari invoice / pelanggan / metode...' : 'Cari invoice / metode / jumlah...'"
                     class="w-full pl-8 pr-3 py-1.5 text-[11px] rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-700 dark:text-zinc-200 outline-none focus:border-primary" />
                 </div>
@@ -349,7 +349,7 @@ const val = (v) => (v === null || v === undefined || v === '') ? '-' : v
               <div v-if="tx.loading" class="py-10 text-center text-[11px] text-gray-400">Memuat...</div>
 
               <div v-else-if="!tx.rows.length" class="py-10 text-center">
-                <div class="w-14 h-14 bg-gray-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-3"><WikuIcon name="receipt" size="24" class="text-gray-400" /></div>
+                <div class="w-14 h-14 bg-gray-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-3"><AppIcon name="receipt" size="24" class="text-gray-400" /></div>
                 <p class="text-sm font-semibold text-gray-800 dark:text-zinc-200">Belum Ada Riwayat</p>
                 <p class="text-[11px] text-gray-500">Belum ada transaksi untuk pelanggan ini.</p>
               </div>
@@ -399,7 +399,7 @@ const val = (v) => (v === null || v === undefined || v === '') ? '-' : v
       </div>
 
       <div v-if="previewImage" class="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4" @click="previewImage = ''">
-        <button class="absolute top-4 right-4 text-white/80 hover:text-white cursor-pointer" @click.stop="previewImage = ''"><WikuIcon name="x" size="26" /></button>
+        <button class="absolute top-4 right-4 text-white/80 hover:text-white cursor-pointer" @click.stop="previewImage = ''"><AppIcon name="x" size="26" /></button>
         <img :src="previewImage" class="max-w-full max-h-full object-contain rounded-lg" @click.stop />
       </div>
     </div>

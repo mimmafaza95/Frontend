@@ -2,7 +2,7 @@
 import { ref, computed, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const route = useRoute();
 const vendorCode = computed(() => route.params.vendorCode);
@@ -135,7 +135,7 @@ onBeforeUnmount(stopPoll);
         <div v-for="(f, i) in faqs" :key="i" class="bg-white dark:bg-[#181818] rounded-xl border border-gray-200 dark:border-[#2a2a2a] overflow-hidden">
           <button @click="toggleFaq(i)" class="w-full flex items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer">
             <span class="text-sm font-medium">{{ f.q }}</span>
-            <WikuIcon :name="openFaq === i ? 'chevron-up' : 'chevron-down'" size="16" class="text-gray-400" />
+            <AppIcon :name="openFaq === i ? 'chevron-up' : 'chevron-down'" size="16" class="text-gray-400" />
           </button>
           <div v-if="openFaq === i" class="px-4 pb-4 text-sm text-gray-600 dark:text-zinc-400">{{ f.a }}</div>
         </div>
@@ -144,7 +144,7 @@ onBeforeUnmount(stopPoll);
       <!-- Chat CTA -->
       <div class="text-center">
         <button @click="showChat = !showChat" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary-hover">
-          <WikuIcon name="message-circle" size="18" /> Chat Customer Service
+          <AppIcon name="message-circle" size="18" /> Chat Customer Service
         </button>
       </div>
 
@@ -187,7 +187,7 @@ onBeforeUnmount(stopPoll);
           </div>
           <div class="p-3 border-t border-gray-100 dark:border-[#2a2a2a] flex items-center gap-2">
             <input v-model="draft" placeholder="Tulis pesan..." @keyup.enter="send" class="flex-1 border border-gray-200 dark:border-[#2a2a2a] rounded-lg px-3 py-2 text-sm bg-white dark:bg-[#111] outline-none focus:border-primary" />
-            <button @click="send" class="p-2 rounded-lg bg-primary text-white hover:bg-primary-hover"><WikuIcon name="send" size="16" /></button>
+            <button @click="send" class="p-2 rounded-lg bg-primary text-white hover:bg-primary-hover"><AppIcon name="send" size="16" /></button>
           </div>
         </template>
       </div>

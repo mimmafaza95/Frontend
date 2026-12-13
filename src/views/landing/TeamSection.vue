@@ -2,7 +2,7 @@
 import { ref, onMounted } from "vue";
 import { RouterLink } from "vue-router";
 import axios from "axios";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { toInisialName } from "@/service/Helper";
 
 const members = ref([]);
@@ -50,7 +50,7 @@ onMounted(async () => {
               rel="noopener"
               class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-green-500 hover:bg-green-600 px-3 py-1.5 rounded-lg transition-colors"
             >
-              <WikuIcon name="message-circle" size="12" /> WhatsApp
+              <AppIcon name="message-circle" size="12" /> WhatsApp
             </a>
             <a
               v-if="m.socialLink"
@@ -59,7 +59,7 @@ onMounted(async () => {
               rel="noopener"
               class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
             >
-              <WikuIcon name="link" size="12" /> Profil
+              <AppIcon name="link" size="12" /> Profil
             </a>
           </div>
         </div>
@@ -70,7 +70,7 @@ onMounted(async () => {
           to="/tim"
           class="inline-flex items-center gap-2 border-2 border-navy text-navy px-6 py-3 rounded-xl text-sm font-bold hover:bg-navy hover:text-white transition-all"
         >
-          Lihat Tim Kami <WikuIcon name="arrow-right" size="15" />
+          Lihat Tim Kami <AppIcon name="arrow-right" size="15" />
         </RouterLink>
       </div>
     </div>

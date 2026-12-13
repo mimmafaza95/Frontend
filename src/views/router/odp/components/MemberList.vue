@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import ApiService from '@/service/ApiService'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps({
   visible: Boolean,
@@ -54,7 +54,7 @@ function removeMapping(member) {
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-sm font-bold text-gray-900 dark:text-white">Manajemen Pelanggan - {{ props.selectedOdp?.name }}</h2>
             <button @click="close" class="text-gray-500 dark:text-[#878787] hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer border-none bg-transparent p-0.5">
-              <WikuIcon name="x" size="16" />
+              <AppIcon name="x" size="16" />
             </button>
           </div>
 
@@ -67,7 +67,7 @@ function removeMapping(member) {
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-7 h-7 rounded-full flex items-center justify-center text-[9px] font-bold flex-shrink-0"
                   :class="m.isConnected ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'">
-                  <WikuIcon :name="m.isConnected ? 'wifi' : 'wifi-off'" size="12" />
+                  <AppIcon :name="m.isConnected ? 'wifi' : 'wifi-off'" size="12" />
                 </div>
                 <div class="min-w-0">
                   <p class="text-xs font-semibold text-gray-900 dark:text-white truncate">{{ m.user?.name || m.customerCode }}</p>
@@ -76,7 +76,7 @@ function removeMapping(member) {
               </div>
               <button @click="removeMapping(m)" :disabled="loading"
                 class="p-1.5 rounded text-gray-500 dark:text-[#878787] hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer border-none bg-transparent disabled:opacity-50">
-                <WikuIcon name="trash-2" size="13" />
+                <AppIcon name="trash-2" size="13" />
               </button>
             </div>
           </div>

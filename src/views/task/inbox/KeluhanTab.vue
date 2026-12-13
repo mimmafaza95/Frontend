@@ -5,7 +5,7 @@ import { useToastStore } from "@/stores/toast";
 import { toInisialName, formatDate } from "@/service/Helper";
 import ApiService from "@/service/ApiService";
 import socket from "@/service/Socket";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const store = useLiveChatStore();
 const toast = useToastStore();
@@ -116,7 +116,7 @@ function scrollBottom() {
     <div class="w-full md:w-72 flex-shrink-0 border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-white dark:bg-[#151515] flex flex-col overflow-hidden" :class="selectedTaskId ? 'hidden md:flex' : 'flex'">
       <div class="p-2.5 border-b border-gray-100 dark:border-[#2a2a2a]">
         <div class="relative">
-          <WikuIcon name="search" size="13" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
+          <AppIcon name="search" size="13" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
           <input v-model="search" placeholder="Cari keluhan..." class="w-full bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#2a2a2a] rounded-lg pl-8 pr-3 py-1.5 text-xs text-gray-700 dark:text-zinc-200 outline-none focus:border-primary" />
         </div>
       </div>
@@ -159,7 +159,7 @@ function scrollBottom() {
       <div class="flex-1 min-w-0 border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-white dark:bg-[#151515] flex flex-col overflow-hidden">
       <template v-if="selectedTaskId">
         <div class="flex items-center gap-2 px-3 py-2.5 border-b border-gray-100 dark:border-[#2a2a2a]">
-          <button @click="selectedTaskId = null" class="md:hidden p-1 rounded text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer"><WikuIcon name="chevron-left" size="16" /></button>
+          <button @click="selectedTaskId = null" class="md:hidden p-1 rounded text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer"><AppIcon name="chevron-left" size="16" /></button>
           <span class="w-7 h-7 rounded-full bg-primary/10 text-primary text-[10px] font-semibold flex items-center justify-center">{{ toInisialName(store.activeTask?.member?.user?.name || store.activeTask?.title) }}</span>
           <div class="min-w-0">
             <p class="text-xs font-semibold text-gray-800 dark:text-zinc-200 truncate">{{ store.activeTask?.member?.user?.name || "Pelanggan" }}</p>
@@ -181,11 +181,11 @@ function scrollBottom() {
         <div class="p-2.5 border-t border-gray-100 dark:border-[#2a2a2a] flex items-center gap-2">
           <input v-model="draft" placeholder="Tulis balasan..." @keyup.enter="send"
             class="flex-1 bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#2a2a2a] rounded-lg px-3 py-2 text-xs text-gray-700 dark:text-zinc-200 outline-none focus:border-primary" />
-          <button @click="send" :disabled="!draft.trim() || sending" class="p-2 rounded-lg bg-primary text-white hover:bg-primary-hover disabled:opacity-40 cursor-pointer"><WikuIcon name="send" size="14" /></button>
+          <button @click="send" :disabled="!draft.trim() || sending" class="p-2 rounded-lg bg-primary text-white hover:bg-primary-hover disabled:opacity-40 cursor-pointer"><AppIcon name="send" size="14" /></button>
         </div>
       </template>
       <div v-else class="flex-1 flex flex-col items-center justify-center text-gray-300 dark:text-zinc-600">
-        <WikuIcon name="message-circle" size="32" class="mb-2" />
+        <AppIcon name="message-circle" size="32" class="mb-2" />
         <p class="text-xs">Pilih keluhan untuk melihat percakapan</p>
       </div>
       </div>

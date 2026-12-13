@@ -4,7 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import ApiService from "@/service/ApiService";
 import { useToastStore } from "@/stores/toast";
 import { generateInvoice } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 
 const route = useRoute();
@@ -583,7 +583,7 @@ onUnmounted(() => {
             @click="backTarget"
             class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors cursor-pointer border-0 flex-shrink-0"
           >
-            <WikuIcon name="arrow-left" size="16" />
+            <AppIcon name="arrow-left" size="16" />
           </button>
           <div class="text-white font-semibold text-lg leading-tight">
             {{ vendorData?.invoiceTitle || "Tagihan Pembayaran" }}
@@ -600,14 +600,14 @@ onUnmounted(() => {
       <!-- Not Found -->
       <div v-else-if="!isAvailable" class="flex flex-col items-center justify-center min-h-[60vh] p-6 text-center">
         <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-5">
-          <WikuIcon name="file-x" size="28" class="text-gray-400" />
+          <AppIcon name="file-x" size="28" class="text-gray-400" />
         </div>
         <h6 class="text-gray-700 font-semibold mb-2 text-sm">Pembayaran Tidak Ditemukan</h6>
         <p class="text-gray-500 text-xs mb-6">
           Invoice yang Anda cari tidak tersedia atau sudah kedaluwarsa.
         </p>
         <WButton size="md" @click="router.push('/')">
-          <WikuIcon name="home" size="14" /> Kembali ke Home
+          <AppIcon name="home" size="14" /> Kembali ke Home
         </WButton>
       </div>
 
@@ -618,7 +618,7 @@ onUnmounted(() => {
           <!-- Cancelled / Failed -->
           <div v-if="['CANCEL', 'FAILED'].includes(paymentData.status)" class="space-y-3">
             <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto shadow-lg">
-              <WikuIcon name="x" size="30" class="text-white" />
+              <AppIcon name="x" size="30" class="text-white" />
             </div>
             <p class="text-gray-500 text-sm">
               {{ paymentData.status === "CANCEL" ? "Tagihan dibatalkan" : "Pembayaran Gagal" }}
@@ -628,7 +628,7 @@ onUnmounted(() => {
           <!-- Success -->
           <div v-if="paymentData.status === 'SUCCESS'" class="space-y-3">
             <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto shadow-lg">
-              <WikuIcon name="check" size="30" class="text-white" />
+              <AppIcon name="check" size="30" class="text-white" />
             </div>
             <p class="text-gray-700 font-medium text-sm">
               {{ vendorData?.successMessage || "Pembayaran Berhasil" }}
@@ -904,7 +904,7 @@ onUnmounted(() => {
         <div v-if="paymentData.status === 'PENDING' && paymentDetail" class="mt-1">
           <div class="bg-primary/5 rounded-xl p-3.5 flex items-center justify-between border border-primary/20 gap-2">
             <div class="flex items-center gap-3 min-w-0">
-              <WikuIcon name="info" size="18" class="text-primary flex-shrink-0" />
+              <AppIcon name="info" size="18" class="text-primary flex-shrink-0" />
               <div class="min-w-0">
                 <span class="text-xs text-gray-800 font-medium block">Instruksi Pembayaran</span>
                 <span class="text-[10px] text-gray-500 truncate block">{{ paymentDetail.payment_name }}</span>
@@ -933,7 +933,7 @@ onUnmounted(() => {
           class="bg-amber-50 rounded-xl p-3.5 border border-amber-100"
         >
           <div class="flex items-start gap-2.5">
-            <WikuIcon name="info" size="15" class="text-amber-500 mt-0.5 flex-shrink-0" />
+            <AppIcon name="info" size="15" class="text-amber-500 mt-0.5 flex-shrink-0" />
             <p class="text-xs text-amber-800 m-0 leading-relaxed">{{ vendorData.invoiceNote }}</p>
           </div>
         </div>
@@ -963,7 +963,7 @@ onUnmounted(() => {
             severity="info"
             @click="printInvoice"
           >
-            <WikuIcon name="printer" size="15" /> Cetak Invoice
+            <AppIcon name="printer" size="15" /> Cetak Invoice
           </WButton>
           <WButton
             v-else-if="paymentData.status === 'PENDING' && paymentDetail"
@@ -973,7 +973,7 @@ onUnmounted(() => {
             :loading="actionLoading"
             @click="getHistory()"
           >
-            <WikuIcon name="refresh-cw" size="14" /> Cek Status Pembayaran
+            <AppIcon name="refresh-cw" size="14" /> Cek Status Pembayaran
           </WButton>
         </div>
       </div>
@@ -987,7 +987,7 @@ onUnmounted(() => {
           <!-- header -->
           <div class="flex items-center gap-3 px-4 py-3.5 border-b border-gray-100 flex-shrink-0">
             <div class="w-9 h-9 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="wallet" size="17" class="text-primary" />
+              <AppIcon name="wallet" size="17" class="text-primary" />
             </div>
             <div class="min-w-0 flex-1">
               <div class="font-semibold text-gray-800 text-sm">Metode Pembayaran</div>
@@ -997,7 +997,7 @@ onUnmounted(() => {
               @click="showPaymentDrawer = false"
               class="w-7 h-7 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-400 cursor-pointer border-0 bg-transparent"
             >
-              <WikuIcon name="x" size="16" />
+              <AppIcon name="x" size="16" />
             </button>
           </div>
 
@@ -1023,7 +1023,7 @@ onUnmounted(() => {
               <template v-for="(categoryName, idx) in Object.keys(paymentList)" :key="idx">
                 <div class="mb-4 pt-2">
                   <h6 class="font-semibold text-gray-800 mb-2 flex items-center gap-2 text-xs">
-                    <WikuIcon name="credit-card" size="14" class="text-primary" />
+                    <AppIcon name="credit-card" size="14" class="text-primary" />
                     {{ categoryName }}
                   </h6>
                   <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1045,7 +1045,7 @@ onUnmounted(() => {
                         <div
                           class="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center shadow"
                         >
-                          <WikuIcon name="check" size="9" class="text-white" />
+                          <AppIcon name="check" size="9" class="text-white" />
                         </div>
                       </div>
                       <img
@@ -1127,7 +1127,7 @@ onUnmounted(() => {
           <!-- header -->
           <div class="flex items-center gap-3 px-4 py-3.5 border-b border-gray-100 flex-shrink-0">
             <div class="w-9 h-9 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-              <WikuIcon name="info" size="17" class="text-primary" />
+              <AppIcon name="info" size="17" class="text-primary" />
             </div>
             <div class="min-w-0 flex-1">
               <div class="font-semibold text-gray-800 text-sm">Instruksi Pembayaran</div>
@@ -1137,7 +1137,7 @@ onUnmounted(() => {
               @click="showInstructionDrawer = false"
               class="w-7 h-7 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-400 cursor-pointer border-0 bg-transparent"
             >
-              <WikuIcon name="x" size="16" />
+              <AppIcon name="x" size="16" />
             </button>
           </div>
 
@@ -1146,7 +1146,7 @@ onUnmounted(() => {
             <!-- Total Amount Card -->
             <div class="bg-navy rounded-2xl p-5 text-white shadow relative overflow-hidden">
               <div class="text-white/10 absolute -right-3 -top-3">
-                <WikuIcon name="wallet" size="72" />
+                <AppIcon name="wallet" size="72" />
               </div>
               <div class="relative z-10">
                 <p class="text-white/70 text-xs mb-1 font-medium">Total yang harus dibayar</p>
@@ -1158,7 +1158,7 @@ onUnmounted(() => {
                     @click="copyText(paymentDetail.amount)"
                     class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer border-0 flex-shrink-0"
                   >
-                    <WikuIcon name="copy" size="15" />
+                    <AppIcon name="copy" size="15" />
                   </button>
                 </div>
 
@@ -1181,7 +1181,7 @@ onUnmounted(() => {
                   v-if="!selectedManualQris"
                   class="mt-3 pt-3 border-t border-white/10 flex items-center gap-2"
                 >
-                  <WikuIcon name="info" size="11" class="text-white/70 flex-shrink-0" />
+                  <AppIcon name="info" size="11" class="text-white/70 flex-shrink-0" />
                   <span class="text-[10px] text-white/70">Transfer tepat sesuai nominal hingga digit terakhir</span>
                 </div>
               </div>
@@ -1206,10 +1206,10 @@ onUnmounted(() => {
                 severity="success"
                 @click="downloadQRIS(paymentDetail.qr_url)"
               >
-                <WikuIcon name="download" size="13" /> Download QRIS
+                <AppIcon name="download" size="13" /> Download QRIS
               </WButton>
               <div class="flex items-center justify-center gap-1.5 text-[10px] text-gray-500">
-                <WikuIcon name="info" size="11" />
+                <AppIcon name="info" size="11" />
                 <span>Simpan atau scan QR di atas</span>
               </div>
             </div>
@@ -1243,7 +1243,7 @@ onUnmounted(() => {
             <!-- Instructions -->
             <div v-if="paymentDetail.instructions" class="space-y-2">
               <h6 class="font-semibold text-gray-800 text-sm flex items-center gap-2">
-                <WikuIcon name="list" size="14" class="text-primary" />
+                <AppIcon name="list" size="14" class="text-primary" />
                 Cara Pembayaran
               </h6>
               <div class="space-y-2">
@@ -1257,7 +1257,7 @@ onUnmounted(() => {
                     class="w-full flex justify-between items-center px-3.5 py-2.5 bg-gray-50 text-xs font-semibold text-gray-700 cursor-pointer border-0 text-left"
                   >
                     {{ instr.title }}
-                    <WikuIcon :name="openInstructionIdx === idx ? 'chevron-up' : 'chevron-down'" size="14" class="text-gray-400" />
+                    <AppIcon :name="openInstructionIdx === idx ? 'chevron-up' : 'chevron-down'" size="14" class="text-gray-400" />
                   </button>
                   <div v-if="openInstructionIdx === idx" class="px-3.5 py-3">
                     <ol class="list-decimal pl-4 space-y-2.5">

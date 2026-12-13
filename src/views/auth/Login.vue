@@ -4,7 +4,7 @@ import { useRouter } from "vue-router";
 import { useAuthStore } from "@/store/auth";
 import { useToastStore } from '@/stores/toast'
 import { RouterLink } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useBrandingStore } from "@/store/branding";
 
 const router = useRouter();
@@ -16,6 +16,7 @@ const email = ref("");
 const password = ref("");
 const remember = ref(false);
 const loading = ref(false);
+const showPassword = ref(false);
 
 async function handleLogin() {
   loading.value = true;
@@ -44,7 +45,7 @@ async function handleLogin() {
           <div class="flex items-center gap-2.5 mb-8">
             <img v-if="branding.logo" :src="branding.logo" alt="Logo" class="w-8 h-8 object-contain rounded-lg" />
             <div v-else class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <WikuIcon name="layers" size="18" color="white" />
+              <AppIcon name="layers" size="18" color="white" />
             </div>
             <div class="min-w-0 leading-none">
               <span class="block text-base font-black tracking-tighter text-gray-900 truncate">{{ branding.name }}</span>
@@ -72,13 +73,23 @@ async function handleLogin() {
               <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Password</label>
               <a href="#" class="text-xs font-bold text-primary hover:text-primary-hover transition-colors">Lupa?</a>
             </div>
-            <input
-              v-model="password"
-              type="password"
-              placeholder="Masukkan password"
-              class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white"
-              required
-            />
+            <div class="relative">
+              <input
+                v-model="password"
+                :type="showPassword ? 'text' : 'password'"
+                placeholder="Masukkan password"
+                class="w-full px-4 py-3 pr-12 text-sm border border-gray-200 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white"
+                required
+              />
+              <button
+                type="button"
+                @click="showPassword = !showPassword"
+                :aria-label="showPassword ? 'Sembunyikan password' : 'Tampilkan password'"
+                class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
+              >
+                <AppIcon :name="showPassword ? 'eye-off' : 'eye'" size="16" />
+              </button>
+            </div>
           </div>
 
           <div class="flex items-center gap-2.5">
@@ -91,7 +102,7 @@ async function handleLogin() {
             :disabled="loading"
             class="w-full py-3 text-sm font-bold rounded-xl bg-gray-900 text-white hover:bg-gray-800 transition-all cursor-pointer border-none flex items-center justify-center gap-2 disabled:opacity-70"
           >
-            <WikuIcon v-if="loading" name="loader-circle" size="14" class="animate-spin" />
+            <AppIcon v-if="loading" name="loader-circle" size="14" class="animate-spin" />
             <span v-else>Masuk</span>
           </button>
         </form>

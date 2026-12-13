@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import BlockRenderer from "@/components/workspace/BlockRenderer.vue";
 import { useCustomPagesStore } from "@/store/modules/customPages";
 import { useToastStore } from "@/stores/toast";
@@ -81,7 +81,7 @@ const sortedBlocks = computed(() => {
     <div class="h-10 flex items-center justify-between px-4 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex items-center gap-2 min-w-0">
         <div class="flex items-center gap-1.5 text-[10px] text-gray-500 dark:text-[#878787]">
-          <WikuIcon :name="page.icon || 'file-text'" size="13" :color="page.color" />
+          <AppIcon :name="page.icon || 'file-text'" size="13" :color="page.color" />
           <span class="font-semibold text-gray-700 dark:text-zinc-300 truncate">{{ page.name }}</span>
         </div>
         <span v-if="page.isCustom" class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-primary/10 text-primary">Custom</span>
@@ -89,12 +89,12 @@ const sortedBlocks = computed(() => {
       <div class="flex items-center gap-2">
         <div class="flex overflow-hidden rounded bg-primary text-white cursor-pointer">
           <span @click="showAddBlock = true" class="px-2.5 py-1 text-[11px] font-medium border-r border-primary-dark flex items-center gap-1 hover:bg-primary-hover transition-colors">
-            <WikuIcon name="plus" size="11" /> Tambah Blok
+            <AppIcon name="plus" size="11" /> Tambah Blok
           </span>
-          <span @click="showAddBlock = true" class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><WikuIcon name="chevron-down" size="11" /></span>
+          <span @click="showAddBlock = true" class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><AppIcon name="chevron-down" size="11" /></span>
         </div>
         <button v-if="page.isCustom" @click="deletePage" title="Hapus Halaman" class="p-1.5 rounded text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-          <WikuIcon name="trash-2" size="13" />
+          <AppIcon name="trash-2" size="13" />
         </button>
       </div>
     </div>
@@ -111,7 +111,7 @@ const sortedBlocks = computed(() => {
       <!-- Empty state -->
       <div v-if="sortedBlocks.length === 0" class="flex items-center justify-center py-20 text-[11px] text-gray-400 dark:text-[#878787]">
         <div class="text-center">
-          <WikuIcon name="layout-grid" size="32" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
+          <AppIcon name="layout-grid" size="32" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
           <p>Halaman masih kosong</p>
           <button @click="showAddBlock = true" class="mt-3 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary text-white hover:bg-primary-hover transition-colors cursor-pointer border-0">
             Tambah Blok Pertama
@@ -136,7 +136,7 @@ const sortedBlocks = computed(() => {
               class="w-full flex items-center gap-3 p-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent text-left"
             >
               <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                <WikuIcon :name="bt.icon" size="14" class="text-primary" />
+                <AppIcon :name="bt.icon" size="14" class="text-primary" />
               </div>
               <div class="min-w-0">
                 <p class="text-xs font-medium text-gray-900 dark:text-white">{{ bt.label }}</p>
@@ -152,7 +152,7 @@ const sortedBlocks = computed(() => {
   <!-- Page not found -->
   <div v-else class="h-full flex items-center justify-center text-[11px] text-gray-400 dark:text-[#878787]">
     <div class="text-center">
-      <WikuIcon name="file-x" size="32" class="mx-auto mb-2" />
+      <AppIcon name="file-x" size="32" class="mx-auto mb-2" />
       <p>Halaman tidak ditemukan</p>
     </div>
   </div>

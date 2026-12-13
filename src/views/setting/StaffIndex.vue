@@ -2,7 +2,7 @@
 import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import { useConfirmStore } from '@/stores/confirm'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import ApiService from '@/service/ApiService'
 
 const toast = useToastStore()
@@ -285,7 +285,7 @@ function initials(name) {
         <p class="text-[10px] text-gray-500 dark:text-[#8e8e8e]">Kelola pengguna dan staff ISP</p>
       </div>
       <button @click="openAdd" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors">
-        <WikuIcon name="plus" size="13" />
+        <AppIcon name="plus" size="13" />
         <span>Tambah Staff</span>
       </button>
     </div>
@@ -293,7 +293,7 @@ function initials(name) {
     <div class="grid grid-cols-3 gap-2 sm:gap-3">
       <div class="bg-white dark:bg-[#151515] rounded-lg border border-gray-100 dark:border-[#2a2a2a] p-2 sm:p-3">
         <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-          <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><WikuIcon name="users" size="13" class="text-primary" /></div>
+          <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><AppIcon name="users" size="13" class="text-primary" /></div>
           <div class="min-w-0">
             <p class="text-xs sm:text-base font-bold text-gray-900 dark:text-white leading-none">{{ stats.total }}</p>
             <p class="text-[8px] sm:text-[10px] text-gray-500 dark:text-[#8e8e8e] leading-tight mt-0.5">Total Staff</p>
@@ -302,7 +302,7 @@ function initials(name) {
       </div>
       <div class="bg-white dark:bg-[#151515] rounded-lg border border-gray-100 dark:border-[#2a2a2a] p-2 sm:p-3">
         <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-          <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-green-500/10 flex items-center justify-center shrink-0"><WikuIcon name="wifi" size="13" class="text-green-500" /></div>
+          <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-green-500/10 flex items-center justify-center shrink-0"><AppIcon name="wifi" size="13" class="text-green-500" /></div>
           <div class="min-w-0">
             <p class="text-xs sm:text-base font-bold text-gray-900 dark:text-white leading-none">{{ stats.online }}</p>
             <p class="text-[8px] sm:text-[10px] text-gray-500 dark:text-[#8e8e8e] leading-tight mt-0.5">Online</p>
@@ -311,7 +311,7 @@ function initials(name) {
       </div>
       <div class="bg-white dark:bg-[#151515] rounded-lg border border-gray-100 dark:border-[#2a2a2a] p-2 sm:p-3">
         <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-          <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><WikuIcon name="shield" size="13" class="text-primary" /></div>
+          <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><AppIcon name="shield" size="13" class="text-primary" /></div>
           <div class="min-w-0">
             <p class="text-xs sm:text-base font-bold text-gray-900 dark:text-white leading-none">{{ stats.role }}</p>
             <p class="text-[8px] sm:text-[10px] text-gray-500 dark:text-[#8e8e8e] leading-tight mt-0.5">Role</p>
@@ -322,13 +322,13 @@ function initials(name) {
 
     <div class="flex flex-wrap items-center gap-2">
       <div class="relative flex-1 min-w-[180px]">
-        <WikuIcon name="search" size="13" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
+        <AppIcon name="search" size="13" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
         <input v-model="search" placeholder="Cari nama, email, atau role..."
           class="w-full rounded-lg border border-gray-300 dark:border-[#333] bg-white dark:bg-[#222] pl-8 pr-3 py-1.5 text-xs text-gray-700 dark:text-[#a3a3a3] outline-none focus:border-primary transition-colors" />
       </div>
       <WSelect v-model="roleFilter" :options="roleOptions" option-label="name" option-value="value" placeholder="Semua Role" clearable size="sm" class="w-40" />
       <button @click="fetchStaff" title="Muat ulang" class="flex-shrink-0 inline-flex items-center justify-center rounded-lg p-1.5 text-gray-500 dark:text-[#8e8e8e] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors">
-        <WikuIcon name="refresh-cw" size="13" />
+        <AppIcon name="refresh-cw" size="13" />
       </button>
     </div>
 
@@ -345,7 +345,7 @@ function initials(name) {
     <div v-else-if="staffList.length === 0"
       class="flex flex-col items-center py-16 bg-white dark:bg-[#151515] rounded-2xl border-2 border-dashed border-gray-200 dark:border-[#333]">
       <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-2">
-        <WikuIcon name="users" size="20" class="text-primary" />
+        <AppIcon name="users" size="20" class="text-primary" />
       </div>
       <p class="text-xs text-gray-500 dark:text-[#8e8e8e]">{{ (search || roleFilter) ? 'Staff tidak ditemukan' : 'Belum ada staff' }}</p>
     </div>
@@ -378,10 +378,10 @@ function initials(name) {
         <div class="col-span-2 text-[11px] text-gray-500 dark:text-[#8e8e8e]">{{ (staff.user_permissions || staff.user_permission || {}).whatsappNo || '-' }}</div>
         <div class="col-span-2 flex sm:justify-end items-center gap-1">
           <button @click="openEdit(staff)" title="Edit" class="p-1.5 rounded-lg text-gray-500 dark:text-[#8e8e8e] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors">
-            <WikuIcon name="pencil" size="13" />
+            <AppIcon name="pencil" size="13" />
           </button>
           <button @click="confirmDelete(staff)" title="Hapus" class="p-1.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
-            <WikuIcon name="trash-2" size="13" />
+            <AppIcon name="trash-2" size="13" />
           </button>
         </div>
       </div>
@@ -401,7 +401,7 @@ function initials(name) {
         <div class="relative bg-white dark:bg-[#151515] rounded-xl shadow-xl w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[92vh] flex flex-col">
           <div class="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-[#2a2a2a] shrink-0">
             <h2 class="text-sm font-bold text-gray-900 dark:text-white">{{ formMode === 'add' ? 'Tambah Staff' : 'Edit Staff' }}</h2>
-            <button @click="showForm = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"><WikuIcon name="x" size="16" /></button>
+            <button @click="showForm = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"><AppIcon name="x" size="16" /></button>
           </div>
 
           <div class="flex-1 overflow-y-auto p-5 space-y-4">

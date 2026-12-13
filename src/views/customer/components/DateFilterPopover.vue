@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const props = defineProps({
   activeBilling: { type: String, default: "" },
@@ -91,14 +91,14 @@ onUnmounted(() => document.removeEventListener("mousedown", onDocMouseDown, true
 <template>
   <div ref="rootRef" class="relative inline-flex items-center">
     <button @click="toggle" class="flex items-center gap-1 px-2 py-0.5 text-[11px] bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">
-      <WikuIcon name="calendar" size="11" />
+      <AppIcon name="calendar" size="11" />
       <span :class="startDay ? 'text-primary font-medium' : ''">{{ label }}</span>
     </button>
 
     <div v-if="open" class="absolute left-0 top-full mt-1 z-50 w-80 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-2xl shadow-2xl p-4 space-y-4">
       <div class="flex items-center justify-between">
         <span class="text-sm font-bold text-gray-800 dark:text-zinc-200">Filter Rentang Hari</span>
-        <WikuIcon name="filter" size="13" class="text-primary" />
+        <AppIcon name="filter" size="13" class="text-primary" />
       </div>
 
       <div class="bg-gray-50 dark:bg-[#151515] p-3 rounded-xl border border-gray-100 dark:border-[#262626]">
@@ -117,7 +117,7 @@ onUnmounted(() => document.removeEventListener("mousedown", onDocMouseDown, true
             <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Mulai Tanggal</label>
             <WSelect v-model="startDay" :options="dayOptions" placeholder="Pilih" size="sm" class="w-full" />
           </div>
-          <WikuIcon name="arrow-right" size="12" class="text-gray-300 mb-2.5" />
+          <AppIcon name="arrow-right" size="12" class="text-gray-300 mb-2.5" />
           <div class="flex-1 space-y-1">
             <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Sampai Tanggal</label>
             <WSelect v-model="endDay" :options="endDayOptions" placeholder="Pilih" size="sm" class="w-full" />

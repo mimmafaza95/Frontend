@@ -3,7 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useMikrotikStore } from '@/store/modules/mikrotik'
 import { useToastStore } from '@/stores/toast'
 import { useConfirmStore } from '@/stores/confirm'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import MikrotikSummary from './components/MikrotikSummary.vue'
 
 const toast = useToastStore()
@@ -29,7 +29,6 @@ const page = ref(1)
 const form = ref({
   name: '',
   host: '',
-  port: null,
   username: '',
   password: '',
 })
@@ -37,7 +36,6 @@ const form = ref({
 const validateData = ref({
   name: '',
   host: '',
-  port: '',
   username: '',
   password: '',
 })
@@ -86,17 +84,16 @@ function openDetail(values, type) {
   form.value = {
     name: values.name || '',
     host: values.port ? `${values.host}:${values.port}` : (values.host || ''),
-    port: values.port ?? null,
     username: '',
     password: '',
   }
-  validateData.value = { name: '', host: '', port: '', username: '', password: '' }
+  validateData.value = { name: '', host: '', username: '', password: '' }
   openForm.value = true
 }
 
 function openAdd() {
   idMikrotik.value = null
-  openDetail({ name: '', host: '', port: null, username: '', password: '' }, 'Tambah Konfigurasi')
+  openDetail({ name: '', host: '', username: '', password: '' }, 'Tambah Konfigurasi')
 }
 
 function openEdit(item) {
@@ -122,7 +119,7 @@ async function submitForm() {
     host: form.value.host || '',
     username: form.value.username || '',
     password: form.value.password || '',
-    port: form.value.port,
+    port: '8728',
     accessType: 'public',
   }
 
@@ -130,7 +127,7 @@ async function submitForm() {
     const splitPort = form.value.host.split(':')
     if (splitPort.length > 1) {
       bodySend.host = splitPort[0]
-      bodySend.port = splitPort[1]
+      bodySend.port = splitPort[1] || '8728'
     }
   }
 
@@ -228,20 +225,20 @@ function closeSummary() {
             class="flex items-center justify-center w-7 h-7 rounded text-[11px] transition-all cursor-pointer border-0"
             :class="viewMode === 'table' ? 'bg-white dark:bg-[#222] text-gray-900 dark:text-white shadow-xs' : 'text-gray-400 dark:text-[#878787] hover:text-gray-700 dark:hover:text-zinc-300'"
           >
-            <WikuIcon name="list" size="13" />
+            <AppIcon name="list" size="13" />
           </button>
           <button
             @click="viewMode = 'grid'"
             class="flex items-center justify-center w-7 h-7 rounded text-[11px] transition-all cursor-pointer border-0"
             :class="viewMode === 'grid' ? 'bg-white dark:bg-[#222] text-gray-900 dark:text-white shadow-xs' : 'text-gray-400 dark:text-[#878787] hover:text-gray-700 dark:hover:text-zinc-300'"
           >
-            <WikuIcon name="grid" size="13" />
+            <AppIcon name="grid" size="13" />
           </button>
         </div>
       </div>
       <div class="flex items-center gap-3 text-gray-500 dark:text-[#878787]">
         <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-0.5 text-[11px] min-w-[160px]">
-          <WikuIcon name="search" size="11" />
+          <AppIcon name="search" size="11" />
           <input
             v-model="searchQuery"
             placeholder="Cari perangkat..."
@@ -249,7 +246,7 @@ function closeSummary() {
           />
         </div>
         <button @click="openAdd" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors cursor-pointer border-0">
-          <WikuIcon name="plus" size="11" />
+          <AppIcon name="plus" size="11" />
           <span>Tambah</span>
         </button>
       </div>
@@ -259,7 +256,7 @@ function closeSummary() {
     <div class="px-4 pt-3 pb-1 flex-shrink-0">
       <div class="bg-primary/5 border border-primary/15 rounded-lg px-3 py-2 flex items-center gap-2">
         <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
-          <WikuIcon name="shield-check" size="13" class="text-white" />
+          <AppIcon name="shield-check" size="13" class="text-white" />
         </div>
         <p class="text-[11px] text-gray-600 dark:text-slate-300">Data login disimpan dengan enkripsi. Klik <b>Summary</b> untuk statistik performa real-time.</p>
       </div>
@@ -273,7 +270,7 @@ function closeSummary() {
           <thead>
             <tr class="bg-gray-50 dark:bg-[#151515]">
               <th class="text-gray-400 dark:text-[#878787] font-normal text-[11px] px-2 py-1.5 border-r border-b border-gray-200 dark:border-[#262626] w-10 text-center">
-                <WikuIcon name="square" size="11" class="mx-auto" />
+                <AppIcon name="square" size="11" class="mx-auto" />
               </th>
               <th class="text-gray-400 dark:text-[#878787] font-normal text-[11px] px-2 py-1.5 border-r border-b border-gray-200 dark:border-[#262626] text-left">Nama</th>
               <th class="text-gray-400 dark:text-[#878787] font-normal text-[11px] px-2 py-1.5 border-r border-b border-gray-200 dark:border-[#262626] text-left">Host / IP</th>
@@ -302,7 +299,7 @@ function closeSummary() {
               <td class="px-2 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 border-r border-b border-gray-200 dark:border-[#262626]">
                 <div class="flex items-center gap-2">
                   <div class="w-6 h-6 rounded bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <WikuIcon name="router" size="11" class="text-primary" />
+                    <AppIcon name="router" size="11" class="text-primary" />
                   </div>
                   <span class="font-medium truncate max-w-[160px]">{{ item.name }}</span>
                 </div>
@@ -318,16 +315,16 @@ function closeSummary() {
               <td class="px-2 py-1.5 border-b border-gray-200 dark:border-[#262626] text-center">
                 <div class="flex items-center justify-center gap-0.5">
                   <button @click="openEdit(item)" class="cursor-pointer border-0 bg-transparent p-1 rounded text-gray-400 dark:text-[#878787] hover:text-primary hover:bg-primary/10">
-                    <WikuIcon name="pencil" size="12" />
+                    <AppIcon name="pencil" size="12" />
                   </button>
                   <button @click="testConnection(item, idx)" :disabled="testingIdx === idx" class="cursor-pointer border-0 bg-transparent p-1 rounded text-gray-400 dark:text-[#878787] hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 disabled:opacity-50">
-                    <WikuIcon name="plug" size="12" />
+                    <AppIcon name="plug" size="12" />
                   </button>
                   <button @click="openSummary(item)" class="cursor-pointer border-0 bg-transparent p-1 rounded text-gray-400 dark:text-[#878787] hover:text-sky-500 hover:bg-sky-50 dark:hover:bg-sky-900/20">
-                    <WikuIcon name="bar-chart-3" size="12" />
+                    <AppIcon name="bar-chart-3" size="12" />
                   </button>
                   <button @click="confirmDelete(item)" class="cursor-pointer border-0 bg-transparent p-1 rounded text-gray-400 dark:text-[#878787] hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20">
-                    <WikuIcon name="trash-2" size="12" />
+                    <AppIcon name="trash-2" size="12" />
                   </button>
                 </div>
               </td>
@@ -336,7 +333,7 @@ function closeSummary() {
         </table>
         <div v-if="!isLoading && filteredList.length > 0" class="hover:bg-white/[0.02]">
           <div @click="openAdd" class="flex items-center gap-2 px-2 py-1.5 text-gray-400 dark:text-[#878787] cursor-pointer hover:text-gray-600 dark:hover:text-zinc-300">
-            <WikuIcon name="plus" size="13" class="mx-2.5" />
+            <AppIcon name="plus" size="13" class="mx-2.5" />
             <span class="text-[11px]">Tambah perangkat baru</span>
           </div>
         </div>
@@ -371,7 +368,7 @@ function closeSummary() {
             <div class="flex items-start justify-between mb-3">
               <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <WikuIcon name="router" size="14" class="text-primary" />
+                  <AppIcon name="router" size="14" class="text-primary" />
                 </div>
                 <div class="min-w-0">
                   <p class="text-xs font-semibold text-gray-900 dark:text-white truncate max-w-[140px]">{{ item.name }}</p>
@@ -379,7 +376,7 @@ function closeSummary() {
                 </div>
               </div>
               <button @click="openEdit(item)" class="cursor-pointer border-0 bg-transparent p-1 rounded text-gray-400 dark:text-[#878787] hover:text-primary hover:bg-primary/10">
-                <WikuIcon name="pencil" size="13" />
+                <AppIcon name="pencil" size="13" />
               </button>
             </div>
 
@@ -398,15 +395,15 @@ function closeSummary() {
             <!-- Card Actions -->
             <div class="flex items-center gap-1.5 pt-2.5 border-t border-gray-100 dark:border-[#262626]">
               <button @click="openSummary(item)" class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1 text-[10px] font-medium text-gray-500 dark:text-[#878787] bg-gray-50 dark:bg-[#1a1a1a] hover:bg-primary/10 hover:text-primary rounded-lg transition-colors cursor-pointer border-0">
-                <WikuIcon name="bar-chart-3" size="11" />
+                <AppIcon name="bar-chart-3" size="11" />
                 <span>Summary</span>
               </button>
               <button @click="testConnection(item, idx)" :disabled="testingIdx === idx" class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1 text-[10px] font-medium text-gray-500 dark:text-[#878787] bg-gray-50 dark:bg-[#1a1a1a] hover:bg-amber-50 dark:hover:bg-amber-900/20 hover:text-amber-600 dark:hover:text-amber-400 rounded-lg transition-colors cursor-pointer border-0 disabled:opacity-50">
-                <WikuIcon name="plug" size="11" />
+                <AppIcon name="plug" size="11" />
                 <span>{{ testingIdx === idx ? 'Test...' : 'Test' }}</span>
               </button>
               <button @click="confirmDelete(item)" class="inline-flex items-center justify-center w-7 h-7 text-gray-400 dark:text-[#878787] bg-gray-50 dark:bg-[#1a1a1a] hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-500 rounded-lg transition-colors cursor-pointer border-0">
-                <WikuIcon name="trash-2" size="11" />
+                <AppIcon name="trash-2" size="11" />
               </button>
             </div>
           </div>
@@ -417,12 +414,12 @@ function closeSummary() {
       <div v-if="!isLoading && filteredList.length === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400 dark:text-[#878787]">
         <div class="text-center">
           <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3">
-            <WikuIcon name="router" size="24" class="text-primary" />
+            <AppIcon name="router" size="24" class="text-primary" />
           </div>
           <p class="text-sm font-semibold text-gray-500 dark:text-zinc-400 mb-0.5">Belum Ada Perangkat</p>
           <p class="mb-3">Tambahkan konfigurasi MikroTik pertama Anda</p>
           <button @click="openAdd" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors cursor-pointer border-0">
-            <WikuIcon name="plus" size="13" />
+            <AppIcon name="plus" size="13" />
             <span>Tambah Perangkat</span>
           </button>
         </div>
@@ -448,7 +445,7 @@ function closeSummary() {
             <div class="flex items-center justify-between mb-4">
               <h2 class="text-sm font-bold text-gray-900 dark:text-white">{{ typeOpen }}</h2>
               <button @click="closeForm" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer border-0 bg-transparent">
-                <WikuIcon name="x" size="16" />
+                <AppIcon name="x" size="16" />
               </button>
             </div>
 
@@ -464,17 +461,10 @@ function closeSummary() {
               <!-- Host / IP -->
               <div class="space-y-0.5">
                 <label class="block text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Host / IP</label>
-                <input v-model="form.host" placeholder="103.x.x.x atau domain (via VPN eksternal)"
+                <input v-model="form.host" placeholder="103.x.x.x atau 103.x.x.x:8729"
                   class="w-full rounded-lg border border-gray-300 dark:border-[#333] bg-white dark:bg-slate-800 px-3 py-2 text-xs text-gray-700 dark:text-slate-300 outline-none focus:border-primary transition-colors" />
+                <p class="text-[10px] text-gray-400 dark:text-slate-500">Port otomatis diambil dari host (default 8728)</p>
                 <p v-if="validateData.host" class="text-[10px] text-red-500">{{ validateData.host }}</p>
-              </div>
-
-              <!-- Port -->
-              <div class="space-y-0.5">
-                <label class="block text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Port API MikroTik</label>
-                <input v-model="form.port" placeholder="Default: 8728"
-                  class="w-full rounded-lg border border-gray-300 dark:border-[#333] bg-white dark:bg-slate-800 px-3 py-2 text-xs text-gray-700 dark:text-slate-300 outline-none focus:border-primary transition-colors" />
-                <p v-if="validateData.port" class="text-[10px] text-red-500">{{ validateData.port }}</p>
               </div>
 
               <!-- Username & Password -->
@@ -491,7 +481,7 @@ function closeSummary() {
                     <input :type="showEye ? 'text' : 'password'" v-model="form.password" placeholder="******"
                       class="w-full rounded-lg border border-gray-300 dark:border-[#333] bg-white dark:bg-slate-800 px-3 py-2 pr-8 text-xs text-gray-700 dark:text-slate-300 outline-none focus:border-primary transition-colors" />
                     <button type="button" @click="showEye = !showEye" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer border-0 bg-transparent">
-                      <WikuIcon :name="showEye ? 'eye' : 'eye-off'" size="13" />
+                      <AppIcon :name="showEye ? 'eye' : 'eye-off'" size="13" />
                     </button>
                   </div>
                   <p v-if="validateData.password" class="text-[10px] text-red-500">{{ validateData.password }}</p>

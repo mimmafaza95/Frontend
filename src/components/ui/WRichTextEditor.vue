@@ -3,7 +3,7 @@ import { watch } from "vue";
 import { useEditor, EditorContent } from "@tiptap/vue-3";
 import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const props = defineProps({
   modelValue: { type: String, default: "" },
@@ -59,10 +59,10 @@ const active = "bg-gray-200 dark:bg-[#333] text-primary";
 
     <div v-if="editor" class="flex items-center gap-0.5 p-1.5 border border-gray-200 dark:border-[#333] rounded-t-md bg-gray-50 dark:bg-[#1a1a1a] flex-wrap">
       <button type="button" :class="[btn, editor.isActive('bold') && active]" @click="editor.chain().focus().toggleBold().run()">
-        <WikuIcon name="bold" size="13" />
+        <AppIcon name="bold" size="13" />
       </button>
       <button type="button" :class="[btn, editor.isActive('italic') && active]" @click="editor.chain().focus().toggleItalic().run()">
-        <WikuIcon name="italic" size="13" />
+        <AppIcon name="italic" size="13" />
       </button>
       <span class="w-px h-4 bg-gray-300 dark:bg-[#444] mx-0.5" />
       <button type="button" :class="[btn, 'text-[11px] font-bold', editor.isActive('heading', { level: 1 }) && active]" @click="editor.chain().focus().toggleHeading({ level: 1 }).run()">H1</button>
@@ -70,14 +70,14 @@ const active = "bg-gray-200 dark:bg-[#333] text-primary";
       <button type="button" :class="[btn, 'text-[11px] font-bold', editor.isActive('heading', { level: 3 }) && active]" @click="editor.chain().focus().toggleHeading({ level: 3 }).run()">H3</button>
       <span class="w-px h-4 bg-gray-300 dark:bg-[#444] mx-0.5" />
       <button type="button" :class="[btn, editor.isActive('bulletList') && active]" @click="editor.chain().focus().toggleBulletList().run()">
-        <WikuIcon name="list" size="13" />
+        <AppIcon name="list" size="13" />
       </button>
       <button type="button" :class="[btn, editor.isActive('orderedList') && active]" @click="editor.chain().focus().toggleOrderedList().run()">
-        <WikuIcon name="list-ordered" size="13" />
+        <AppIcon name="list-ordered" size="13" />
       </button>
       <span class="w-px h-4 bg-gray-300 dark:bg-[#444] mx-0.5" />
       <button type="button" :class="btn" @click="editor.chain().focus().setHorizontalRule().run()">
-        <WikuIcon name="minus" size="13" />
+        <AppIcon name="minus" size="13" />
       </button>
     </div>
 

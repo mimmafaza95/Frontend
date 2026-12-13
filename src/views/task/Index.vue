@@ -5,7 +5,7 @@ import { useTaskStore } from "@/store/modules/task";
 import { useAuthStore } from "@/store/auth";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 import WInput from "@/components/ui/WInput.vue";
 import WDialog from "@/components/ui/WDialog.vue";
@@ -370,7 +370,7 @@ function deleteStatus(status) {
     <!-- Toolbar -->
     <div class="flex flex-wrap items-center gap-2">
       <div class="relative flex-1 min-w-[140px] max-w-xs">
-        <WikuIcon name="search" size="14" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
+        <AppIcon name="search" size="14" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
         <WInput v-model="search" placeholder="Cari tugas..." size="sm" fluid class="pl-8" />
       </div>
 
@@ -380,14 +380,14 @@ function deleteStatus(status) {
           class="flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer"
           :class="view === 'list' ? 'bg-primary text-white' : 'text-gray-500 dark:text-zinc-400 hover:text-gray-700'"
         >
-          <WikuIcon name="list" size="13" /> <span class="hidden sm:inline">List</span>
+          <AppIcon name="list" size="13" /> <span class="hidden sm:inline">List</span>
         </button>
         <button
           @click="view = 'board'"
           class="flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer"
           :class="view === 'board' ? 'bg-primary text-white' : 'text-gray-500 dark:text-zinc-400 hover:text-gray-700'"
         >
-          <WikuIcon name="kanban" size="13" /> <span class="hidden sm:inline">Board</span>
+          <AppIcon name="kanban" size="13" /> <span class="hidden sm:inline">Board</span>
         </button>
       </div>
 
@@ -398,14 +398,14 @@ function deleteStatus(status) {
           class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-md border border-gray-200 dark:border-[#2a2a2a] text-[11px] leading-none text-gray-600 dark:text-zinc-300 hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-colors cursor-pointer bg-white dark:bg-[#181818]"
           title="Kelola status"
         >
-          <WikuIcon name="settings" size="13" />
+          <AppIcon name="settings" size="13" />
         </button>
       </div>
     </div>
 
     <!-- Judul grup aktif -->
     <div v-if="selectedGroup" class="flex items-center gap-2">
-      <WikuIcon :name="selectedGroup.icon || 'layers'" size="15" class="text-primary" />
+      <AppIcon :name="selectedGroup.icon || 'layers'" size="15" class="text-primary" />
       <h1 class="text-sm font-semibold text-gray-800 dark:text-zinc-200">{{ selectedGroup.title }}</h1>
       <span class="text-[11px] text-gray-400">{{ taskStore.tasks.length }} tugas</span>
     </div>
@@ -415,7 +415,7 @@ function deleteStatus(status) {
       v-if="!taskStore.loading && taskStore.groups.length === 0"
       class="border border-dashed border-gray-300 dark:border-[#333] rounded-xl p-8 sm:p-12 text-center"
     >
-      <WikuIcon name="folder-plus" size="40" class="mx-auto text-gray-300 dark:text-zinc-600 mb-3" />
+      <AppIcon name="folder-plus" size="40" class="mx-auto text-gray-300 dark:text-zinc-600 mb-3" />
       <p class="text-sm text-gray-600 dark:text-zinc-400 mb-3">Belum ada grup tugas. Buat grup terlebih dahulu (misal: Tiket, Instalasi).</p>
       <WButton size="sm" @click="taskStore.openGroupForm()">Buat Grup</WButton>
     </div>
@@ -462,7 +462,7 @@ function deleteStatus(status) {
           <label class="block text-[11px] text-gray-500 dark:text-zinc-400 mb-1">Ikon</label>
           <div class="flex items-center gap-2 mb-2">
             <span class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-              <WikuIcon :name="groupForm.icon || 'layers'" size="16" />
+              <AppIcon :name="groupForm.icon || 'layers'" size="16" />
             </span>
             <span class="text-[11px] text-gray-400 truncate">{{ groupForm.icon || "layers" }}</span>
           </div>
@@ -476,7 +476,7 @@ function deleteStatus(status) {
               :class="groupForm.icon === ic ? 'bg-primary/10 text-primary' : 'text-gray-500 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-white/5'"
               :title="ic"
             >
-              <WikuIcon :name="ic" size="15" />
+              <AppIcon :name="ic" size="15" />
             </button>
           </div>
         </div>
@@ -538,7 +538,7 @@ function deleteStatus(status) {
             class="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-gray-100 dark:border-[#2a2a2a] bg-white dark:bg-[#181818] transition-opacity"
             :class="[dragStatusIndex === i ? 'opacity-40' : '', canDragStatus(s) ? 'cursor-move hover:border-primary/30' : '']"
           >
-            <WikuIcon
+            <AppIcon
               :name="canDragStatus(s) ? 'grip-vertical' : 'lock'"
               :size="canDragStatus(s) ? 13 : 12"
               class="text-gray-300 dark:text-zinc-600 flex-shrink-0"
@@ -555,14 +555,14 @@ function deleteStatus(status) {
               class="p-1 rounded text-gray-400 hover:text-amber-500 hover:bg-amber-500/10 cursor-pointer border-0 bg-transparent"
               title="Sembunyikan di grup ini"
             >
-              <WikuIcon name="eye-off" size="13" />
+              <AppIcon name="eye-off" size="13" />
             </button>
             <template v-if="canEditStatus(s)">
               <button @click="openStatusForm(s)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent" title="Ubah">
-                <WikuIcon name="pencil" size="13" />
+                <AppIcon name="pencil" size="13" />
               </button>
               <button @click="deleteStatus(s)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-500/10 cursor-pointer border-0 bg-transparent" title="Hapus">
-                <WikuIcon name="trash-2" size="13" />
+                <AppIcon name="trash-2" size="13" />
               </button>
             </template>
             <span v-else-if="isPinnedStatus(s)" class="text-[10px] text-gray-400 flex-shrink-0">{{ s.name === 'Pending' ? 'paling atas' : 'paling bawah' }}</span>
@@ -585,10 +585,10 @@ function deleteStatus(status) {
               >sudah di grup</span>
               <template v-else>
                 <button @click="copyGlobalStatus(t)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent" title="Salin ke grup">
-                  <WikuIcon name="copy" size="13" />
+                  <AppIcon name="copy" size="13" />
                 </button>
                 <button @click="customizeGlobalStatus(t)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent" title="Kustomisasi (ganti di grup ini)">
-                  <WikuIcon name="pencil" size="13" />
+                  <AppIcon name="pencil" size="13" />
                 </button>
               </template>
             </div>
@@ -601,18 +601,18 @@ function deleteStatus(status) {
               :key="'hid-' + h.id"
               class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-gray-100 dark:border-[#2a2a2a] opacity-60"
             >
-              <WikuIcon name="eye-off" size="12" class="text-gray-400 flex-shrink-0" />
+              <AppIcon name="eye-off" size="12" class="text-gray-400 flex-shrink-0" />
               <span class="w-3 h-3 rounded-full flex-shrink-0" :style="{ backgroundColor: h.color }" />
               <span class="text-xs text-gray-500 dark:text-zinc-400 flex-1 truncate line-through">{{ h.name }}</span>
               <button @click="restoreHiddenStatus(h)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent" title="Pulihkan">
-                <WikuIcon name="rotate-ccw" size="13" />
+                <AppIcon name="rotate-ccw" size="13" />
               </button>
             </div>
           </div>
         </template>
 
         <WButton size="sm" class="w-full" @click="openStatusForm()">
-          <WikuIcon name="plus" size="13" />
+          <AppIcon name="plus" size="13" />
           {{ effectiveScope === "group" ? "Tambah Status untuk Grup" : "Tambah Status Global" }}
         </WButton>
       </div>

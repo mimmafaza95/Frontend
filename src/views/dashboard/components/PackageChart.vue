@@ -2,7 +2,7 @@
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from "vue";
 import { Chart, registerables } from 'chart.js';
 import { useDashboardStore } from "@/store/modules/dashboard";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 
 Chart.register(...registerables);
@@ -100,7 +100,7 @@ onUnmounted(() => {
           v-else
           class="h-[200px] w-full flex flex-col items-center justify-center text-gray-400 border-2 border-dashed border-gray-200 dark:border-[#2a2a2a] rounded-lg"
         >
-          <WikuIcon name="pie-chart" size="26" class="opacity-30 mb-1" />
+          <AppIcon name="pie-chart" size="26" class="opacity-30 mb-1" />
           <span class="text-xs font-semibold">Tidak ada data</span>
         </div>
         <div v-if="legendItems.length" class="flex flex-wrap justify-center gap-x-4 gap-y-2 mt-4">
@@ -114,7 +114,7 @@ onUnmounted(() => {
     </div>
     <div class="mt-auto px-5 pb-2 pt-2 border-t border-gray-100 dark:border-[#2a2a2a] flex justify-end">
       <WButton severity="danger" variant="text" size="sm" @click="emit('remove')">
-        <WikuIcon name="trash-2" size="12" />
+        <AppIcon name="trash-2" size="12" />
         Hapus
       </WButton>
     </div>

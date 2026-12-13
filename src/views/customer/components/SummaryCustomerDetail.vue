@@ -2,7 +2,7 @@
 import { ref, computed, watch } from "vue";
 import dayjs from "dayjs";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { toInisialName } from "@/service/Helper";
 
 const props = defineProps({
@@ -87,13 +87,13 @@ function dueLabel(row) {
       <div class="relative bg-white dark:bg-[#151515] rounded-xl shadow-xl w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh] flex flex-col">
         <div class="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-[#2a2a2a] shrink-0">
           <h2 class="text-sm font-bold text-gray-900 dark:text-white">{{ title }}</h2>
-          <button @click="open = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300"><WikuIcon name="x" size="16" /></button>
+          <button @click="open = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300"><AppIcon name="x" size="16" /></button>
         </div>
 
         <div class="px-5 py-2.5 flex items-center justify-between gap-3 border-b border-gray-100 dark:border-[#2a2a2a] shrink-0">
           <span class="text-[11px] text-gray-500 dark:text-[#878787]">Total: <b>{{ totalRows }}</b></span>
           <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-0.5 text-[11px] min-w-[180px]">
-            <WikuIcon name="search" size="11" />
+            <AppIcon name="search" size="11" />
             <input v-model="search" placeholder="Cari pelanggan..." class="bg-transparent border-0 outline-none text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787] w-full text-[11px]" />
           </div>
         </div>
@@ -120,7 +120,7 @@ function dueLabel(row) {
                     <div v-else class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-[9px] font-bold text-primary shrink-0">{{ toInisialName(row.user?.name || '?') }}</div>
                     <span class="text-[11px] font-medium text-gray-800 dark:text-zinc-200 truncate">{{ row.user?.name || '-' }}</span>
                     <span v-if="row.useRadius" class="inline-flex items-center gap-0.5 px-1 py-0 rounded text-[8px] font-bold bg-sky-100 text-sky-700 dark:bg-sky-500/10 dark:text-sky-400" title="User radius">
-                      <WikuIcon name="cloud" size="9" /> Radius
+                      <AppIcon name="cloud" size="9" /> Radius
                     </span>
                   </div>
                 </td>

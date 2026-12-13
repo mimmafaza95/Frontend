@@ -1,5 +1,5 @@
 <script setup>
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 defineProps({ block: Object });
 </script>
@@ -7,7 +7,7 @@ defineProps({ block: Object });
 <template>
   <div class="bg-white dark:bg-[#151515] border border-gray-200 dark:border-[#262626] rounded-lg overflow-hidden">
     <div v-if="block?.data?.title" class="px-3.5 py-2 border-b border-gray-100 dark:border-[#262626] flex items-center gap-1.5">
-      <WikuIcon name="list" size="12" class="text-gray-400" />
+      <AppIcon name="list" size="12" class="text-gray-400" />
       <span class="text-xs font-medium text-gray-700 dark:text-zinc-300">{{ block.data.title }}</span>
     </div>
     <div class="overflow-x-auto">

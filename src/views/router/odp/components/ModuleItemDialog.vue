@@ -3,7 +3,7 @@ import { ref, watch, computed } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import WDialog from '@/components/ui/WDialog.vue'
 import WButton from '@/components/ui/WButton.vue'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import LocationPickerDialog from '@/components/LocationPickerDialog.vue'
 import { createMapModuleItem, updateMapModuleItem } from '@/store/mapModuleStore'
 
@@ -167,10 +167,10 @@ async function save() {
             class="w-full h-32 object-contain rounded bg-gray-50 dark:bg-[#0c0c0c]" />
           <button v-if="previewSrc" type="button" @click.stop="removeImage"
             class="absolute top-1 right-1 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center cursor-pointer border-none text-[10px] z-10">
-            <WikuIcon name="x" size="10" />
+            <AppIcon name="x" size="10" />
           </button>
           <div v-else>
-            <WikuIcon name="image" size="18" class="text-gray-400 dark:text-[#555] mx-auto" />
+            <AppIcon name="image" size="18" class="text-gray-400 dark:text-[#555] mx-auto" />
             <p class="text-[10px] text-gray-400 mt-1">Upload Foto (maks 5MB)</p>
           </div>
         </div>
@@ -197,11 +197,11 @@ async function save() {
             <template v-else>Belum ada titik lokasi</template>
           </div>
           <WButton severity="secondary" type="button" class="flex-shrink-0" @click="showPicker = true">
-            <WikuIcon name="map-pin" size="11" /> Pilih di Peta
+            <AppIcon name="map-pin" size="11" /> Pilih di Peta
           </WButton>
           <button v-if="hasLocation" type="button" @click="clearLocation" title="Hapus lokasi"
             class="p-1.5 rounded-lg border border-gray-300 dark:border-[#333] text-gray-500 hover:text-red-500 hover:border-red-500/40 cursor-pointer bg-transparent flex-shrink-0">
-            <WikuIcon name="x" size="11" />
+            <AppIcon name="x" size="11" />
           </button>
         </div>
       </div>

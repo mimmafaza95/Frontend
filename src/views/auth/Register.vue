@@ -4,7 +4,7 @@ import { useRouter } from "vue-router";
 import { useToastStore } from '@/stores/toast'
 import ApiService from "@/service/ApiService";
 import { RouterLink } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useBrandingStore } from "@/store/branding";
 
 const router = useRouter();
@@ -182,7 +182,7 @@ async function submitRegister() {
           <div class="flex items-center gap-2.5 mb-8">
             <img v-if="branding.logo" :src="branding.logo" alt="Logo" class="w-8 h-8 object-contain rounded-lg" />
             <div v-else class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <WikuIcon name="layers" size="18" color="white" />
+              <AppIcon name="layers" size="18" color="white" />
             </div>
             <div class="min-w-0 leading-none">
               <span class="block text-base font-black tracking-tighter text-gray-900 truncate">{{ branding.name }}</span>
@@ -199,7 +199,7 @@ async function submitRegister() {
               class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold transition-all duration-300"
               :class="step > s ? 'bg-primary text-white' : step === s ? 'bg-primary text-white ring-4 ring-primary/20' : 'bg-gray-100 text-gray-400'"
             >
-              <WikuIcon v-if="step > s" name="check" size="12" />
+              <AppIcon v-if="step > s" name="check" size="12" />
               <span v-else>{{ s }}</span>
             </div>
             <div v-if="s < 3" class="h-0.5 flex-1 rounded-full transition-all duration-300" :class="step > s ? 'bg-primary' : 'bg-gray-200'"></div>
@@ -228,9 +228,9 @@ async function submitRegister() {
             <p v-if="validator.password" class="text-[11px] text-red-500 mt-0.5">{{ validator.password }}</p>
           </div>
           <button :disabled="checking" @click="nextStep" class="w-full py-3 text-sm font-bold rounded-xl bg-gray-900 text-white hover:bg-gray-800 transition-all cursor-pointer border-none flex items-center justify-center gap-2 mt-2 disabled:opacity-70">
-            <WikuIcon v-if="checking" name="loader-circle" size="14" class="animate-spin" />
+            <AppIcon v-if="checking" name="loader-circle" size="14" class="animate-spin" />
             <span v-else>Lanjutkan</span>
-            <WikuIcon v-if="!checking" name="arrow-right" size="14" />
+            <AppIcon v-if="!checking" name="arrow-right" size="14" />
           </button>
         </div>
 
@@ -267,7 +267,7 @@ async function submitRegister() {
                 </div>
                 <div class="text-[10px] text-gray-500 mt-0.5">{{ pkg.name }}</div>
                 <div v-if="form.packageSlug === pkg.slug" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary flex items-center justify-center">
-                  <WikuIcon name="check" size="10" color="white" />
+                  <AppIcon name="check" size="10" color="white" />
                 </div>
               </button>
             </div>
@@ -275,12 +275,12 @@ async function submitRegister() {
 
           <div class="flex gap-2 pt-1">
             <button @click="prevStep" class="py-3 text-sm font-bold rounded-xl flex-1 border border-gray-200 text-gray-700 bg-white hover:bg-gray-50 transition-all cursor-pointer flex items-center justify-center gap-2">
-              <WikuIcon name="arrow-left" size="14" />
+              <AppIcon name="arrow-left" size="14" />
               Kembali
             </button>
             <button @click="nextStep" class="py-3 text-sm font-bold rounded-xl bg-gray-900 text-white hover:bg-gray-800 transition-all cursor-pointer border-none flex-1 flex items-center justify-center gap-2">
               Lanjutkan
-              <WikuIcon name="arrow-right" size="14" />
+              <AppIcon name="arrow-right" size="14" />
             </button>
           </div>
         </div>
@@ -315,11 +315,11 @@ async function submitRegister() {
 
           <div class="flex gap-2">
             <button @click="prevStep" class="py-3 text-sm font-bold rounded-xl flex-1 border border-gray-200 text-gray-700 bg-white hover:bg-gray-50 transition-all cursor-pointer flex items-center justify-center gap-2">
-              <WikuIcon name="arrow-left" size="14" />
+              <AppIcon name="arrow-left" size="14" />
               Kembali
             </button>
             <button :disabled="loading" @click="submitRegister" class="py-3 text-sm font-bold rounded-xl bg-gray-900 text-white hover:bg-gray-800 transition-all cursor-pointer border-none flex-1 flex items-center justify-center gap-2 disabled:opacity-70">
-              <WikuIcon v-if="loading" name="loader-circle" size="14" class="animate-spin" />
+              <AppIcon v-if="loading" name="loader-circle" size="14" class="animate-spin" />
               <span v-else>Daftar Sekarang</span>
             </button>
           </div>
@@ -350,7 +350,7 @@ async function submitRegister() {
         <div class="grid grid-cols-1 gap-3">
           <div class="flex items-center gap-3 bg-white/[0.03] border border-white/[0.08] rounded-xl p-4 text-left">
             <div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
-              <WikuIcon name="zap" size="18" class="text-primary-light" />
+              <AppIcon name="zap" size="18" class="text-primary-light" />
             </div>
             <div>
               <p class="text-xs font-bold text-white">Setup Cepat</p>
@@ -359,7 +359,7 @@ async function submitRegister() {
           </div>
           <div class="flex items-center gap-3 bg-white/[0.03] border border-white/[0.08] rounded-xl p-4 text-left">
             <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-              <WikuIcon name="shield" size="18" class="text-emerald-400" />
+              <AppIcon name="shield" size="18" class="text-emerald-400" />
             </div>
             <div>
               <p class="text-xs font-bold text-white">Aman & Terpercaya</p>
@@ -368,7 +368,7 @@ async function submitRegister() {
           </div>
           <div class="flex items-center gap-3 bg-white/[0.03] border border-white/[0.08] rounded-xl p-4 text-left">
             <div class="w-10 h-10 rounded-lg bg-violet-500/20 flex items-center justify-center">
-              <WikuIcon name="headphones" size="18" class="text-violet-400" />
+              <AppIcon name="headphones" size="18" class="text-violet-400" />
             </div>
             <div>
               <p class="text-xs font-bold text-white">Support 24/7</p>

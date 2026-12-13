@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps({
   item: { type: Object, default: null },
@@ -65,7 +65,7 @@ const directionsUrl = computed(() => {
     <div class="flex items-center justify-between mb-3">
       <h3 class="text-xs font-bold text-gray-900 dark:text-white">Node Details</h3>
       <button @click="emit('close')" class="text-gray-500 dark:text-[#878787] hover:text-gray-900 dark:hover:text-white cursor-pointer border-none bg-transparent p-0.5">
-        <WikuIcon name="x" size="14" />
+        <AppIcon name="x" size="14" />
       </button>
     </div>
 
@@ -74,18 +74,18 @@ const directionsUrl = computed(() => {
       <div v-if="hasImage" @click="showPreview = true" class="relative mb-3 rounded-lg overflow-hidden border border-gray-200 dark:border-[#262626] h-24 bg-gray-100 dark:bg-[#0c0c0c] cursor-zoom-in">
         <img :src="imageSrc" class="w-full h-full object-cover" />
         <span class="absolute bottom-1 right-1 p-1 rounded bg-black/55 text-white flex items-center justify-center pointer-events-none">
-          <WikuIcon name="maximize-2" size="10" />
+          <AppIcon name="maximize-2" size="10" />
         </span>
       </div>
       <div v-else class="mb-3 rounded-lg overflow-hidden border border-gray-200 dark:border-[#262626] h-20 flex items-center justify-center bg-gray-100 dark:bg-[#0c0c0c]">
-        <WikuIcon name="image" size="18" class="text-gray-400 dark:text-[#555]" />
+        <AppIcon name="image" size="18" class="text-gray-400 dark:text-[#555]" />
       </div>
     </template>
 
     <div class="bg-white dark:bg-[#0c0c0c] border border-gray-200 dark:border-[#262626] rounded-lg p-3 mb-3">
       <div class="flex items-center gap-2.5 mb-2">
         <div class="w-7 h-7 rounded flex items-center justify-center" :class="typeIconClass">
-          <WikuIcon :name="typeIcon" size="13" />
+          <AppIcon :name="typeIcon" size="13" />
         </div>
         <div>
           <p class="text-xs font-bold text-gray-900 dark:text-white truncate max-w-[150px]">{{ displayName }}</p>
@@ -151,16 +151,16 @@ const directionsUrl = computed(() => {
 
     <div class="flex gap-2">
       <button v-if="!isServer" @click="emit('edit', item)" class="flex-1 py-1.5 bg-white dark:bg-[#0c0c0c] hover:bg-gray-200 dark:hover:bg-[#222] rounded text-xs font-medium border border-gray-200 dark:border-[#262626] cursor-pointer flex items-center justify-center gap-1">
-        <WikuIcon name="pencil" size="11" /> Edit
+        <AppIcon name="pencil" size="11" /> Edit
       </button>
       <button v-if="isOdpLike || isModuleItem" @click="emit('delete', item)" class="flex-1 py-1.5 bg-red-500/10 hover:bg-red-500/20 rounded text-xs font-medium border border-red-500/20 text-red-500 cursor-pointer flex items-center justify-center gap-1">
-        <WikuIcon name="trash-2" size="11" /> Hapus
+        <AppIcon name="trash-2" size="11" /> Hapus
       </button>
     </div>
 
     <a v-if="directionsUrl" :href="directionsUrl" target="_blank"
       class="mt-2 w-full py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded text-xs font-semibold border border-primary/20 cursor-pointer flex items-center justify-center gap-1.5 transition-colors no-underline">
-      <WikuIcon name="navigation" size="11" /> Petunjuk Arah
+      <AppIcon name="navigation" size="11" /> Petunjuk Arah
     </a>
 
     <div v-if="isServer" class="mt-3 pt-2 border-t border-gray-200 dark:border-[#262626]">
@@ -169,11 +169,11 @@ const directionsUrl = computed(() => {
         :class="showServerLines
           ? 'bg-primary/10 border-primary/20 text-primary hover:bg-primary/20'
           : 'bg-gray-100 dark:bg-[#222] border-gray-200 dark:border-[#333] text-gray-500 dark:text-[#878787] hover:bg-gray-200 dark:hover:bg-[#2a2a2a]'">
-        <WikuIcon name="arrow-right-left" size="11" />
+        <AppIcon name="arrow-right-left" size="11" />
         <span class="flex-1 text-left">Garis Koneksi</span>
         <div class="w-4 h-4 rounded border flex items-center justify-center transition-colors"
           :class="showServerLines ? 'bg-primary border-primary' : 'border-gray-300 dark:border-[#444]'">
-          <WikuIcon v-if="showServerLines" name="check" size="10" class="text-white" />
+          <AppIcon v-if="showServerLines" name="check" size="10" class="text-white" />
         </div>
       </button>
     </div>
@@ -182,7 +182,7 @@ const directionsUrl = computed(() => {
     <Teleport to="body">
       <div v-if="showPreview" class="fixed inset-0 z-[10010] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
         <button class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer border-none transition-colors" @click="showPreview = false">
-          <WikuIcon name="x" size="16" />
+          <AppIcon name="x" size="16" />
         </button>
         <img :src="imageSrc" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl" />
         <p class="absolute bottom-4 left-0 right-0 text-center text-[11px] text-white/70 px-6 truncate">{{ displayName }}</p>

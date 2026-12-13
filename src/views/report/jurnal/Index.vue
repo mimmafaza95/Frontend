@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 import WInput from "@/components/ui/WInput.vue";
 import WSelect from "@/components/ui/WSelect.vue";
@@ -164,7 +164,7 @@ function openInvoice(invoiceId) {
     <div class="px-4 py-2.5 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 text-[10px] text-gray-500 dark:text-[#878787]">
-          <WikuIcon name="book-open" size="13" color="#dc2626" />
+          <AppIcon name="book-open" size="13" color="#dc2626" />
           <span class="font-semibold text-gray-700 dark:text-zinc-300">Catatan Keuangan</span>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-gray-500 dark:text-[#878787]">
@@ -179,11 +179,11 @@ function openInvoice(invoiceId) {
             <WSelect :options="serverFilterOptions" :model-value="data.mikrotikId" @update:model-value="data.mikrotikId = $event; data.page = 1; getList()" placeholder="Semua Server" size="xs" />
           </div>
           <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-1 text-[11px] min-w-[140px] flex-1 sm:flex-none">
-            <WikuIcon name="search" size="11" />
+            <AppIcon name="search" size="11" />
             <input v-model="data.search" @input="searchData" placeholder="Cari Catatan..." class="bg-transparent border-0 outline-none text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787] w-full text-[11px]" />
           </div>
           <WButton severity="primary" size="sm" @click="openAdd">
-            <WikuIcon name="plus" size="11" />
+            <AppIcon name="plus" size="11" />
             Buat Catatan
           </WButton>
         </div>
@@ -228,7 +228,7 @@ function openInvoice(invoiceId) {
             <td class="px-2 py-1.5 text-[11px] text-gray-700 dark:text-zinc-300 border-r border-b border-gray-200 dark:border-[#262626] last:border-r-0">
               <span class="inline-flex items-center gap-1.5 font-semibold">
                 {{ row.number }}
-                <button @click="copyNumber(row.number)" class="text-gray-400 hover:text-primary cursor-pointer border-0 bg-transparent p-0"><WikuIcon name="copy" size="11" /></button>
+                <button @click="copyNumber(row.number)" class="text-gray-400 hover:text-primary cursor-pointer border-0 bg-transparent p-0"><AppIcon name="copy" size="11" /></button>
               </span>
             </td>
             <td class="px-2 py-1.5 text-[11px] border-r border-b border-gray-200 dark:border-[#262626] last:border-r-0">
@@ -251,7 +251,7 @@ function openInvoice(invoiceId) {
                   class="inline-flex items-center justify-center w-5 h-5 rounded-full border shrink-0"
                   :class="usedForColor[row.usedFor]?.icon"
                 >
-                  <WikuIcon :name="usedForIcon[row.usedFor].name" size="11" />
+                  <AppIcon :name="usedForIcon[row.usedFor].name" size="11" />
                 </span>
                 <span :class="usedForColor[row.usedFor]?.text || 'text-gray-700 dark:text-zinc-300'">{{ formatCurrency(amountOf(row)) }}</span>
               </div>
@@ -261,8 +261,8 @@ function openInvoice(invoiceId) {
             </td>
             <td class="px-2 py-1.5 text-[11px] border-b border-gray-200 dark:border-[#262626]">
               <div class="flex items-center gap-1">
-                <button @click="openEdit(row)" title="Edit" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-gray-100 dark:hover:bg-[#222] cursor-pointer border-0 bg-transparent"><WikuIcon name="pencil" size="12" /></button>
-                <button @click="deleteData(row.id)" title="Hapus" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-[#222] cursor-pointer border-0 bg-transparent"><WikuIcon name="trash-2" size="12" /></button>
+                <button @click="openEdit(row)" title="Edit" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-gray-100 dark:hover:bg-[#222] cursor-pointer border-0 bg-transparent"><AppIcon name="pencil" size="12" /></button>
+                <button @click="deleteData(row.id)" title="Hapus" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-[#222] cursor-pointer border-0 bg-transparent"><AppIcon name="trash-2" size="12" /></button>
               </div>
             </td>
           </tr>
@@ -271,7 +271,7 @@ function openInvoice(invoiceId) {
 
       <div v-if="!journalStore.loading && journalStore.list.length === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400 dark:text-[#878787]">
         <div class="text-center">
-          <WikuIcon name="book-open" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
+          <AppIcon name="book-open" size="24" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
           <p>Tidak ada data catatan</p>
         </div>
       </div>

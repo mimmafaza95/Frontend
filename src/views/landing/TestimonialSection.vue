@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useLandingStore } from "@/store/landing";
 
 const landing = useLandingStore();
@@ -23,7 +23,7 @@ const c = computed(() => landing.section("testimonial"));
           class="rounded-2xl border border-gray-100 bg-gray-50 p-7 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/5 transition-all"
         >
           <div class="flex gap-1 mb-4 text-accent">
-            <WikuIcon v-for="n in 5" :key="n" name="star" size="16" />
+            <AppIcon v-for="n in 5" :key="n" name="star" size="16" />
           </div>
           <blockquote class="text-sm text-gray-600 leading-relaxed">"{{ t.quote }}"</blockquote>
           <figcaption class="mt-5 flex items-center gap-3">

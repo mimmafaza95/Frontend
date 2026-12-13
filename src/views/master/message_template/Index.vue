@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useMessageTemplateStore } from "@/store/modules/messageTemplate";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
@@ -86,16 +86,16 @@ function remove(t) {
     <div class="h-10 flex items-center justify-between px-4 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1.5 text-[10px] text-gray-500 dark:text-[#878787]">
-          <WikuIcon name="file-text" size="13" color="#4f46e5" />
+          <AppIcon name="file-text" size="13" color="#4f46e5" />
           <span class="font-semibold text-gray-700 dark:text-zinc-300">Template Pesan</span>
         </div>
       </div>
       <div class="flex items-center gap-3">
         <div class="flex overflow-hidden rounded bg-primary text-white cursor-pointer">
           <span @click="openCreate" class="px-2.5 py-1 text-[11px] font-medium border-r border-primary-dark flex items-center gap-1 hover:bg-primary-hover transition-colors">
-            <WikuIcon name="plus" size="11" /> Tambah Template
+            <AppIcon name="plus" size="11" /> Tambah Template
           </span>
-          <span @click="openCreate" class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><WikuIcon name="chevron-down" size="11" /></span>
+          <span @click="openCreate" class="px-1.5 py-1 hover:bg-primary-hover transition-colors"><AppIcon name="chevron-down" size="11" /></span>
         </div>
       </div>
     </div>
@@ -113,7 +113,7 @@ function remove(t) {
         </div>
         <div class="bg-blue-50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/50 rounded-lg p-3">
           <div class="flex items-start gap-2">
-            <WikuIcon name="info" size="14" class="text-primary mt-0.5 shrink-0" />
+            <AppIcon name="info" size="14" class="text-primary mt-0.5 shrink-0" />
             <div>
               <p class="text-[10px] font-semibold text-gray-700 dark:text-zinc-300">Variabel Tersedia</p>
               <code class="text-[9px] text-gray-500 dark:text-zinc-400">[nama_pelanggan], [paket], [total], [payment_link], [company_name] ...</code>
@@ -134,7 +134,7 @@ function remove(t) {
       <!-- Empty -->
       <div v-else-if="filteredList.length === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400 dark:text-[#878787]">
         <div class="text-center">
-          <WikuIcon name="file-text" size="32" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
+          <AppIcon name="file-text" size="32" class="mx-auto mb-2 text-gray-300 dark:text-[#555]" />
           <p>Belum ada template pesan</p>
         </div>
       </div>
@@ -153,7 +153,7 @@ function remove(t) {
                 <div class="flex items-center gap-1.5">
                   <span class="px-1.5 py-0.5 rounded text-[9px] font-medium" :class="typeColors[t.type] || typeColors.CUSTOM">{{ typeLabels[t.type] || t.type }}</span>
                   <span class="flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-medium bg-gray-100 dark:bg-[#222] text-gray-600 dark:text-zinc-400">
-                    <WikuIcon :name="channelIcons[t.channel] || 'mail'" size="10" />
+                    <AppIcon :name="channelIcons[t.channel] || 'mail'" size="10" />
                     {{ channelLabels[t.channel] || t.channel }}
                   </span>
                   <span v-if="!t.isActive" class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400">Nonaktif</span>
@@ -172,13 +172,13 @@ function remove(t) {
             <span class="text-[10px] text-gray-400 dark:text-zinc-500">{{ new Date(t.updatedAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) }}</span>
             <div class="flex items-center gap-0.5">
               <button v-if="!t.isDefault" @click="setDefault(t)" title="Jadikan Default" class="p-1 rounded text-gray-400 hover:text-amber-500 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-                <WikuIcon name="star" size="12" />
+                <AppIcon name="star" size="12" />
               </button>
               <button @click="openEdit(t)" title="Edit" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-                <WikuIcon name="pencil" size="12" />
+                <AppIcon name="pencil" size="12" />
               </button>
               <button @click="remove(t)" title="Hapus" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
-                <WikuIcon name="trash-2" size="12" />
+                <AppIcon name="trash-2" size="12" />
               </button>
             </div>
           </div>

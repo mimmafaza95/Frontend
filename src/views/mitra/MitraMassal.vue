@@ -4,7 +4,7 @@ import * as XLSX from 'xlsx'
 import { saveAs } from 'file-saver'
 import ApiService from '@/service/ApiService'
 import { useToastStore } from '@/stores/toast'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const emit = defineEmits(['close', 'saved'])
 const toast = useToastStore()
@@ -100,21 +100,21 @@ async function submit() {
       <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" />
       <div class="relative bg-white dark:bg-[#151515] rounded-xl shadow-xl w-full max-w-4xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[92vh] flex flex-col">
         <div class="flex items-center gap-2 px-5 py-3 border-b border-gray-100 dark:border-[#2a2a2a] shrink-0">
-          <WikuIcon name="users" size="15" class="text-primary" />
+          <AppIcon name="users" size="15" class="text-primary" />
           <span class="text-sm font-bold text-gray-900 dark:text-white">Input Massal Mitra</span>
-          <button @click="emit('close')" class="ml-auto text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300"><WikuIcon name="x" size="16" /></button>
+          <button @click="emit('close')" class="ml-auto text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300"><AppIcon name="x" size="16" /></button>
         </div>
 
         <div class="px-5 py-3 flex flex-wrap items-center gap-2 border-b border-gray-100 dark:border-[#2a2a2a] shrink-0">
           <button @click="downloadTemplate" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-gray-700 dark:text-zinc-200 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-lg hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">
-            <WikuIcon name="download" size="12" /> Template Excel
+            <AppIcon name="download" size="12" /> Template Excel
           </button>
           <button @click="pickFile" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-white bg-primary hover:bg-primary-hover rounded-lg cursor-pointer">
-            <WikuIcon name="upload" size="12" /> Import Excel
+            <AppIcon name="upload" size="12" /> Import Excel
           </button>
           <input ref="fileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" @change="onFileChange" />
           <button @click="addRow" class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-primary bg-primary/10 rounded-lg hover:bg-primary/20 cursor-pointer">
-            <WikuIcon name="plus" size="12" /> Tambah Baris
+            <AppIcon name="plus" size="12" /> Tambah Baris
           </button>
         </div>
 
@@ -150,7 +150,7 @@ async function submit() {
                   <input v-model="row.address" placeholder="Alamat" class="w-full rounded border border-gray-300 dark:border-[#333] bg-white dark:bg-[#222] px-2 py-1 text-[11px] outline-none focus:border-primary" />
                 </td>
                 <td class="px-1 py-1 border-b border-gray-100 dark:border-[#222] text-center">
-                  <button @click="removeRow(i)" class="p-1 rounded text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer border-0 bg-transparent"><WikuIcon name="trash-2" size="12" /></button>
+                  <button @click="removeRow(i)" class="p-1 rounded text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer border-0 bg-transparent"><AppIcon name="trash-2" size="12" /></button>
                 </td>
               </tr>
             </tbody>

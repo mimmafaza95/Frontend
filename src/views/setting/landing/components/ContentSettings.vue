@@ -3,7 +3,7 @@ import { ref, computed, onMounted } from "vue";
 import ApiService from "@/service/ApiService";
 import { useToastStore } from "@/stores/toast";
 import { useLandingStore, LANDING_DEFAULTS } from "@/store/landing";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 import WInput from "@/components/ui/WInput.vue";
 import WSelect from "@/components/ui/WSelect.vue";
@@ -239,10 +239,10 @@ function resetToDefault() {
       />
       <div class="flex items-center gap-2 ml-auto">
         <WButton severity="secondary" @click="resetToDefault">
-          <WikuIcon name="rotate-ccw" size="12" /> Reset Bawaan
+          <AppIcon name="rotate-ccw" size="12" /> Reset Bawaan
         </WButton>
         <WButton :loading="saving" @click="save">
-          <WikuIcon name="save" size="12" /> Simpan
+          <AppIcon name="save" size="12" /> Simpan
         </WButton>
       </div>
     </div>
@@ -279,7 +279,7 @@ function resetToDefault() {
               class="text-[11px] font-semibold text-primary hover:underline cursor-pointer bg-transparent border-none flex items-center gap-1"
               @click="addItem(field.key)"
             >
-              <WikuIcon name="plus" size="11" /> {{ field.addLabel || "Tambah" }}
+              <AppIcon name="plus" size="11" /> {{ field.addLabel || "Tambah" }}
             </button>
           </div>
           <div v-if="!form[field.key]?.length" class="text-[11px] text-gray-400 dark:text-[#555] py-2">Belum ada data.</div>
@@ -294,7 +294,7 @@ function resetToDefault() {
               title="Hapus"
               @click="removeItem(field.key, idx)"
             >
-              <WikuIcon name="trash-2" size="12" />
+              <AppIcon name="trash-2" size="12" />
             </button>
             <div v-for="ifld in field.itemFields" :key="ifld.key" class="space-y-1 pr-6">
               <label class="text-[9px] font-semibold text-gray-400 dark:text-[#666] uppercase">{{ ifld.label }}</label>
@@ -318,7 +318,7 @@ function resetToDefault() {
               class="text-[11px] font-semibold text-primary hover:underline cursor-pointer bg-transparent border-none flex items-center gap-1"
               @click="addCategory"
             >
-              <WikuIcon name="plus" size="11" /> Tambah Kategori
+              <AppIcon name="plus" size="11" /> Tambah Kategori
             </button>
           </div>
           <div v-if="!form.categories?.length" class="text-[11px] text-gray-400 dark:text-[#555] py-2">Belum ada kategori.</div>
@@ -333,7 +333,7 @@ function resetToDefault() {
               title="Hapus kategori"
               @click="removeCategory(ci)"
             >
-              <WikuIcon name="trash-2" size="12" />
+              <AppIcon name="trash-2" size="12" />
             </button>
             <div class="grid grid-cols-2 gap-2 pr-6">
               <div class="space-y-1">
@@ -353,7 +353,7 @@ function resetToDefault() {
               <div v-for="(it, ii) in cat.items" :key="ii" class="flex items-center gap-1">
                 <WInput v-model="cat.items[ii]" size="sm" fluid />
                 <button type="button" class="p-1 text-gray-400 hover:text-red-500 cursor-pointer bg-transparent border-none" @click="removeCategoryItem(cat, ii)">
-                  <WikuIcon name="x" size="11" />
+                  <AppIcon name="x" size="11" />
                 </button>
               </div>
               <p v-if="!cat.items?.length" class="text-[10px] text-gray-400 dark:text-[#555]">Belum ada item.</p>

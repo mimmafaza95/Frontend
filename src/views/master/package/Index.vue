@@ -5,7 +5,7 @@ import ApiService from '@/service/ApiService'
 import { useToastStore } from '@/stores/toast'
 import { useConfirmStore } from '@/stores/confirm'
 import { useAuthStore } from '@/store/auth'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import WDatePicker from '@/components/ui/WDatePicker.vue'
 
 const toast = useToastStore()
@@ -497,37 +497,37 @@ watch(() => pkgForm.value.packageType, (type) => {
     <div class="min-h-10 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-1.5 border-b border-gray-200 dark:border-[#262626] flex-shrink-0">
       <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
         <button v-for="tab in tabs" :key="tab.key" @click="switchTab(tab)" class="px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer border-0 whitespace-nowrap" :class="activeTab === tab.key ? 'bg-primary text-white shadow-xs' : 'text-gray-500 dark:text-[#878787] hover:text-gray-700 dark:hover:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222]'">
-          <WikuIcon :name="tab.icon" size="12" class="inline mr-1" /> {{ tab.label }}
+          <AppIcon :name="tab.icon" size="12" class="inline mr-1" /> {{ tab.label }}
         </button>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
         <div class="flex items-center gap-1 bg-gray-100 dark:bg-[#151515] border border-gray-200 dark:border-[#262626] rounded-lg p-0.5">
           <button @click="viewMode = 'table'" class="flex items-center justify-center w-7 h-7 rounded text-[11px] transition-all cursor-pointer border-0" :class="viewMode === 'table' ? 'bg-white dark:bg-[#222] text-gray-900 dark:text-white shadow-xs' : 'text-gray-400 dark:text-[#878787] hover:text-gray-700 dark:hover:text-zinc-300'">
-            <WikuIcon name="list" size="13" />
+            <AppIcon name="list" size="13" />
           </button>
           <button @click="viewMode = 'grid'" class="flex items-center justify-center w-7 h-7 rounded text-[11px] transition-all cursor-pointer border-0" :class="viewMode === 'grid' ? 'bg-white dark:bg-[#222] text-gray-900 dark:text-white shadow-xs' : 'text-gray-400 dark:text-[#878787] hover:text-gray-700 dark:hover:text-zinc-300'">
-            <WikuIcon name="grid" size="13" />
+            <AppIcon name="grid" size="13" />
           </button>
         </div>
         <template v-if="activeTab === 'package'">
           <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-0.5 text-[11px] flex-1 min-w-0 sm:flex-none sm:min-w-[200px]">
-            <WikuIcon name="search" size="11" />
+            <AppIcon name="search" size="11" />
             <input v-model="pkgSearch" @input="pkgPage = 1; fetchPackages()" placeholder="Cari paket..." class="bg-transparent border-0 outline-none text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787] w-full text-[11px]" />
           </div>
           <button @click="openPkgAdd" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors cursor-pointer border-0">
-            <WikuIcon name="plus" size="11" /> Tambah
+            <AppIcon name="plus" size="11" /> Tambah
           </button>
         </template>
         <template v-else>
           <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-0.5 text-[11px] flex-1 min-w-0 sm:flex-none sm:min-w-[200px]">
-            <WikuIcon name="search" size="11" />
+            <AppIcon name="search" size="11" />
             <input v-model="tabSearch" @input="currentTab === 'tax' ? (taxPage = 1, fetchTax()) : (discPage = 1, fetchDiscount())" :placeholder="'Cari ' + (currentTab === 'tax' ? 'pajak' : 'diskon') + '...'" class="bg-transparent border-0 outline-none text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-[#878787] w-full text-[11px]" />
           </div>
           <button v-if="currentTab === 'tax'" @click="openTaxAdd" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors cursor-pointer border-0">
-            <WikuIcon name="plus" size="11" /> Tambah
+            <AppIcon name="plus" size="11" /> Tambah
           </button>
           <button v-if="currentTab === 'discount'" @click="openDiscAdd" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors cursor-pointer border-0">
-            <WikuIcon name="plus" size="11" /> Tambah
+            <AppIcon name="plus" size="11" /> Tambah
           </button>
         </template>
       </div>
@@ -546,13 +546,13 @@ watch(() => pkgForm.value.packageType, (type) => {
             </div>
           </div>
           <div v-else-if="pkgTotal === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400">
-            <div class="text-center"><WikuIcon name="box" size="24" class="mx-auto mb-2 text-gray-300" /><p>Belum ada paket</p></div>
+            <div class="text-center"><AppIcon name="box" size="24" class="mx-auto mb-2 text-gray-300" /><p>Belum ada paket</p></div>
           </div>
           <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4">
             <div v-for="(row, i) in currentRows" :key="row.id || i" class="bg-white dark:bg-[#151515] border border-gray-200 dark:border-[#262626] rounded-xl p-4 flex items-center justify-between hover:shadow-sm transition-shadow group">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 mb-0.5">
-                  <WikuIcon :name="row.packageType === 'hotspot' ? (row.type === 'voucher' ? 'ticket' : 'wifi') : 'router'" size="12" class="text-primary shrink-0" />
+                  <AppIcon :name="row.packageType === 'hotspot' ? (row.type === 'voucher' ? 'ticket' : 'wifi') : 'router'" size="12" class="text-primary shrink-0" />
                   <h6 class="text-xs font-semibold text-gray-900 dark:text-white truncate">{{ row.name }}</h6>
                   <span v-if="isIsp && row.isPopular" class="inline-block text-[8px] font-bold px-1 py-0 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 shrink-0">POPULER</span>
                 </div>
@@ -569,10 +569,10 @@ watch(() => pkgForm.value.packageType, (type) => {
               </div>
               <div class="flex gap-1 ml-2 shrink-0">
                 <button @click="openPkgEdit(row)" class="p-1.5 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent">
-                  <WikuIcon name="pencil" size="12" />
+                  <AppIcon name="pencil" size="12" />
                 </button>
                 <button @click="confirmPkgDelete(row)" class="p-1.5 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 cursor-pointer border-0 bg-transparent">
-                  <WikuIcon name="trash-2" size="12" />
+                  <AppIcon name="trash-2" size="12" />
                 </button>
               </div>
             </div>
@@ -589,7 +589,7 @@ watch(() => pkgForm.value.packageType, (type) => {
             </div>
           </div>
           <div v-else-if="taxTotal === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400">
-            <div class="text-center"><WikuIcon name="percent" size="24" class="mx-auto mb-2 text-gray-300" /><p>Belum ada pajak</p></div>
+            <div class="text-center"><AppIcon name="percent" size="24" class="mx-auto mb-2 text-gray-300" /><p>Belum ada pajak</p></div>
           </div>
           <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 p-4">
             <div v-for="(row, i) in currentRows" :key="row.id || i" class="bg-white dark:bg-[#151515] border border-gray-200 dark:border-[#262626] rounded-xl p-4 hover:shadow-sm transition-shadow group">
@@ -600,10 +600,10 @@ watch(() => pkgForm.value.packageType, (type) => {
                 </div>
                 <div class="flex gap-0.5">
                   <button @click="openTaxEdit(row)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent">
-                    <WikuIcon name="pencil" size="12" />
+                    <AppIcon name="pencil" size="12" />
                   </button>
                   <button @click="confirmTaxDelete(row)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 cursor-pointer border-0 bg-transparent">
-                    <WikuIcon name="trash-2" size="12" />
+                    <AppIcon name="trash-2" size="12" />
                   </button>
                 </div>
               </div>
@@ -626,7 +626,7 @@ watch(() => pkgForm.value.packageType, (type) => {
             </div>
           </div>
           <div v-else-if="discTotal === 0" class="flex items-center justify-center py-16 text-[11px] text-gray-400">
-            <div class="text-center"><WikuIcon name="tags" size="24" class="mx-auto mb-2 text-gray-300" /><p>Belum ada diskon</p></div>
+            <div class="text-center"><AppIcon name="tags" size="24" class="mx-auto mb-2 text-gray-300" /><p>Belum ada diskon</p></div>
           </div>
           <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 p-4">
             <div v-for="(row, i) in currentRows" :key="row.id || i" class="bg-white dark:bg-[#151515] border border-gray-200 dark:border-[#262626] rounded-xl p-4 hover:shadow-sm transition-shadow group">
@@ -634,10 +634,10 @@ watch(() => pkgForm.value.packageType, (type) => {
                 <h6 class="text-xs font-semibold text-gray-900 dark:text-white">{{ row.name }}</h6>
                 <div class="flex gap-0.5">
                   <button @click="openDiscEdit(row)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent">
-                    <WikuIcon name="pencil" size="12" />
+                    <AppIcon name="pencil" size="12" />
                   </button>
                   <button @click="confirmDiscDelete(row)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 cursor-pointer border-0 bg-transparent">
-                    <WikuIcon name="trash-2" size="12" />
+                    <AppIcon name="trash-2" size="12" />
                   </button>
                 </div>
               </div>
@@ -674,7 +674,7 @@ watch(() => pkgForm.value.packageType, (type) => {
                 <template v-if="key === 'name' && activeTab === 'package'">
                   <div class="flex items-center gap-2">
                     <div class="w-6 h-6 rounded bg-primary/10 flex items-center justify-center text-[9px] font-bold text-primary shrink-0">
-                      <WikuIcon :name="row.packageType === 'hotspot' ? (row.type === 'voucher' ? 'ticket' : 'wifi') : 'router'" size="11" />
+                      <AppIcon :name="row.packageType === 'hotspot' ? (row.type === 'voucher' ? 'ticket' : 'wifi') : 'router'" size="11" />
                     </div>
                     <span class="font-medium">{{ row.name }}</span>
                   </div>
@@ -689,10 +689,10 @@ watch(() => pkgForm.value.packageType, (type) => {
                 <template v-else-if="key === '_actions' && activeTab === 'package'">
                   <div class="flex items-center gap-0.5">
                     <button @click="openPkgEdit(row)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent">
-                      <WikuIcon name="pencil" size="12" />
+                      <AppIcon name="pencil" size="12" />
                     </button>
                     <button @click="confirmPkgDelete(row)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 cursor-pointer border-0 bg-transparent">
-                      <WikuIcon name="trash-2" size="12" />
+                      <AppIcon name="trash-2" size="12" />
                     </button>
                   </div>
                 </template>
@@ -707,10 +707,10 @@ watch(() => pkgForm.value.packageType, (type) => {
                 <template v-else-if="key === '_actions' && activeTab === 'tax'">
                   <div class="flex items-center gap-0.5">
                     <button @click="openTaxEdit(row)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent">
-                      <WikuIcon name="pencil" size="12" />
+                      <AppIcon name="pencil" size="12" />
                     </button>
                     <button @click="confirmTaxDelete(row)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 cursor-pointer border-0 bg-transparent">
-                      <WikuIcon name="trash-2" size="12" />
+                      <AppIcon name="trash-2" size="12" />
                     </button>
                   </div>
                 </template>
@@ -724,10 +724,10 @@ watch(() => pkgForm.value.packageType, (type) => {
                 <template v-else-if="key === '_actions' && activeTab === 'discount'">
                   <div class="flex items-center gap-0.5">
                     <button @click="openDiscEdit(row)" class="p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent">
-                      <WikuIcon name="pencil" size="12" />
+                      <AppIcon name="pencil" size="12" />
                     </button>
                     <button @click="confirmDiscDelete(row)" class="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 cursor-pointer border-0 bg-transparent">
-                      <WikuIcon name="trash-2" size="12" />
+                      <AppIcon name="trash-2" size="12" />
                     </button>
                   </div>
                 </template>
@@ -741,7 +741,7 @@ watch(() => pkgForm.value.packageType, (type) => {
 
         <div v-if="!loading && (activeTab === 'package' ? pkgTotal === 0 : activeTab === 'tax' ? taxTotal === 0 : activeTab === 'discount' ? discTotal === 0 : false)" class="flex items-center justify-center py-16 text-[11px] text-gray-400">
           <div class="text-center">
-            <WikuIcon name="box" size="24" class="mx-auto mb-2 text-gray-300" />
+            <AppIcon name="box" size="24" class="mx-auto mb-2 text-gray-300" />
             <p>{{ activeTab === 'package' ? 'Belum ada paket' : activeTab === 'tax' ? 'Belum ada pajak' : 'Belum ada diskon' }}</p>
           </div>
         </div>
@@ -764,9 +764,9 @@ watch(() => pkgForm.value.packageType, (type) => {
         <div class="relative bg-white dark:bg-slate-900 rounded-xl shadow-xl w-full max-w-lg max-h-[calc(100dvh-1.5rem)] overflow-y-auto">
           <div class="p-5">
             <div class="flex items-center gap-2 mb-5">
-              <WikuIcon name="box" size="15" class="text-primary" />
+              <AppIcon name="box" size="15" class="text-primary" />
               <span class="text-sm font-bold text-gray-900 dark:text-white">{{ editPkgId ? 'Edit Paket' : 'Tambah Paket' }}</span>
-              <button @click="openPkgForm = false" class="ml-auto text-gray-400 hover:text-gray-600 cursor-pointer border-0 bg-transparent"><WikuIcon name="x" size="16" /></button>
+              <button @click="openPkgForm = false" class="ml-auto text-gray-400 hover:text-gray-600 cursor-pointer border-0 bg-transparent"><AppIcon name="x" size="16" /></button>
             </div>
             <form @submit.prevent="submitPkg" class="space-y-3">
               <div class="flex items-center gap-3">
@@ -806,9 +806,9 @@ watch(() => pkgForm.value.packageType, (type) => {
                   <div class="space-y-1.5">
                     <div v-for="(f, i) in pkgForm.features" :key="i" class="flex items-center gap-1.5">
                       <input v-model="pkgForm.features[i]" placeholder="Contoh: Unlimited kuota" class="flex-1 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs outline-none focus:border-primary" />
-                      <button type="button" @click="removeFeature(i)" class="p-1.5 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 cursor-pointer border-0 bg-transparent"><WikuIcon name="trash-2" size="12" /></button>
+                      <button type="button" @click="removeFeature(i)" class="p-1.5 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 cursor-pointer border-0 bg-transparent"><AppIcon name="trash-2" size="12" /></button>
                     </div>
-                    <button type="button" @click="addFeature" class="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline cursor-pointer border-0 bg-transparent p-0"><WikuIcon name="plus" size="11" /> Tambah fitur</button>
+                    <button type="button" @click="addFeature" class="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline cursor-pointer border-0 bg-transparent p-0"><AppIcon name="plus" size="11" /> Tambah fitur</button>
                   </div>
                 </div>
                 <div class="flex flex-wrap gap-4 pt-1">
@@ -831,7 +831,7 @@ watch(() => pkgForm.value.packageType, (type) => {
                     <div v-for="(mp, i) in pkgForm.mappingProfile" :key="i">
                       <p class="text-[11px] font-medium text-gray-500 mb-0.5">{{ mp.name }}</p>
                       <div v-if="mp.loading" class="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-gray-400">
-                        <WikuIcon name="loader" size="13" class="animate-spin text-primary" /> Memuat profile...
+                        <AppIcon name="loader" size="13" class="animate-spin text-primary" /> Memuat profile...
                       </div>
                       <WSelect v-else v-model="mp.profile" :options="profileOptions(mp)" option-label="name" option-value="name" placeholder="Pilih Profile" class="w-full" @change="(v) => onPkgProfileChange(v, mp.vendorMikrotikId)" />
                       <div v-if="mp.loadFailed" class="flex items-center gap-2 mt-0.5">
@@ -860,9 +860,9 @@ watch(() => pkgForm.value.packageType, (type) => {
         <div class="relative bg-white dark:bg-slate-900 rounded-xl shadow-xl w-full max-w-lg max-h-[calc(100dvh-1.5rem)] overflow-y-auto">
           <div class="p-5">
             <div class="flex items-center gap-2 mb-5">
-              <WikuIcon name="percent" size="15" class="text-primary" />
+              <AppIcon name="percent" size="15" class="text-primary" />
               <span class="text-sm font-bold text-gray-900 dark:text-white">{{ editTaxId ? 'Edit Pajak' : 'Tambah Pajak' }}</span>
-              <button @click="openTaxForm = false" class="ml-auto text-gray-400 hover:text-gray-600 cursor-pointer border-0 bg-transparent"><WikuIcon name="x" size="16" /></button>
+              <button @click="openTaxForm = false" class="ml-auto text-gray-400 hover:text-gray-600 cursor-pointer border-0 bg-transparent"><AppIcon name="x" size="16" /></button>
             </div>
             <form @submit.prevent="submitTax" class="space-y-3">
               <div class="space-y-0.5">
@@ -914,9 +914,9 @@ watch(() => pkgForm.value.packageType, (type) => {
         <div class="relative bg-white dark:bg-slate-900 rounded-xl shadow-xl w-full max-w-lg max-h-[calc(100dvh-1.5rem)] overflow-y-auto">
           <div class="p-5">
             <div class="flex items-center gap-2 mb-5">
-              <WikuIcon name="tags" size="15" class="text-primary" />
+              <AppIcon name="tags" size="15" class="text-primary" />
               <span class="text-sm font-bold text-gray-900 dark:text-white">{{ editDiscId ? 'Edit Diskon' : 'Tambah Diskon' }}</span>
-              <button @click="openDiscForm = false" class="ml-auto text-gray-400 hover:text-gray-600 cursor-pointer border-0 bg-transparent"><WikuIcon name="x" size="16" /></button>
+              <button @click="openDiscForm = false" class="ml-auto text-gray-400 hover:text-gray-600 cursor-pointer border-0 bg-transparent"><AppIcon name="x" size="16" /></button>
             </div>
             <form @submit.prevent="submitDisc" class="space-y-3">
               <div class="space-y-0.5">

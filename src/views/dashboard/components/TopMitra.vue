@@ -3,7 +3,7 @@ import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { useDashboardStore } from "@/store/modules/dashboard";
 import { formatCurrency } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 
 const emit = defineEmits(["remove"]);
@@ -86,7 +86,7 @@ const companies = computed(() =>
     </div>
     <div class="mt-auto px-5 pb-2 pt-2 border-t border-gray-100 dark:border-[#2a2a2a] flex justify-end">
       <WButton severity="danger" variant="text" size="sm" @click="emit('remove')">
-        <WikuIcon name="trash-2" size="12" />
+        <AppIcon name="trash-2" size="12" />
         Hapus
       </WButton>
     </div>

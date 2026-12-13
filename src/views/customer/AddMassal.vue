@@ -3,7 +3,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import ApiService from '@/service/ApiService'
 import { useToastStore } from '@/stores/toast'
 import { useMikrotikStore } from '@/store/modules/mikrotik'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps({
   scope: { type: String, default: 'customer' },
@@ -233,11 +233,11 @@ onMounted(async () => {
         :class="step === 1 ? 'max-w-lg' : 'max-w-6xl'"
         :style="step === 1 ? '' : 'max-height: calc(100dvh - 1.5rem)'">
         <div class="flex items-center gap-2 px-5 pt-5 pb-3 border-b border-gray-100 dark:border-slate-800 shrink-0">
-          <WikuIcon name="list-plus" size="16" class="text-primary" />
+          <AppIcon name="list-plus" size="16" class="text-primary" />
           <span class="text-sm font-bold text-gray-900 dark:text-white">Tambah {{ isMitra ? 'Mitra' : 'Pelanggan' }} Massal</span>
           <span v-if="step === 2" class="text-[11px] text-gray-400">— Total {{ summary.length }} User</span>
           <button @click="emit('close')" class="ml-auto text-gray-400 hover:text-gray-600 cursor-pointer border-0 bg-transparent">
-            <WikuIcon name="x" size="16" />
+            <AppIcon name="x" size="16" />
           </button>
         </div>
 
@@ -264,7 +264,7 @@ onMounted(async () => {
                 <span :class="selectedPackageIds.length ? 'text-gray-800 dark:text-slate-200' : 'text-gray-400'">
                   {{ loadingPackages ? 'Memuat paket...' : (selectedPackageIds.length ? selectedPackageIds.length + ' paket dipilih' : 'Pilih Paket') }}
                 </span>
-                <WikuIcon name="chevron-down" size="12" class="text-gray-400" />
+                <AppIcon name="chevron-down" size="12" class="text-gray-400" />
               </button>
               <div v-if="pkgOpen" @click="pkgOpen = false" class="fixed inset-0 z-10" />
               <div v-if="pkgOpen" class="absolute left-0 right-0 top-full mt-1 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg z-20 max-h-56 overflow-y-auto">
@@ -333,7 +333,7 @@ onMounted(async () => {
               </div>
               <div class="flex items-end">
                 <button @click="removeRow(i)" class="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded cursor-pointer border-0 bg-transparent" title="Hapus baris">
-                  <WikuIcon name="trash-2" size="14" />
+                  <AppIcon name="trash-2" size="14" />
                 </button>
               </div>
             </div>

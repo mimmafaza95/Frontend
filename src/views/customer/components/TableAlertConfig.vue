@@ -1,7 +1,7 @@
 <script setup>
 import { ref, watch, onMounted } from "vue";
 import ApiService from "@/service/ApiService";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { useCustomerMonitoringStore } from "@/store/modules/customerMonitoring";
@@ -143,7 +143,7 @@ onMounted(fetchRules);
         <p class="text-[11px] text-gray-500 dark:text-[#8e8e8e]">Sistem memeriksa kondisi ini setiap {{ monitoring.config?.scheduleInterval || 15 }} menit</p>
       </div>
       <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded px-2 py-1">
-        <WikuIcon name="search" size="11" class="text-gray-400" />
+        <AppIcon name="search" size="11" class="text-gray-400" />
         <input v-model="search" @input="onSearch" placeholder="Cari aturan..." class="bg-transparent border-0 outline-none text-[11px] text-gray-700 dark:text-zinc-300 placeholder-gray-400 w-40" />
       </div>
     </div>
@@ -166,7 +166,7 @@ onMounted(fetchRules);
             <td class="px-4 py-3">
               <div class="flex items-center gap-3">
                 <div class="w-8 h-8 rounded flex items-center justify-center flex-shrink-0" :class="metricClass(rule.severity)">
-                  <WikuIcon :name="metricIcon(rule.metric)" size="14" />
+                  <AppIcon :name="metricIcon(rule.metric)" size="14" />
                 </div>
                 <div>
                   <p class="text-xs font-semibold text-gray-900 dark:text-white">{{ rule.name }}</p>
@@ -192,10 +192,10 @@ onMounted(fetchRules);
             <td class="px-4 py-3">
               <div class="flex items-center justify-end gap-1">
                 <button @click="emit('edit', rule)" class="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-[#222] cursor-pointer border-0 bg-transparent" title="Edit">
-                  <WikuIcon name="pencil" size="13" />
+                  <AppIcon name="pencil" size="13" />
                 </button>
                 <button @click="deleteRule(rule)" class="p-1.5 rounded text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 cursor-pointer border-0 bg-transparent" title="Hapus">
-                  <WikuIcon name="trash-2" size="13" />
+                  <AppIcon name="trash-2" size="13" />
                 </button>
               </div>
             </td>

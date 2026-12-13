@@ -2,7 +2,7 @@
 import { ref, computed, watch } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import ApiService from '@/service/ApiService'
-import WikuIcon from '@/components/WikuIcon.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps({
   openEdit: Boolean,
@@ -89,7 +89,7 @@ async function submit() {
         <div class="p-4 sm:p-5">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-sm font-bold text-gray-900 dark:text-white">Konfigurasi Server Radius</h2>
-            <button @click="close" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 border-none bg-transparent p-0.5 cursor-pointer"><WikuIcon name="x" size="16" /></button>
+            <button @click="close" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 border-none bg-transparent p-0.5 cursor-pointer"><AppIcon name="x" size="16" /></button>
           </div>
 
           <div v-if="mikrotikName" class="mb-3 bg-gray-50 dark:bg-[#0c0c0c] border border-gray-200 dark:border-[#262626] rounded-lg px-3 py-2">
@@ -110,7 +110,7 @@ async function submit() {
               <div class="relative">
                 <input :type="showEye ? 'text' : 'password'" v-model="form.secret" placeholder="secret123" class="w-full rounded-lg border border-gray-300 dark:border-[#333] bg-gray-50 dark:bg-[#0c0c0c] px-3 py-2 pr-8 text-xs text-gray-900 dark:text-white outline-none focus:border-primary transition-colors" />
                 <button type="button" @click="showEye = !showEye" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer border-none bg-transparent p-0.5">
-                  <WikuIcon :name="showEye ? 'eye-off' : 'eye'" size="13" />
+                  <AppIcon :name="showEye ? 'eye-off' : 'eye'" size="13" />
                 </button>
               </div>
               <p class="text-[10px] text-gray-400 dark:text-[#878787]">Diisi bebas dan bersifat rahasia</p>
@@ -120,7 +120,7 @@ async function submit() {
             <div class="flex justify-end gap-2 pt-3 border-t border-gray-100 dark:border-[#262626]">
               <button type="button" @click="close" class="px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#222] rounded-lg transition-colors cursor-pointer border-none bg-transparent">Batal</button>
               <button type="submit" :disabled="loading" class="px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-hover disabled:opacity-50 rounded-lg transition-colors cursor-pointer border-none flex items-center gap-1.5">
-                <WikuIcon v-if="loading" name="loader" size="12" class="animate-spin" />
+                <AppIcon v-if="loading" name="loader" size="12" class="animate-spin" />
                 Simpan
               </button>
             </div>

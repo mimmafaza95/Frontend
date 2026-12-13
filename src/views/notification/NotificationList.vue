@@ -7,7 +7,7 @@ import { useAuthStore } from "@/store/auth";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
 import { formatDate, normalizeNotifRoute } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const router = useRouter();
 const auth = useAuthStore();
@@ -216,7 +216,7 @@ onUnmounted(() => {
         class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-medium text-gray-500 dark:text-[#a3a3a3] hover:text-primary hover:bg-primary/5 transition-colors cursor-pointer bg-transparent border-0"
         @click="markAllRead"
       >
-        <WikuIcon name="check-check" size="13" />
+        <AppIcon name="check-check" size="13" />
         <span>Tandai semua dibaca</span>
       </button>
     </div>
@@ -237,7 +237,7 @@ onUnmounted(() => {
           class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-[#8e8e8e] hover:text-gray-600 dark:hover:text-[#d4d4d4] transition-colors cursor-pointer bg-transparent border-0 p-0 mb-1"
           @click="toggleGroup(grp.key)"
         >
-          <WikuIcon :name="collapsed[grp.key] ? 'chevron-right' : 'chevron-down'" size="11" />
+          <AppIcon :name="collapsed[grp.key] ? 'chevron-right' : 'chevron-down'" size="11" />
           {{ grp.label }}
           <span class="text-gray-300 dark:text-[#555]">({{ grp.items.length }})</span>
         </button>
@@ -254,7 +254,7 @@ onUnmounted(() => {
             @keydown.enter="viewDetail(notif)"
           >
             <div class="w-9 h-9 rounded-xl flex-shrink-0 flex items-center justify-center" :class="notifColor(notif.slug)">
-              <WikuIcon :name="notifIcon(notif.slug)" size="16" />
+              <AppIcon :name="notifIcon(notif.slug)" size="16" />
             </div>
 
             <div class="flex-1 min-w-0">
@@ -274,7 +274,7 @@ onUnmounted(() => {
                 title="Hapus notifikasi"
                 @click.stop="deleteNotification(notif)"
               >
-                <WikuIcon name="trash-2" size="13" />
+                <AppIcon name="trash-2" size="13" />
               </button>
             </div>
           </div>
@@ -299,7 +299,7 @@ onUnmounted(() => {
 
     <div v-else class="flex flex-col items-center justify-center py-20">
       <div class="w-16 h-16 rounded-2xl bg-gray-100 dark:bg-[#222] flex items-center justify-center mb-4">
-        <WikuIcon name="bell-off" size="26" class="text-gray-300 dark:text-[#555]" />
+        <AppIcon name="bell-off" size="26" class="text-gray-300 dark:text-[#555]" />
       </div>
       <p class="text-sm font-medium text-gray-500 dark:text-[#8e8e8e]">
         {{ filter === "unread" ? "Semua notifikasi sudah dibaca" : "Tidak ada notifikasi" }}

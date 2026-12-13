@@ -3,7 +3,7 @@ import { ref, computed, watch, onMounted } from "vue";
 import ApiService from "@/service/ApiService";
 import { useToastStore } from "@/stores/toast";
 import { useAuthStore } from "@/store/auth";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import WButton from "@/components/ui/WButton.vue";
 
 const toast = useToastStore();
@@ -143,7 +143,7 @@ onMounted(getBillingConfig);
 <template>
   <div class="h-full overflow-y-auto px-4 py-4">
     <div v-if="loadingPage" class="flex items-center justify-center py-20">
-      <WikuIcon name="loader-2" size="26" class="text-primary animate-spin" />
+      <AppIcon name="loader-2" size="26" class="text-primary animate-spin" />
     </div>
 
     <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -153,7 +153,7 @@ onMounted(getBillingConfig);
         <div class="bg-white dark:bg-[#181818] rounded-lg border border-gray-200 dark:border-[#2a2a2a] overflow-hidden">
           <div class="px-3 py-2.5 border-b border-gray-100 dark:border-[#2a2a2a] flex items-center gap-2">
             <div class="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-              <WikuIcon name="sliders-horizontal" size="14" />
+              <AppIcon name="sliders-horizontal" size="14" />
             </div>
             <div>
               <h2 class="text-xs font-semibold text-gray-900 dark:text-white">Visibilitas Informasi</h2>
@@ -163,7 +163,7 @@ onMounted(getBillingConfig);
           <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div v-for="g in groups" :key="g.title" class="bg-gray-50 dark:bg-white/5 rounded-lg border border-gray-100 dark:border-[#262626] p-2.5">
               <div class="flex items-center gap-1.5 mb-2 pb-2 border-b border-gray-100 dark:border-[#262626]">
-                <WikuIcon :name="g.icon" size="12" class="text-primary" />
+                <AppIcon :name="g.icon" size="12" class="text-primary" />
                 <span class="text-[10px] font-bold text-gray-700 dark:text-zinc-300 uppercase tracking-wide">{{ g.title }}</span>
               </div>
               <div class="space-y-1.5">
@@ -198,7 +198,7 @@ onMounted(getBillingConfig);
             <textarea v-model="billingConfig.successMessage" rows="2" placeholder="Contoh: Terima kasih! Layanan internet Anda telah aktif kembali." class="w-full px-3 py-2 text-xs bg-white dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-lg text-gray-700 dark:text-zinc-300 outline-none focus:border-primary resize-none"></textarea>
           </div>
           <WButton :loading="loadingSubmit" @click="submitConfig">
-            <WikuIcon name="save" size="12" class="mr-1" /> Simpan Pengaturan
+            <AppIcon name="save" size="12" class="mr-1" /> Simpan Pengaturan
           </WButton>
         </div>
       </div>
@@ -206,7 +206,7 @@ onMounted(getBillingConfig);
       <!-- Right: Preview -->
       <div class="space-y-3">
         <div class="flex items-center gap-2">
-          <WikuIcon name="eye" size="12" class="text-gray-400" />
+          <AppIcon name="eye" size="12" class="text-gray-400" />
           <span class="text-[11px] font-semibold text-gray-500 dark:text-[#878787] uppercase tracking-wider">Preview Struk</span>
         </div>
         <div class="bg-gray-50 dark:bg-white/5 rounded-lg p-4 border border-dashed border-gray-200 dark:border-[#333]">
@@ -264,7 +264,7 @@ onMounted(getBillingConfig);
         </div>
 
         <div class="bg-primary/5 p-3 rounded-lg border border-primary/20 flex gap-2.5">
-          <WikuIcon name="info" size="13" class="text-primary shrink-0 mt-0.5" />
+          <AppIcon name="info" size="13" class="text-primary shrink-0 mt-0.5" />
           <div class="text-[11px] text-primary leading-relaxed">
             Pengaturan ini diterapkan pada semua cetakan invoice — baik dari halaman transaksi maupun struk yang dilihat pelanggan.
           </div>

@@ -8,7 +8,7 @@ import { useAuthStore } from "@/store/auth";
 import { useBrandingStore } from "@/store/branding";
 import { formatCurrency, formatDate, urlToDataUrl } from "@/service/Helper";
 import WButton from "@/components/ui/WButton.vue";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const props = defineProps({
   reportData: { type: Array, default: () => [] },
@@ -435,11 +435,11 @@ function exportExcel() {
   <div class="max-w-4xl mx-auto">
     <div class="flex justify-end gap-2 mb-3">
       <WButton severity="gray" size="sm" @click="exportExcel">
-        <WikuIcon name="file-spreadsheet" size="13" />
+        <AppIcon name="file-spreadsheet" size="13" />
         Export Excel
       </WButton>
       <WButton severity="gray" size="sm" @click="printPdf">
-        <WikuIcon name="printer" size="13" />
+        <AppIcon name="printer" size="13" />
         Cetak PDF
       </WButton>
     </div>

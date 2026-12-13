@@ -2,7 +2,7 @@
 import { ref, watch } from "vue";
 import ApiService from "@/service/ApiService";
 import { formatDate as fmtDate } from "@/service/Helper";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
@@ -97,10 +97,10 @@ watch(() => props.visible, (v) => { if (v) { page.value = 1; loadLogs(); } });
       <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" />
       <div class="relative bg-white dark:bg-slate-900 rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col">
         <div class="flex items-center gap-2 px-5 py-3 border-b border-gray-100 dark:border-slate-800">
-          <WikuIcon name="history" size="16" class="text-primary" />
+          <AppIcon name="history" size="16" class="text-primary" />
           <span class="text-sm font-bold text-gray-900 dark:text-white">Riwayat Alert Notifikasi</span>
           <button @click="close" class="ml-auto text-gray-400 hover:text-gray-600 cursor-pointer border-0 bg-transparent">
-            <WikuIcon name="x" size="16" />
+            <AppIcon name="x" size="16" />
           </button>
         </div>
 

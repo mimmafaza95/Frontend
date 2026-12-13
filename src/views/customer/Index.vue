@@ -1,6 +1,6 @@
 <script setup>
 import { useRouter, useRoute } from "vue-router";
-import WikuIcon from "@/components/WikuIcon.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const router = useRouter();
 const route = useRoute();
@@ -23,7 +23,7 @@ const tabs = [
         class="flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer border-0 bg-transparent"
         :class="route.path === t.key ? 'text-primary border-b-2 border-primary' : 'text-gray-500 dark:text-[#878787] hover:text-gray-700 dark:hover:text-zinc-300'"
       >
-        <WikuIcon :name="t.icon" size="12" /> {{ t.label }}
+        <AppIcon :name="t.icon" size="12" /> {{ t.label }}
       </button>
     </div>
 
