@@ -17,6 +17,7 @@ const monitoring = useCustomerMonitoringStore();
 const devices = ref([]);
 const smtpList = ref([]);
 const loadingSave = ref(false);
+const testingToast = ref(false);
 
 const openModal = ref(false);
 const detailData = ref({});
@@ -46,6 +47,25 @@ async function save() {
     toast.success("Berhasil", "Konfigurasi berhasil diperbarui", 3000);
   } else {
     toast.error("Gagal", res?.message || "Validasi gagal", 3000);
+  }
+}
+
+async function testToast() {
+  testingToast.value = true;
+  try {
+    const res = await ApiService.post("isp/monitoring/test_session_toast", {
+      down: !!config.value.isToastDown,
+      up: !!config.value.isToastUp,
+    });
+    if (res.data?.success) {
+      toast.success("Berhasil", res.data.message || "Toast test terkirim", 3000);
+    } else {
+      toast.error("Gagal", res.data?.message || "Gagal mengirim toast test", 3000);
+    }
+  } catch (e) {
+    toast.error("Gagal", e.response?.data?.message || "Gagal mengirim toast test", 3000);
+  } finally {
+    testingToast.value = false;
   }
 }
 
@@ -154,6 +174,36 @@ onMounted(async () => {
               <div v-if="config.isEmail" class="space-y-0.5">
                 <label class="text-[10px] font-bold text-gray-500 uppercase">SMTP</label>
                 <WSelect v-model="config.vendorSmtpId" :options="smtpList" :option-label="(s) => s.name || s.email" option-value="id" placeholder="Pilih SMTP" clearable class="w-full" />
+              </div>
+            </div>
+
+            <!-- Notifikasi Down / Up (toast in-app) -->
+            <div class="p-3 rounded-lg bg-gray-50 dark:bg-[#1a1a1a] border border-gray-100 dark:border-[#262626]">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-full bg-orange-100 dark:bg-orange-500/10 text-orange-600 flex items-center justify-center shrink-0">
+                    <AppIcon name="bell" size="16" />
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold text-gray-900 dark:text-white">Notifikasi Down / Up</div>
+                    <p class="text-[10px] text-gray-500 dark:text-[#8e8e8e]">
+                      Toast otomatis di aplikasi saat pelanggan terhubung atau terputus. Event dalam 5 detik digabung agar tidak spam.
+                    </p>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1.5 mt-2">
+                      <label class="flex items-center gap-1.5 text-[11px] text-gray-700 dark:text-gray-300 cursor-pointer">
+                        <input type="checkbox" v-model="config.isToastDown" class="w-3.5 h-3.5 rounded border-gray-300 dark:border-[#444] accent-primary cursor-pointer" />
+                        Down (terputus)
+                      </label>
+                      <label class="flex items-center gap-1.5 text-[11px] text-gray-700 dark:text-gray-300 cursor-pointer">
+                        <input type="checkbox" v-model="config.isToastUp" class="w-3.5 h-3.5 rounded border-gray-300 dark:border-[#444] accent-primary cursor-pointer" />
+                        Up (terhubung)
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <button @click="testToast" :disabled="testingToast" class="shrink-0 px-2.5 py-1 text-[11px] font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-[#222] border border-gray-200 dark:border-[#333] hover:bg-gray-100 dark:hover:bg-[#2a2a2a] disabled:opacity-50 rounded-lg cursor-pointer transition-colors">
+                  {{ testingToast ? 'Mengirim...' : 'Test' }}
+                </button>
               </div>
             </div>
 

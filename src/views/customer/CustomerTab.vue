@@ -24,6 +24,8 @@ import ImpersonateMitra from "@/views/mitra/ImpersonateMitra.vue";
 import { useMikrotikStore } from "@/store/modules/mikrotik";
 import { usePackageStore } from "@/store/modules/package";
 import { useRegionStore } from "@/store/modules/region";
+import socket from "@/service/Socket.js";
+import ModalHistoryConnection from "./components/ModalHistoryConnection.vue";
 
 const props = defineProps({
   scope: { type: String, default: "customer" },
@@ -141,6 +143,8 @@ function onMitraIsolir(row) {
 const openRemote = ref(false);
 const selectedCustomer = ref(null);
 const openMenuId = ref(null);
+const openHistoryDialog = ref(false);
+const historyMember = ref(null);
 const selectedIds = ref([]);
 const sortKey = ref("createdAt");
 const sortOrder = ref("DESC");
@@ -338,6 +342,22 @@ function onMikrotikRefreshed() {
   fetchCustomers(currentPage.value);
 }
 
+function openHistory(data) {
+  historyMember.value = data;
+  openHistoryDialog.value = true;
+}
+
+// Refresh tabel saat backend menerima event up/down (webhook script MikroTik).
+// Di-throttle 1 detik agar banyak event berturut-turut tidak membanjiri API.
+let statusRefreshTimer = null;
+function onMemberStatusUpdate() {
+  if (statusRefreshTimer) return;
+  statusRefreshTimer = setTimeout(() => {
+    statusRefreshTimer = null;
+    fetchCustomers(currentPage.value);
+  }, 1000);
+}
+
 onMounted(() => {
   loadColumns();
   fetchCustomers();
@@ -349,10 +369,16 @@ onMounted(() => {
   document.addEventListener("click", closeMenu);
   document.addEventListener("mousedown", onDocMouseDown, true);
   window.addEventListener("isp:mikrotik-refreshed", onMikrotikRefreshed);
+  socket.on("member:status:update", onMemberStatusUpdate);
 });
 
 onUnmounted(() => {
   window.removeEventListener("isp:mikrotik-refreshed", onMikrotikRefreshed);
+  socket.off("member:status:update", onMemberStatusUpdate);
+  if (statusRefreshTimer) {
+    clearTimeout(statusRefreshTimer);
+    statusRefreshTimer = null;
+  }
 });
 
 watch(isMitra, () => {
@@ -941,6 +967,13 @@ function bulkDelete() {
                     {{ (row.user?.name || '?').charAt(0).toUpperCase() }}
                   </div>
                   <span class="truncate max-w-[120px] text-primary hover:underline">{{ row.user?.name || '-' }}</span>
+                  <button
+                    @click.stop="openHistory(row)"
+                    v-tooltip.top="'Riwayat Koneksi'"
+                    class="flex-shrink-0 p-1 rounded text-gray-400 hover:text-primary hover:bg-primary/10 cursor-pointer border-0 bg-transparent transition-colors"
+                  >
+                    <AppIcon name="history" size="12" />
+                  </button>
                 </div>
               </template>
 
@@ -1120,5 +1153,6 @@ function bulkDelete() {
     <DeleteMitra v-if="openMitraDelete" :mitra-id="selectedMitra?.id" :mitra-name="selectedMitra?.name" @close="openMitraDelete = false; selectedMitra = null" @saved="fetchCustomers" />
     <ImpersonateMitra v-if="openMitraImpersonate" :mitra="selectedMitra" @close="openMitraImpersonate = false; selectedMitra = null" />
     <MitraExport v-if="openMitraExport" :filter-params="mitraExportParams" @close="openMitraExport = false" />
+    <ModalHistoryConnection v-model:visible="openHistoryDialog" :member="historyMember" />
   </div>
 </template>

@@ -391,3 +391,57 @@ Sequelize error names (`SequelizeValidationError`, `SequelizeUniqueConstraintErr
 | `src/views/mitra/Index.vue` | 🔗 Connect backend via store |
 | `src/views/auth/Register.vue` | ✏️ Step persist, validasi step 1, normalisasi WA |
 | `src/components/ui/WToast.vue` | ✏️ Fix background transparan → blurred |
+
+---
+
+## 9. Riwayat & Notifikasi Up/Down
+
+### Alur
+```
+Test Koneksi / Simpan Paket
+  → backend tanam script RouterOS ke profile (on-up/on-down, on-login/on-logout)
+  → script POST /session_event (auth: sessionToken)
+  → webhook catat member_session_history + sinkron Member.isConnected
+  → emit socket "member:status:update" ke room company_<pemilikMember>
+      → App.vue: toast (batching 5 detik, gate config isToastUp/isToastDown)
+      → CustomerTab: refresh tabel badge status
+```
+
+### Setting (tab Konfigurasi Monitoring)
+- `src/views/customer/CustomerConfig.vue` → section **"Notifikasi Down / Up"**
+  (checkbox Down/Up + tombol Test) di kolom Konfigurasi Global.
+- Test → `POST /isp/monitoring/test_session_toast` `{down, up}`.
+- Simpan → `POST /isp/monitoring/save` (field `isToastDown`/`isToastUp` ikut terkirim).
+
+### Riwayat (tab Pelanggan)
+- Tombol ikon **history** di samping nama pelanggan → `ModalHistoryConnection.vue`.
+- Endpoint: `GET /isp/member/session_history/:id?page&pageSize&search&event&dateFrom&dateTo`.
+- Kolom: Waktu, Status (Up/Down), Durasi, IP, MAC, Interface, Router.
+
+### Backend
+| Aksi | Endpoint / File |
+|------|-----------------|
+| Webhook event dari MikroTik | `POST /session_event` → `controller/webhook.js` `receiveSessionEvent` |
+| Riwayat per pelanggan | `GET /isp/member/session_history/:id` → `controller/vendor/memberController.js` `getSessionHistory` |
+| Test toast | `POST /isp/monitoring/test_session_toast` → `controller/vendor/memberMonitoring.js` `testSessionToast` |
+| Tanam script | `src/helper/generateSessionScript.js` `installSessionScripts(mikrotikId)` |
+| Pemicu | test koneksi (`controller/isp/mikrotikController.js`) + create/update paket (`controller/isp/packageController.js`) |
+
+### Model & Migration
+- `MemberSessionHistory` (tabel `member_session_history`) — migration `20261214000001`.
+- Kolom `isToastUp`/`isToastDown` di `member_monitoring_config` — migration `20261214000002`.
+
+### File Changed
+| File | Status |
+|------|--------|
+| `backend/src/helper/generateSessionScript.js` | 🆕 Baru |
+| `backend/src/models/MemberSessionHistory.js` | 🆕 Baru |
+| `backend/src/controller/webhook.js` | ✏️ Tambah `receiveSessionEvent` |
+| `backend/src/controller/vendor/memberController.js` | ✏️ Tambah `getSessionHistory` |
+| `backend/src/controller/vendor/memberMonitoring.js` | ✏️ Field toast + `testSessionToast` |
+| `backend/src/controller/isp/mikrotikController.js` | ✏️ Trigger install saat test koneksi |
+| `backend/src/controller/isp/packageController.js` | ✏️ Trigger install saat simpan paket |
+| `frontend/src/views/customer/CustomerConfig.vue` | ✏️ Section Notifikasi Down/Up |
+| `frontend/src/views/customer/components/ModalHistoryConnection.vue` | 🆕 Baru |
+| `frontend/src/views/customer/CustomerTab.vue` | ✏️ Tombol riwayat + socket refresh |
+| `frontend/src/App.vue` | ✏️ Toast batching global |
