@@ -40,7 +40,7 @@ async function confirmDelete() {
         </p>
         <label class="flex items-center gap-2 mb-4 cursor-pointer">
           <input type="checkbox" v-model="deleteAccount" class="rounded border-gray-300 dark:border-zinc-600" />
-          <span class="text-xs text-gray-600 dark:text-gray-400">Hapus akun mitra (tidak bisa login lagi)</span>
+          <span class="text-xs text-gray-600 dark:text-gray-400">Hapus beserta user MikroTik</span>
         </label>
         <div class="flex justify-end gap-2">
           <button @click="emit('close')" class="px-3 py-1.5 text-[11px] font-medium text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-lg hover:bg-gray-200 dark:hover:bg-[#2a2a2a] cursor-pointer">Batal</button>
