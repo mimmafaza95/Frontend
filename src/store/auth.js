@@ -17,6 +17,8 @@ export const useAuthStore = defineStore("auth", () => {
   const isIsp = computed(() => role.value === "isp" || (role.value === "vendor" && parentRole.value === "isp"));
   const isMitra = computed(() => role.value === "vendor" && parentRole.value !== "isp");
   const isSubAccount = computed(() => !isMainAccount.value);
+  const roleName = computed(() => user.value?.user?.roleName || user.value?.roleName || null);
+  const isFullAdmin = computed(() => role.value === "isp" || (isIsp.value && roleName.value === "Full Admin"));
 
   function setUserData(data) {
     if (!data) return;
@@ -32,14 +34,14 @@ export const useAuthStore = defineStore("auth", () => {
 
   function hasPermission(slug) {
     if (!slug) return true;
-    if (role.value === "isp") return true;
+    if (isFullAdmin.value) return true;
     if (!permissions.value.length) return true;
     return permissions.value.includes(slug);
   }
 
   function hasAnyPermission(slugs) {
     if (!slugs || !slugs.length) return true;
-    if (role.value === "isp") return true;
+    if (isFullAdmin.value) return true;
     if (!permissions.value.length) return true;
     return slugs.some((s) => permissions.value.includes(s));
   }
@@ -116,5 +118,5 @@ export const useAuthStore = defineStore("auth", () => {
     isMainAccount.value = true;
   }
 
-  return { user, role, parentRole, permissions, isMainAccount, isAuth, loading, notifications, totalUnread, isAuthenticated, isIsp, isMitra, isSubAccount, hasPermission, hasAnyPermission, checkAuth, fetchNotifications, login, logout };
+  return { user, role, parentRole, permissions, isMainAccount, isAuth, loading, notifications, totalUnread, isAuthenticated, isIsp, isMitra, isSubAccount, roleName, isFullAdmin, hasPermission, hasAnyPermission, checkAuth, fetchNotifications, login, logout };
 });

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
 import { useConfirmStore } from "@/stores/confirm";
@@ -24,6 +24,7 @@ import ImpersonateMitra from "@/views/mitra/ImpersonateMitra.vue";
 import { useMikrotikStore } from "@/store/modules/mikrotik";
 import { usePackageStore } from "@/store/modules/package";
 import { useRegionStore } from "@/store/modules/region";
+import { useCustomerFormStore } from "@/store/modules/customerForm";
 import socket from "@/service/Socket.js";
 import ModalHistoryConnection from "./components/ModalHistoryConnection.vue";
 
@@ -33,11 +34,13 @@ const props = defineProps({
 const isMitra = computed(() => props.scope === "mitra");
 
 const router = useRouter();
+const route = useRoute();
 const toast = useToastStore();
 const confirm = useConfirmStore();
 const mikrotikStore = useMikrotikStore();
 const packageStore = usePackageStore();
 const regionStore = useRegionStore();
+const formStore = useCustomerFormStore();
 
 const searchQuery = ref("");
 let searchTimer = null;
@@ -63,6 +66,7 @@ const openImport = ref(false);
 const openMitraImport = ref(false);
 const openSend = ref(false);
 const openMitraCreate = ref(false);
+const mitraInitialData = ref(null);
 const openMitraEdit = ref(false);
 const openMitraDelete = ref(false);
 const openMitraMassal = ref(false);
@@ -358,14 +362,72 @@ function onMemberStatusUpdate() {
   }, 1000);
 }
 
-onMounted(() => {
+function handleAddFromTask() {
+  if (route.query.action !== "add_from_task") return;
+  const raw = localStorage.getItem("pending_registration_data");
+  if (!raw) return;
+  try {
+    const data = JSON.parse(raw);
+    const isMitraData = data.scope === "mitra";
+
+    if (isMitraData) {
+      mitraInitialData.value = data;
+      openMitraCreate.value = true;
+      return;
+    }
+
+    if (isMitra.value) return;
+
+    const form = formStore.data;
+    form.name = data.name || "";
+    form.whatsappNo = data.whatsappNo || "";
+    form.email = data.email || "";
+    form.address = data.address || "";
+    form.memberType = data.memberType || "ppoe";
+    form.customerType = data.customerType || "perorangan";
+    form.nik = data.nik || "";
+    form.registeredDate = data.registeredDate || "";
+    form.installationDate = data.installationDate || "";
+    form.salesId = data.salesId || "";
+    form.vendorRegionId = data.vendorRegionId ? Number(data.vendorRegionId) : "";
+    form.vendorPackageId = data.vendorPackageId ? Number(data.vendorPackageId) : "";
+    form.mikrotikId = data.vendorMikrotikId ? Number(data.vendorMikrotikId) : "";
+    form.price = data.packagePrice != null ? Number(data.packagePrice) : (data.price || "");
+    form.useRadius = !!data.useRadius;
+    form.latitude = data.latitude ?? "";
+    form.longitude = data.longitude ?? "";
+    if (data.housePhoto?.fileUrl) form.imageHome = data.housePhoto.fileUrl;
+    if (Array.isArray(data.documents)) {
+      form.documentList = data.documents.map((doc) => ({
+        file: null,
+        image: doc.fileUrl || doc.filePath || "",
+        previewDocumentType: doc.fileType?.includes("image")
+          ? "image"
+          : doc.fileType?.includes("pdf")
+          ? "pdf"
+          : "excel",
+        fileName: doc.fileName,
+        fileSize: doc.fileSize,
+      }));
+    }
+    openCreate.value = true;
+  } catch (e) {
+    console.error("Gagal memuat data pendaftaran:", e);
+  } finally {
+    localStorage.removeItem("pending_registration_data");
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+}
+
+onMounted(async () => {
   loadColumns();
   fetchCustomers();
-  Promise.all([
+  await Promise.all([
     mikrotikStore.fetchMikrotik(),
     packageStore.fetchList({ pageSize: 200 }),
     regionStore.fetchList(),
   ]).catch(() => {});
+  handleAddFromTask();
   document.addEventListener("click", closeMenu);
   document.addEventListener("mousedown", onDocMouseDown, true);
   window.addEventListener("isp:mikrotik-refreshed", onMikrotikRefreshed);
@@ -1148,7 +1210,7 @@ function bulkDelete() {
     <ImportExcelCustomer v-model="openMitraImport" scope="mitra" @saved="fetchCustomers" />
     <SendMessageCustomer v-if="openSend" :member="selectedCustomer" @close="openSend = false; selectedCustomer = null" @sent="fetchCustomers" />
     <RemoteRouterCustomer v-if="openRemote" :member="selectedCustomer" @close="openRemote = false; selectedCustomer = null" />
-    <AddMitra v-if="openMitraCreate" @close="openMitraCreate = false" @saved="fetchCustomers" />
+    <AddMitra v-if="openMitraCreate" :initial-data="mitraInitialData" @close="openMitraCreate = false; mitraInitialData = null" @saved="fetchCustomers" />
     <EditMitra v-if="openMitraEdit" :mitra="selectedMitra" @close="openMitraEdit = false; selectedMitra = null" @saved="fetchCustomers" />
     <DeleteMitra v-if="openMitraDelete" :mitra-id="selectedMitra?.id" :mitra-name="selectedMitra?.name" @close="openMitraDelete = false; selectedMitra = null" @saved="fetchCustomers" />
     <ImpersonateMitra v-if="openMitraImpersonate" :mitra="selectedMitra" @close="openMitraImpersonate = false; selectedMitra = null" />

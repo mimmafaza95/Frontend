@@ -28,6 +28,7 @@ export const useCustomerFormStore = defineStore("customerForm", () => {
     taxable: false, inclusiveTax: false, taxMasterId: null, discountMasterId: null,
     nik: "", registeredDate: "", installationDate: "",
     customerType: "perorangan", account: null,
+    imageHome: "", latitude: "", longitude: "",
     coaAccountId: null,
     salesId: "",
     documentList: [],

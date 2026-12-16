@@ -12,6 +12,7 @@ export const useTaskStore = defineStore("task", () => {
   const selectedGroupId = ref(null);
   const showGroupForm = ref(false);
   const groupForm = ref({ id: null, title: "", description: "", icon: "layers" });
+  const unreadCount = ref(0);
 
   // Urutan status konsisten untuk semua tampilan: Pending selalu paling atas,
   // Selesai selalu paling bawah, sisanya mengikuti sortOrder — status global
@@ -222,7 +223,17 @@ export const useTaskStore = defineStore("task", () => {
 
   async function markAsRead(taskId) {
     const res = await ApiService.post(`isp/task/mark_as_read/${taskId}`);
+    if (res.data?.success) fetchUnreadCount();
     return res.data;
+  }
+
+  async function fetchUnreadCount() {
+    try {
+      const res = await ApiService.query("isp/task/unread_count");
+      if (res.data?.success) unreadCount.value = Number(res.data.data) || 0;
+    } catch {
+    }
+    return unreadCount.value;
   }
 
   async function likeReplay(replayId, emoji = "👍") {
@@ -299,9 +310,8 @@ export const useTaskStore = defineStore("task", () => {
   return {
     groups,
     statuses,
-    statusGroupId,
     orderedStatuses,
-    sortStatusList,
+    statusGroupId,
     tasks,
     technicians,
     loading,
@@ -309,13 +319,15 @@ export const useTaskStore = defineStore("task", () => {
     selectedGroupId,
     showGroupForm,
     groupForm,
-    openGroupForm,
+    unreadCount,
     fetchGroups,
     createGroup,
     updateGroup,
     deleteGroup,
-    fetchStatuses,
+    openGroupForm,
     loadStatuses,
+    fetchStatuses,
+    sortStatusList,
     createStatus,
     updateStatus,
     reorderStatuses,
@@ -335,6 +347,7 @@ export const useTaskStore = defineStore("task", () => {
     addAssignee,
     removeAssignee,
     markAsRead,
+    fetchUnreadCount,
     likeReplay,
     unlikeReplay,
     createMention,

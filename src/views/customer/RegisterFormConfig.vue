@@ -3,7 +3,6 @@ import { ref, reactive, computed, onMounted } from "vue";
 import ApiService from "@/service/ApiService";
 import AppIcon from "@/components/AppIcon.vue";
 import { useToastStore } from "@/stores/toast";
-import { useAuthStore } from "@/store/auth";
 import { useMikrotikStore } from "@/store/modules/mikrotik";
 
 const props = defineProps({
@@ -11,7 +10,6 @@ const props = defineProps({
 });
 
 const toast = useToastStore();
-const auth = useAuthStore();
 const mikrotikStore = useMikrotikStore();
 
 const loading = ref(false);
@@ -98,7 +96,7 @@ function toggleId(arr, id) {
 
 function registerLink(mikrotik, memberType) {
   const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const vendorCode = mikrotik?.vendorCode || mikrotik?.vendor?.vendorCode || auth.user?.vendorCode || "";
+  const vendorCode = mikrotik?.vendorCode || mikrotik?.vendor?.vendorCode || "";
   const scopeQuery = props.scope === "mitra" ? "&scope=mitra" : "";
   return `${origin}/register/${vendorCode}?memberType=${memberType}${scopeQuery}`;
 }

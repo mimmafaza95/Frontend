@@ -771,6 +771,40 @@ function pickEmoji(emoji) {
 .comment-rich h4 { font-size: 0.85rem; font-weight: 700; margin: 0.2rem 0; }
 .comment-rich blockquote { border-left: 3px solid #d1d5db; padding-left: 0.6rem; color: #6b7280; margin: 0.25rem 0; }
 .comment-rich hr { border-top: 1px solid #e5e7eb; margin: 0.4rem 0; }
+.comment-rich table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.35rem 0;
+  font-size: inherit;
+}
+.comment-rich th,
+.comment-rich td {
+  border: 1px solid #e5e7eb;
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+.comment-rich th {
+  background: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+}
+.comment-rich table:not(:has(th)) td:first-child {
+  font-weight: 600;
+  color: #374151;
+}
+.dark .comment-rich th {
+  background: #222;
+  color: #d4d4d8;
+  border-color: #333;
+}
+.dark .comment-rich td {
+  border-color: #333;
+}
+.dark .comment-rich td:first-child {
+  color: #d4d4d8;
+}
 .comment-rich ul[data-type="taskList"] { list-style: none; padding-left: 0; }
 .comment-rich ul[data-type="taskList"] li { display: flex; align-items: flex-start; gap: 0.4rem; }
 .comment-rich ul[data-type="taskList"] li > label { flex: 0 0 auto; margin-top: 0.1rem; }

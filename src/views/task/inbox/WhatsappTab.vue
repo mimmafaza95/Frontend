@@ -5,6 +5,7 @@ import { useLiveChatStore } from "@/store/modules/livechat";
 import { useWhatsappStore } from "@/store/modules/whatsapp";
 import { useToastStore } from "@/stores/toast";
 import { toInisialName, formatDate } from "@/service/Helper";
+import ApiService from "@/service/ApiService";
 import socket from "@/service/Socket";
 import AppIcon from "@/components/AppIcon.vue";
 
@@ -20,6 +21,34 @@ const selectedDeviceId = ref(null);
 const draft = ref("");
 const sending = ref(false);
 const messagesBox = ref(null);
+const vendorCode = ref("");
+
+async function fetchVendorCode() {
+  try {
+    const res = await ApiService.get("isp/profile/vendor_code");
+    if (res.data?.success) vendorCode.value = res.data.data?.vendorCode || "";
+  } catch {
+    /* ignore */
+  }
+}
+
+function onStatusUpdate(payload) {
+  if (!payload?.messageId) return;
+  const msg = store.waMessages.find((m) => m.messageId === payload.messageId);
+  if (msg && msg.status !== payload.status) msg.status = payload.status;
+}
+
+function bindStatusEvent() {
+  socket.off("whatsapp:status-update", onStatusUpdate);
+  if (vendorCode.value) socket.off(`whatsapp:status-update:${vendorCode.value}`, onStatusUpdate);
+  socket.on("whatsapp:status-update", onStatusUpdate);
+  if (vendorCode.value) socket.on(`whatsapp:status-update:${vendorCode.value}`, onStatusUpdate);
+}
+
+function unbindStatusEvent() {
+  socket.off("whatsapp:status-update", onStatusUpdate);
+  if (vendorCode.value) socket.off(`whatsapp:status-update:${vendorCode.value}`, onStatusUpdate);
+}
 
 const filterDeviceId = computed(() => route.query.deviceId || null);
 
@@ -94,7 +123,7 @@ function loadConvs() {
 watch(filterDeviceId, () => {
   selectedPhone.value = null;
   selectedDeviceId.value = null;
-  store.waMessages.value = [];
+  store.waMessages = [];
   loadConvs();
 });
 
@@ -121,7 +150,8 @@ function stopPoll() {
 }
 
 onMounted(async () => {
-  await waStore.fetchList(true);
+  await Promise.all([waStore.fetchList(true), fetchVendorCode()]);
+  bindStatusEvent();
   if (!filterDeviceId.value && deviceOptions.value.length) {
     onDeviceChange(deviceOptions.value[0].value);
   } else {
@@ -133,6 +163,7 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   stopPoll();
   bindRoom(null);
+  unbindStatusEvent();
 });
 
 async function selectConv(conv) {
@@ -244,7 +275,15 @@ function scrollBottom() {
               </template>
               <p v-else-if="m.type === 'image'" class="text-[10px] text-gray-500">📷 Gambar</p>
               <p v-else class="break-words whitespace-pre-wrap">{{ m.message }}</p>
-              <p class="text-[9px] mt-1 opacity-60 text-right">{{ m.createdAt ? formatDate(m.createdAt, "HH:mm") : "" }}</p>
+              <div class="flex items-center justify-end gap-1 mt-1">
+                <p class="text-[9px] opacity-60 leading-none">{{ m.createdAt ? formatDate(m.createdAt, "HH:mm") : "" }}</p>
+                <span v-if="!m.isIncoming" class="inline-flex items-center leading-none">
+                  <AppIcon v-if="m.status === 'failed'" name="circle-alert" size="11" class="text-red-500" />
+                  <AppIcon v-else-if="m.status === 'read'" name="check-check" size="13" class="text-[#53bdeb]" />
+                  <AppIcon v-else-if="m.status === 'delivered'" name="check-check" size="13" class="opacity-60" />
+                  <AppIcon v-else name="check" size="13" class="opacity-60" />
+                </span>
+              </div>
             </div>
           </div>
         </div>

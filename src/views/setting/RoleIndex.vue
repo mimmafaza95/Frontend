@@ -2,12 +2,18 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import { useConfirmStore } from '@/stores/confirm'
+import { useAuthStore } from '@/store/auth'
 import AppIcon from '@/components/AppIcon.vue'
 import ApiService from '@/service/ApiService'
 import permissionsData from '@/assets/data/permissions.json'
 
 const toast = useToastStore()
 const confirm = useConfirmStore()
+const auth = useAuthStore()
+
+const canCreateRole = computed(() => auth.hasPermission('user_manager_create'))
+const canUpdateRole = computed(() => auth.hasPermission('user_manager_update'))
+const canDeleteRole = computed(() => auth.hasPermission('user_manager_delete'))
 
 const roleList = ref([])
 const loading = ref(true)
@@ -117,6 +123,7 @@ function fetchRoles() {
 }
 
 function openAdd() {
+  if (!canCreateRole.value) return
   formMode.value = 'add'
   formData.id = null
   formData.name = ''
@@ -129,6 +136,7 @@ function openAdd() {
 }
 
 function openEdit(role) {
+  if (!canUpdateRole.value) return
   formMode.value = 'edit'
   formData.id = role.id
   formData.name = role.name
@@ -188,6 +196,8 @@ function toggleChild(slug) {
 }
 
 function submitForm() {
+  if (formMode.value === 'add' && !canCreateRole.value) return
+  if (formMode.value === 'edit' && !canUpdateRole.value) return
   formErrors.value = { name: '', permissions: '' }
   if (!formData.name.trim()) {
     formErrors.value.name = 'Nama role wajib diisi'
@@ -231,6 +241,7 @@ function submitForm() {
 }
 
 function confirmDelete(role) {
+  if (!canDeleteRole.value) return
   confirm.show({
     message: `Hapus role "${role.name}"?`,
     title: 'Hapus Role',
@@ -261,7 +272,7 @@ function confirmDelete(role) {
         <h1 class="text-sm font-bold text-gray-900 dark:text-white">Manajemen Role</h1>
         <p class="text-[10px] text-gray-500 dark:text-[#8e8e8e]">Kelola role dan hak akses pengguna</p>
       </div>
-      <button @click="openAdd" class="w-full sm:w-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-dark rounded-lg transition-colors">
+      <button v-if="canCreateRole" @click="openAdd" class="w-full sm:w-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-dark rounded-lg transition-colors">
         <AppIcon name="plus" size="13" />
         <span>Tambah Role</span>
       </button>
@@ -317,10 +328,10 @@ function confirmDelete(role) {
           <button @click="openDetail(role)" title="Detail" class="compact-btn-icon inline-flex items-center justify-center rounded-lg text-gray-500 dark:text-[#8e8e8e] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors">
             <AppIcon name="eye" size="12" />
           </button>
-          <button @click="openEdit(role)" v-if="!role.isSystem" title="Edit" class="compact-btn-icon inline-flex items-center justify-center rounded-lg text-gray-500 dark:text-[#8e8e8e] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors">
+          <button v-if="canUpdateRole && !role.isSystem" @click="openEdit(role)" title="Edit" class="compact-btn-icon inline-flex items-center justify-center rounded-lg text-gray-500 dark:text-[#8e8e8e] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors">
             <AppIcon name="pencil" size="12" />
           </button>
-          <button @click="confirmDelete(role)" v-if="!role.isSystem" title="Hapus" class="compact-btn-icon inline-flex items-center justify-center rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+          <button v-if="canDeleteRole && !role.isSystem" @click="confirmDelete(role)" title="Hapus" class="compact-btn-icon inline-flex items-center justify-center rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
             <AppIcon name="trash-2" size="12" />
           </button>
         </div>

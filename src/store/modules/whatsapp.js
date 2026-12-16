@@ -34,8 +34,8 @@ export const useWhatsappStore = defineStore("whatsapp", () => {
     return res.data;
   }
 
-  async function testWhatsapp(id, targetNumber) {
-    const res = await ApiService.post(`isp/whatsapp/test/${id}`, { targetNumber });
+  async function testWhatsapp(id, payload) {
+    const res = await ApiService.post(`isp/whatsapp/test/${id}`, payload);
     return res.data;
   }
 

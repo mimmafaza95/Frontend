@@ -29,6 +29,26 @@ function openSubtask(sub) {
 const canUpdate = computed(() => auth.hasPermission("vendor_task_manajement_update"));
 const canCreate = computed(() => auth.hasPermission("vendor_task_manajement_create"));
 
+const registrationData = computed(() => {
+  const d = props.task?.registrationData;
+  if (!d) return null;
+  if (typeof d === "string") {
+    try { return JSON.parse(d); } catch { return null; }
+  }
+  return d;
+});
+
+const isMitraRegistration = computed(() => registrationData.value?.scope === "mitra");
+
+function convertToCustomer() {
+  if (!registrationData.value) return;
+  localStorage.setItem("pending_registration_data", JSON.stringify(registrationData.value));
+  const target = isMitraRegistration.value
+    ? { name: "mitra_list", query: { action: "add_from_task" } }
+    : { name: "customer_list", query: { action: "add_from_task" } };
+  router.push(target);
+}
+
 const title = ref("");
 const description = ref("");
 const savingDesc = ref(false);
@@ -202,20 +222,31 @@ async function removeSubtask(sub) {
     <p class="text-[11px] text-gray-400">Tugas</p>
 
     <!-- Title -->
-    <div>
-      <div v-if="editingTitle && canUpdate">
-        <input
-          v-model="title"
-          class="w-full bg-transparent border-b-2 border-primary text-xl font-semibold text-gray-900 dark:text-white outline-none pb-1"
-          @keyup.enter="saveTitle"
-          @blur="saveTitle"
-        />
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0 flex-1">
+        <div v-if="editingTitle && canUpdate">
+          <input
+            v-model="title"
+            class="w-full bg-transparent border-b-2 border-primary text-xl font-semibold text-gray-900 dark:text-white outline-none pb-1"
+            @keyup.enter="saveTitle"
+            @blur="saveTitle"
+          />
+        </div>
+        <h2
+          v-else
+          class="text-xl font-semibold text-gray-900 dark:text-white leading-snug cursor-text"
+          @click="canUpdate && (editingTitle = true)"
+        >{{ task.title }}</h2>
       </div>
-      <h2
-        v-else
-        class="text-xl font-semibold text-gray-900 dark:text-white leading-snug cursor-text"
-        @click="canUpdate && (editingTitle = true)"
-      >{{ task.title }}</h2>
+      <WButton
+        v-if="registrationData"
+        severity="success"
+        size="sm"
+        class="flex-shrink-0"
+        @click="convertToCustomer"
+      >
+        <AppIcon name="user-plus" size="13" /> {{ isMitraRegistration ? "Simpan ke Mitra" : "Simpan ke Pelanggan" }}
+      </WButton>
     </div>
 
     <!-- Properties grid -->

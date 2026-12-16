@@ -156,9 +156,13 @@ function onSmallMq(e) {
   if (!e.matches) mapListModule.value = null
 }
 
+let unreadTimer = null
+
 onMounted(() => {
   fetchMapModules()
   fetchMapModuleItems()
+  taskStore.fetchUnreadCount()
+  unreadTimer = setInterval(() => taskStore.fetchUnreadCount(), 60000)
   smallMq = window.matchMedia('(max-width: 639px)')
   isSmallScreen.value = smallMq.matches
   smallMq.addEventListener('change', onSmallMq)
@@ -166,6 +170,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   if (smallMq) smallMq.removeEventListener('change', onSmallMq)
+  if (unreadTimer) clearInterval(unreadTimer)
 })
 
 const moduleListItems = computed(() => {
@@ -397,13 +402,20 @@ const roles = ref([])
 const loadingRoles = ref(false)
 const sendingInvite = ref(false)
 
+const canInviteStaff = computed(() => auth.hasPermission('user_manager_create'))
+const canViewStaff = computed(() => auth.hasPermission('user_manager_view'))
+const canViewRole = computed(() => auth.hasPermission('user_manager_view'))
+const canManageStaff = computed(() => canInviteStaff.value || canViewStaff.value)
+
 function openRolePage() {
+  if (!canViewRole.value) return
   showInviteDialog.value = false
   showInviteMenu.value = false
   router.push('/setting/user-management/role')
 }
 
 function fetchRoles() {
+  if (!canViewRole.value) return
   loadingRoles.value = true
   ApiService.query('isp/role/list')
     .then(res => {
@@ -420,7 +432,7 @@ function fetchRoles() {
 }
 
 async function sendInvitation() {
-  if (!inviteEmail.value || !selectedRole.value) return
+  if (!canInviteStaff.value || !inviteEmail.value || !selectedRole.value) return
   sendingInvite.value = true
   try {
     const res = await ApiService.post('invite/send', {
@@ -444,11 +456,11 @@ async function sendInvitation() {
 
 const quickActions = computed(() => {
   const actions = [
-    { name: 'Pelanggan Baru', route: '/customer', icon: 'user-plus' },
-    { name: 'Mitra Baru', route: '/mitra', icon: 'building-2' },
-    { name: 'Transaksi Baru', route: '/transaction', icon: 'plus-circle' }
+    { name: 'Pelanggan Baru', route: '/customer', icon: 'user-plus', permission: 'customer_create' },
+    { name: 'Mitra Baru', route: '/mitra', icon: 'building-2', permission: 'mitra_create' },
+    { name: 'Transaksi Baru', route: '/transaction', icon: 'plus-circle', permission: 'transaction_create' }
   ]
-  return auth.isMitra ? actions.filter((a) => a.route !== '/mitra') : actions
+  return actions.filter((a) => auth.hasPermission(a.permission) && !(a.route === '/mitra' && auth.isMitra))
 })
 
 function startResize(e) {
@@ -500,16 +512,16 @@ function stopResize() {
       </div>
 
       <div class="flex flex-col items-center gap-1 pb-2 pt-1.5 border-t border-gray-200 dark:border-[#2a2a2a] w-full px-1">
-        <div class="relative">
+        <div v-if="canManageStaff" class="relative">
           <button @click="showInviteMenu = !showInviteMenu" title="Undang Staff" class="w-9 h-9 flex items-center justify-center rounded text-gray-400 hover:text-gray-600 dark:text-[#8e8e8e] dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
             <AppIcon name="user-plus" size="14" />
           </button>
           <div v-if="showInviteMenu" @click="showInviteMenu = false" class="fixed inset-0 z-40" />
           <div v-if="showInviteMenu" class="absolute left-full top-1/2 -translate-y-1/2 ml-2 w-36 bg-white dark:bg-[#181818] rounded-lg shadow-lg border border-gray-200 dark:border-[#2a2a2a] py-1 z-40">
-            <button @click="fetchRoles(); showInviteDialog = true; showInviteMenu = false" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-[#a3a3a3] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
+            <button v-if="canInviteStaff" @click="fetchRoles(); showInviteDialog = true; showInviteMenu = false" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-[#a3a3a3] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
               <AppIcon name="send" size="12" /><span>Undang</span>
             </button>
-            <button @click="navigate({ route: '/setting/user-management/staff' }); showInviteMenu = false" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-[#a3a3a3] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
+            <button v-if="canViewStaff" @click="navigate({ route: '/setting/user-management/staff' }); showInviteMenu = false" class="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-gray-700 dark:text-[#a3a3a3] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
               <AppIcon name="users" size="12" /><span>Daftar Staff</span>
             </button>
           </div>
@@ -595,6 +607,10 @@ function stopResize() {
           >
             <AppIcon :name="page.icon" size="14" class="flex-shrink-0" :class="isRouteMatch(page) ? 'text-primary' : 'text-gray-400 dark:text-[#8e8e8e]'" />
             <span class="truncate flex-1 text-left font-medium">{{ page.name }}</span>
+            <span
+              v-if="page.route === '/task' && taskStore.unreadCount > 0"
+              class="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold leading-[18px] text-center flex-shrink-0"
+            >{{ taskStore.unreadCount > 99 ? '99+' : taskStore.unreadCount }}</span>
           </button>
 
           <!-- Daftar Grup Tugas -->
@@ -731,7 +747,7 @@ function stopResize() {
         </div>
       </div>
     </div>
-    <div v-if="showInviteDialog" class="fixed inset-0 z-[9995] flex items-center justify-center">
+    <div v-if="showInviteDialog && canInviteStaff" class="fixed inset-0 z-[9995] flex items-center justify-center">
       <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" />
       <div class="relative bg-white dark:bg-[#181818] rounded-lg shadow-xl border border-gray-200 dark:border-[#2a2a2a] w-[90%] max-w-sm mx-4 overflow-hidden">
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-[#2a2a2a]">
@@ -750,7 +766,7 @@ function stopResize() {
               <label class="text-xs font-medium text-gray-700 dark:text-[#a3a3a3]">Role</label>
               <div class="flex gap-2">
                 <WSelect v-model="selectedRole" :options="roles" :option-label="(r) => r.name" :option-value="(r) => r" placeholder="Pilih Role" :disabled="loadingRoles" class="flex-1" />
-                <button @click="openRolePage" title="Kelola Role" class="flex-shrink-0 p-1.5 rounded text-gray-400 hover:text-gray-600 dark:text-[#8e8e8e] dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
+                <button v-if="canViewRole" @click="openRolePage" title="Kelola Role" class="flex-shrink-0 p-1.5 rounded text-gray-400 hover:text-gray-600 dark:text-[#8e8e8e] dark:hover:text-[#d4d4d4] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">
                   <AppIcon name="shield" size="14" />
                 </button>
               </div>

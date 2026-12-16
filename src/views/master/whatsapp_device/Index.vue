@@ -378,7 +378,7 @@ async function testWhatsapp() {
   loadingTestWa.value[id] = true;
   visibleTestWa.value = false;
   try {
-    const res = await wa.testWhatsapp(id, targetNumber.value);
+    const res = await wa.testWhatsapp(id, { targetNumber: targetNumber.value });
     if (res.success) {
       toast.success("Berhasil", res.message);
     } else {
@@ -590,7 +590,7 @@ onUnmounted(() => {
     <Teleport to="body">
       <div v-if="visibleTestWa" class="fixed inset-0 z-[9995] flex items-start justify-center pt-[10vh]">
         <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" />
-        <div class="relative bg-white dark:bg-[#181818] rounded-lg shadow-xl border border-gray-200 dark:border-[#2a2a2a] w-full max-w-sm mx-3">
+        <div class="relative bg-white dark:bg-[#181818] rounded-lg shadow-xl border border-gray-200 dark:border-[#2a2a2a] w-full max-w-sm mx-3 max-h-[80vh] overflow-y-auto">
           <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-gray-100 dark:border-[#2a2a2a]">
             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Test Kirim WhatsApp</h3>
             <button @click="visibleTestWa = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer border-0 bg-transparent p-1">&times;</button>
@@ -598,7 +598,7 @@ onUnmounted(() => {
           <div class="px-3.5 py-3">
             <label class="block text-xs font-medium text-gray-700 dark:text-zinc-300 mb-1.5">Nomor Tujuan</label>
             <input v-model="targetNumber" placeholder="Contoh: 08123456789" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 dark:border-[#444] rounded-lg bg-white dark:bg-[#222] text-gray-900 dark:text-zinc-200 placeholder-gray-400 dark:placeholder-[#666] focus:outline-none focus:ring-1 focus:ring-primary mb-1" />
-            <p class="text-[10px] text-gray-400 dark:text-zinc-500">Nomor akan otomatis dikonversi ke format internasional.</p>
+            <p class="text-[10px] text-gray-400 dark:text-zinc-500">Nomor akan otomatis dikonversi ke format internasional. Template yang sudah disetujui akan dipakai otomatis.</p>
           </div>
           <div class="flex justify-end gap-2 px-3.5 py-2.5 border-t border-gray-100 dark:border-[#2a2a2a]">
             <button @click="visibleTestWa = false" class="px-3 py-1 rounded-lg text-xs font-medium text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-[#222] transition-colors cursor-pointer border-0 bg-transparent">Batal</button>

@@ -8,6 +8,7 @@ import TaskList from "@tiptap/extension-task-list";
 import TaskItem from "@tiptap/extension-task-item";
 import Mention from "@tiptap/extension-mention";
 import Suggestion from "@tiptap/suggestion";
+import { TableKit } from "@tiptap/extension-table";
 import { toInisialName, formatCurrency } from "@/service/Helper";
 import AppIcon from "@/components/AppIcon.vue";
 import ApiService from "@/service/ApiService";
@@ -284,6 +285,7 @@ const slashCommands = [
   { title: "Checklist", desc: "Daftar tugas centang", icon: "list-checks", keywords: "checklist todo task to-do centang toggle", run: (e) => e.chain().focus().toggleTaskList().run() },
   { title: "Kutipan", desc: "Blockquote", icon: "quote", keywords: "quote blockquote kutipan", run: (e) => e.chain().focus().toggleBlockquote().run() },
   { title: "Garis pemisah", desc: "Divider", icon: "minus", keywords: "divider hr garis pemisah", run: (e) => e.chain().focus().setHorizontalRule().run() },
+  { title: "Table", desc: "Sisipkan tabel 3x3", icon: "table", keywords: "table tabel grid kolom baris cell", run: (e) => e.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run() },
   { title: "Tebal", desc: "Bold", icon: "bold", keywords: "bold tebal", run: (e) => e.chain().focus().toggleBold().run() },
   { title: "Miring", desc: "Italic", icon: "italic", keywords: "italic miring", run: (e) => e.chain().focus().toggleItalic().run() },
   { title: "Coret", desc: "Strikethrough", icon: "strikethrough", keywords: "strike coret", run: (e) => e.chain().focus().toggleStrike().run() },
@@ -324,6 +326,10 @@ const editor = useEditor({
     TaskItem.configure({ nested: true }),
     MentionTarget.configure({ HTMLAttributes: { class: "mention" }, suggestion: mentionSuggestion }),
     SlashCommand.configure({ suggestion: slashSuggestion }),
+    TableKit.configure({
+      table: { resizable: false },
+      tableCell: { minWidth: 60 },
+    }),
   ],
   editorProps: {
     handleKeyDown: (view, event) => {
@@ -515,6 +521,44 @@ onBeforeUnmount(() => editor.value?.destroy());
 :deep(.comment-editor .tiptap ol) { list-style: decimal; padding-left: 1.15rem; margin: 0.2rem 0; }
 :deep(.comment-editor .tiptap blockquote) { border-left: 3px solid #d1d5db; padding-left: 0.6rem; color: #6b7280; margin: 0.25rem 0; }
 :deep(.comment-editor .tiptap hr) { border-top: 1px solid #e5e7eb; margin: 0.4rem 0; }
+:deep(.comment-editor .tiptap table) {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.35rem 0;
+  font-size: 12px;
+  overflow: hidden;
+  table-layout: fixed;
+}
+:deep(.comment-editor .tiptap th),
+:deep(.comment-editor .tiptap td) {
+  border: 1px solid #d1d5db;
+  padding: 4px 8px;
+  vertical-align: top;
+  position: relative;
+  box-sizing: border-box;
+  min-width: 60px;
+  word-break: break-word;
+}
+:deep(.comment-editor .tiptap th) {
+  background: #f3f4f6;
+  font-weight: 600;
+  color: #374151;
+}
+:global(html.dark .comment-editor .tiptap th) {
+  background: #222;
+  color: #d4d4d8;
+  border-color: #333;
+}
+:global(html.dark .comment-editor .tiptap td) {
+  border-color: #444;
+}
+:deep(.comment-editor .tiptap .selectedCell::after) {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(59, 130, 246, 0.12);
+  pointer-events: none;
+}
 :deep(.comment-editor .tiptap ul[data-type="taskList"]) { list-style: none; padding-left: 0; }
 :deep(.comment-editor .tiptap ul[data-type="taskList"] li) { display: flex; align-items: flex-start; gap: 0.4rem; }
 :deep(.comment-editor .tiptap ul[data-type="taskList"] li > label) { flex: 0 0 auto; margin-top: 0.1rem; }

@@ -27,7 +27,7 @@ const confirm = useConfirmStore();
 const loading = ref(true);
 const showAddDialog = ref(false);
 
-const isIsp = computed(() => auth.isIsp);
+const isFullAdmin = computed(() => auth.isFullAdmin);
 const isMitra = computed(() => auth.isMitra);
 const pendingWithdraw = ref({ count: 0, total: 0, latest: [], mitraBalance: 0, mitraCount: 0 });
 const mitraBalance = ref({ balance: 0, pending: 0 });
@@ -43,7 +43,7 @@ async function loadMitraBalance() {
 }
 
 async function loadPendingWithdraw() {
-  if (!isIsp.value) return;
+  if (!isFullAdmin.value) return;
   try {
     const res = await ApiService.query("isp/withdraw/pending_summary");
     if (res.data.success) pendingWithdraw.value = res.data.data;
@@ -484,7 +484,7 @@ onUnmounted(() => stopResize());
     </div>
 
     <!-- Pending Withdrawal Requests (ISP) — 1/3 lebar, di dalam workspace grid -->
-    <div v-if="isIsp && widgets.length === 0" class="max-w-md">
+    <div v-if="isFullAdmin && widgets.length === 0" class="max-w-md">
       <PendingWithdrawCard :summary="pendingWithdraw" />
     </div>
 
@@ -523,7 +523,7 @@ onUnmounted(() => stopResize());
       @dragover="onDragOver"
     >
       <!-- Request Penarikan Dana (ISP) — slot statis 1/3 lebar, bukan widget -->
-      <div v-if="isIsp" class="col-span-12 lg:col-span-4 h-fit">
+      <div v-if="isFullAdmin" class="col-span-12 lg:col-span-4 h-fit">
         <PendingWithdrawCard :summary="pendingWithdraw" />
       </div>
 

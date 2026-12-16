@@ -87,6 +87,7 @@ function updateTax(d) { Object.assign(form, d) }
 
 function updateDocs(d) {
   form.imageHomeFile = d.file instanceof Blob ? d.file : null
+  form.imageHome = (typeof d.image === 'string' && d.image.startsWith('http')) ? d.image : ''
   form.documentList = d.documentList || []
   form.nik = d.nik
   form.registeredDate = d.registeredDate
@@ -188,6 +189,7 @@ function buildBody() {
     customerType: form.customerType || 'perorangan',
     registeredDate: formatDateToISO(form.registeredDate),
     installationDate: formatDateToISO(form.installationDate),
+    imageHome: typeof form.imageHome === 'string' && form.imageHome.startsWith('http') ? form.imageHome : '',
     latitude: form.latitude ?? '',
     longitude: form.longitude ?? '',
     documentList: (form.documentList || []).map(doc => ({
@@ -392,7 +394,18 @@ async function submit() {
 
           <!-- Tab 1: Dokumen -->
           <div v-if="tabIdx === 1">
-            <DocumentForm :detailData="{}" :tabSelected="tabIdx" @updateData="updateDocs" />
+            <DocumentForm
+              :tabSelected="tabIdx"
+              :nik="form.nik"
+              :registered-date="form.registeredDate"
+              :installation-date="form.installationDate"
+              :customer-type="form.customerType"
+              :image-home="form.imageHome"
+              :document-list="form.documentList"
+              :latitude="form.latitude"
+              :longitude="form.longitude"
+              @updateData="updateDocs"
+            />
           </div>
 
           <!-- Tab 2: Tagihan -->

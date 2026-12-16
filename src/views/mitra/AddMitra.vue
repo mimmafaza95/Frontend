@@ -10,6 +10,7 @@ import TabBilling from '../customer/components/TabBilling.vue'
 import TabTax from '../customer/components/TabTax.vue'
 import DocumentForm from '../customer/components/DocumentForm.vue'
 
+const props = defineProps({ initialData: { type: Object, default: null } })
 const emit = defineEmits(['close', 'saved'])
 const toast = useToastStore()
 const mikrotikStore = useMikrotikStore()
@@ -63,6 +64,21 @@ const form = ref({
   imageHome: '', imageHomeFile: null, documentList: [],
   vendorLogo: '', vendorLogoFile: null,
 })
+
+watch(
+  () => props.initialData,
+  (data) => {
+    if (!data) return;
+    form.value.name = data.name || "";
+    form.value.email = data.email || "";
+    form.value.whatsappNo = data.whatsappNo || "";
+    form.value.password = data.password || data.accountPassword || "";
+    form.value.address = data.address || "";
+    form.value.memberType = data.memberType || "ppoe";
+    if (data.vendorMikrotikId) form.value.mikrotikId = Number(data.vendorMikrotikId);
+  },
+  { immediate: true }
+)
 
 const tabs = ['Biodata', 'Dokumen', 'Tagihan', 'Pajak & Diskon', 'Instalasi']
 

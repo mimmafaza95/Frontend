@@ -2,11 +2,17 @@
 import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { useToastStore } from '@/stores/toast'
 import { useConfirmStore } from '@/stores/confirm'
+import { useAuthStore } from '@/store/auth'
 import AppIcon from '@/components/AppIcon.vue'
 import ApiService from '@/service/ApiService'
 
 const toast = useToastStore()
 const confirm = useConfirmStore()
+const auth = useAuthStore()
+
+const canCreateStaff = computed(() => auth.hasPermission('user_manager_create'))
+const canUpdateStaff = computed(() => auth.hasPermission('user_manager_update'))
+const canDeleteStaff = computed(() => auth.hasPermission('user_manager_delete'))
 
 const staffList = ref([])
 const loading = ref(true)
@@ -158,12 +164,14 @@ function resetForm() {
 }
 
 function openAdd() {
+  if (!canCreateStaff.value) return
   formMode.value = 'add'
   resetForm()
   showForm.value = true
 }
 
 function openEdit(staff) {
+  if (!canUpdateStaff.value) return
   formMode.value = 'edit'
   resetForm()
   const up = staff.user_permissions || staff.user_permission || staff.UserPermissions || {}
@@ -251,6 +259,7 @@ function submitForm() {
 }
 
 function confirmDelete(staff) {
+  if (!canDeleteStaff.value) return
   confirm.show({
     message: `Hapus staff "${staff.name || staff.email}"?`,
     title: 'Hapus Staff',
@@ -284,7 +293,7 @@ function initials(name) {
         <h1 class="text-sm font-bold text-gray-900 dark:text-white">Daftar Staff</h1>
         <p class="text-[10px] text-gray-500 dark:text-[#8e8e8e]">Kelola pengguna dan staff ISP</p>
       </div>
-      <button @click="openAdd" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors">
+      <button v-if="canCreateStaff" @click="openAdd" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors">
         <AppIcon name="plus" size="13" />
         <span>Tambah Staff</span>
       </button>
@@ -377,10 +386,10 @@ function initials(name) {
         </div>
         <div class="col-span-2 text-[11px] text-gray-500 dark:text-[#8e8e8e]">{{ (staff.user_permissions || staff.user_permission || {}).whatsappNo || '-' }}</div>
         <div class="col-span-2 flex sm:justify-end items-center gap-1">
-          <button @click="openEdit(staff)" title="Edit" class="p-1.5 rounded-lg text-gray-500 dark:text-[#8e8e8e] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors">
+          <button v-if="canUpdateStaff" @click="openEdit(staff)" title="Edit" class="p-1.5 rounded-lg text-gray-500 dark:text-[#8e8e8e] hover:bg-gray-100 dark:hover:bg-[#222] transition-colors">
             <AppIcon name="pencil" size="13" />
           </button>
-          <button @click="confirmDelete(staff)" title="Hapus" class="p-1.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+          <button v-if="canDeleteStaff" @click="confirmDelete(staff)" title="Hapus" class="p-1.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
             <AppIcon name="trash-2" size="13" />
           </button>
         </div>
